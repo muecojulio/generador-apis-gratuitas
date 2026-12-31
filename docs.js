@@ -117,7 +117,10 @@ function boton(texto, alPulsar, extra) {
 }
 
 async function traer(url) {
-  const respuesta = await fetch(url, { cache: "no-store" });
+  // Sin `no-store`: listar, fuentes, proveedores y el OpenAPI ya traen caché
+  // corta y ETag del servidor, y el navegador los revalida solo si hace falta.
+  // (El botón «Ejecutar GET» sí pide fresco, porque mide la respuesta.)
+  const respuesta = await fetch(url);
   const texto = await respuesta.text();
   let json = null;
   try {
@@ -601,6 +604,23 @@ function rutaDeEjemplo(ruta, op) {
   return salida;
 }
 
+/** Convierte un valor JSON a literal de Python válido (true → True, null → None…). */
+function literalPython(valor) {
+  if (valor === null) return "None";
+  if (Array.isArray(valor)) return "[" + valor.map((item) => literalPython(item)).join(", ") + "]";
+  if (typeof valor === "object") {
+    return (
+      "{" +
+      Object.entries(valor)
+        .map(([clave, item]) => JSON.stringify(clave) + ": " + literalPython(item))
+        .join(", ") +
+      "}"
+    );
+  }
+  if (typeof valor === "boolean") return valor ? "True" : "False";
+  return JSON.stringify(valor);
+}
+
 function snippetDe(lenguaje, metodo, ruta, op) {
   const urlCompleta = location.origin + rutaDeEjemplo(ruta, op);
   const cuerpo = ejemploCuerpo(op);
@@ -629,13 +649,15 @@ function snippetDe(lenguaje, metodo, ruta, op) {
   if (lenguaje === "python") {
     const args = ['"' + urlCompleta + '"'];
     if (op.security) args.push('headers={"Authorization": "Bearer TU_TOKEN"}');
-    if (cuerpo) args.push("json=" + JSON.stringify(cuerpo));
+    if (cuerpo) args.push("json=" + literalPython(cuerpo));
     return ["import requests", "", "r = requests." + metodo.toLowerCase() + "(" + args.join(", ") + ")", "print(r.status_code, r.json())"].join("\n");
   }
 
   let comando = "curl -X " + m + ' "' + urlCompleta + '"';
   if (cuerpo) {
-    comando += ' \\\n  -H "Content-Type: application/json" \\\n  -d ' + "'" + JSON.stringify(cuerpo) + "'";
+    // Las comillas simples dentro del JSON se escapan para que el comando siga siendo válido en la terminal.
+    const datosCurl = JSON.stringify(cuerpo).replace(/'/g, "'\\''");
+    comando += ' \\\n  -H "Content-Type: application/json" \\\n  -d ' + "'" + datosCurl + "'";
   }
   if (op.security) comando += ' \\\n  -H "Authorization: Bearer TU_TOKEN"';
   return comando;

@@ -404,6 +404,9 @@ const PANELES = {
 
 const tituloPanel = document.querySelector("#titulo-panel");
 let panelActivo = "inicio";
+// Paneles cuyo contenido remoto (consola y fuentes) se carga solo la primera
+// vez que se abren: así la portada no gasta peticiones en secciones ocultas.
+const panelesCargados = new Set();
 
 function vibrar() {
   if (window.TALLER_NATIVO && typeof window.TALLER_NATIVO.vibrar === "function") {
@@ -440,6 +443,16 @@ function navegar(panel, opciones) {
   }
 
   document.dispatchEvent(new CustomEvent("taller:panel", { detail: { panel: destino } }));
+
+  // Carga diferida: la consola y las fuentes solo se consultan al abrirlas.
+  if (destino === "probar" && !panelesCargados.has("probar")) {
+    panelesCargados.add("probar");
+    ejecutarConsola("/api/ejemplo-notas/notas");
+  }
+  if (destino === "fuentes" && !panelesCargados.has("fuentes")) {
+    panelesCargados.add("fuentes");
+    cargarFuentes();
+  }
   return destino;
 }
 
@@ -769,16 +782,25 @@ function dibujarPlano() {
   plano.appendChild(cuerpoPlano);
 }
 
+// El plano se redibuja con una pausa breve tras dejar de teclear: analizar el
+// texto y reconstruir el DOM en cada tecla hace que escribir se sienta lento.
+// El nombre y el contador sí se actualizan al instante.
+let temporizadorPlano = null;
+
 function refrescarMeta() {
   const nombre = nombreActual();
   ruta.textContent = nombre ? "/api/" + nombre : "/api/";
   cuenta.textContent = String(descripcionInput.value.length);
-  dibujarPlano();
+  if (temporizadorPlano) clearTimeout(temporizadorPlano);
+  temporizadorPlano = setTimeout(dibujarPlano, 150);
 }
 
 /* 4. Telemetría en Vivo (/api/salud y /api/proveedores) ------------------- */
 
-async function cargarTelemetria() {
+async function cargarTelemetria(opciones) {
+  // Por defecto se respeta la caché corta del servidor (30 s + ETag); solo se
+  // fuerza una lectura nueva cuando la persona pulsa «reintentar» o vuelve la red.
+  const fresco = Boolean(opciones && opciones.fresco);
   const pulsoEstado = document.querySelector("#pulso-estado");
   const pulsoLateral = document.querySelector("#pulso-lateral");
   const estadoConexion = document.querySelector("#estado-conexion");
@@ -789,8 +811,8 @@ async function cargarTelemetria() {
 
   try {
     const [resSalud, resProv] = await Promise.all([
-      fetchApi("/api/salud", { cache: "no-store" }),
-      fetchApi("/api/proveedores", { cache: "no-store" }),
+      fetchApi("/api/salud", fresco ? { cache: "no-store" } : undefined),
+      fetchApi("/api/proveedores", fresco ? { cache: "no-store" } : undefined),
     ]);
     if (resSalud.ok) {
       const salud = await resSalud.json();
@@ -799,7 +821,7 @@ async function cargarTelemetria() {
           "En línea · Caché " +
           (salud.cache ? salud.cache.entradas : 0) +
           " entradas · Normalización " +
-          (salud.normalizacion && salud.normalizacion.activa ? "activa" : "lista");
+          (salud.normalizacion && (salud.normalizacion.activo || salud.normalizacion.activa) ? "activa" : "lista");
       }
       if (pulsoLateral) pulsoLateral.textContent = "Servidor en línea";
       if (estadoConexion) {
@@ -997,13 +1019,16 @@ if (consolaCopiarBtn) {
 
 /* 6. Catálogo de APIs Publicadas (#lista) --------------------------------- */
 
-async function cargarLista() {
+async function cargarLista(opciones) {
+  // Igual que la telemetría: caché corta del servidor salvo pedido expreso
+  // (botón «Recargar» o justo después de publicar una API nueva).
+  const forzar = Boolean(opciones && opciones.forzar === true);
   vaciar(lista);
   lista.appendChild(texto("p", "Cargando catálogo de APIs…", "py-4 text-sm text-stone"));
   let apis = [];
   let fallo = null;
   try {
-    const respuesta = await fetchApi("/api/listar", { cache: "no-store" });
+    const respuesta = await fetchApi("/api/listar", forzar ? { cache: "no-store" } : undefined);
     if (!respuesta.ok) throw new Error("el servidor respondió " + respuesta.status);
     const json = await respuesta.json();
     apis = Array.isArray(json.apis) ? json.apis : [];
@@ -1019,7 +1044,7 @@ async function cargarLista() {
     reintentar.type = "button";
     reintentar.className = "mt-3 text-clay underline-offset-4 hover:underline";
     reintentar.textContent = "Reintentar";
-    reintentar.addEventListener("click", cargarLista);
+    reintentar.addEventListener("click", () => cargarLista({ forzar: true }));
     caja.appendChild(reintentar);
     lista.appendChild(caja);
     return;
@@ -1453,7 +1478,7 @@ forma.addEventListener("submit", async (evento) => {
     const manifiesto = await esperarPublicacion(json.nombre || nombre, huella(descripcion));
     estado.textContent = json.actualiza ? "API actualizada." : "API creada.";
     mostrarResultado(json.nombre || nombre, manifiesto, { token: opciones.token });
-    await cargarLista();
+    await cargarLista({ forzar: true });
   } catch (error) {
     estado.textContent = error.message + " ";
     if (error.enlace) {
@@ -1468,7 +1493,7 @@ forma.addEventListener("submit", async (evento) => {
   }
 });
 
-document.querySelector("#ejemplo").addEventListener("click", () => {
+document.querySelector("#ejemplo")?.addEventListener("click", () => {
   cargarEscenario(EJEMPLO);
   descripcionInput.focus();
 });
@@ -1482,15 +1507,15 @@ if (sorprendemeBtn) {
   });
 }
 
-document.querySelector("#recargar").addEventListener("click", cargarLista);
-nombreInput.addEventListener("input", refrescarMeta);
-descripcionInput.addEventListener("input", refrescarMeta);
+document.querySelector("#recargar")?.addEventListener("click", () => cargarLista({ forzar: true }));
+nombreInput?.addEventListener("input", refrescarMeta);
+descripcionInput?.addEventListener("input", refrescarMeta);
 if (soloLecturaInput) soloLecturaInput.addEventListener("change", refrescarMeta);
 
-conTokenInput.addEventListener("change", () => {
-  tokenModoInput.disabled = !conTokenInput.checked;
+conTokenInput?.addEventListener("change", () => {
+  if (tokenModoInput) tokenModoInput.disabled = !conTokenInput.checked;
 });
-tokenModoInput.disabled = !conTokenInput.checked;
+if (tokenModoInput) tokenModoInput.disabled = !conTokenInput.checked;
 
 /* 8. Explorador de APIs Públicas sin Clave (#fuentes-publicas) ------------ */
 
@@ -1572,9 +1597,12 @@ async function cargarFuentes(opciones) {
 
   let json = null;
   try {
-    const respuesta = await fetchApi("/api/fuentes?" + params.toString(), {
-      cache: "no-store",
-    });
+    // El catálogo se apoya en la caché del servidor (60 s + ETag); al medir
+    // latencia sí se pide fresco, porque el dato es el tiempo de respuesta.
+    const respuesta = await fetchApi(
+      "/api/fuentes?" + params.toString(),
+      probar ? { cache: "no-store" } : undefined
+    );
     json = await respuesta.json();
     if (!respuesta.ok) throw new Error(json.error || "No pude leer las fuentes.");
   } catch (error) {
@@ -1701,10 +1729,13 @@ if (buscarFuentesInput) {
 
 if (probarFuentesBoton) {
   probarFuentesBoton.addEventListener("click", async () => {
+    // Se guarda el contenido original (icono + texto) y se restaura tal cual:
+    // con textContent el icono SVG se perdía para siempre tras la primera prueba.
+    const contenidoOriginal = probarFuentesBoton.innerHTML;
     probarFuentesBoton.disabled = true;
     probarFuentesBoton.textContent = "⏳ Midiendo…";
     await cargarFuentes({ probar: true });
-    probarFuentesBoton.textContent = "⚡ Medir latencia en vivo";
+    probarFuentesBoton.innerHTML = contenidoOriginal;
     setTimeout(() => (probarFuentesBoton.disabled = false), 60000);
   });
 }
@@ -1764,9 +1795,8 @@ function aplicarServidor(valor, opciones) {
   cargarLista();
   if (!fuentesVacia()) cargarFuentes();
   actualizarCodigoConsola();
-  if (!document.querySelector('[data-panel-vista="probar"]').classList.contains("activo")) {
-    /* la consola se ejecutará cuando el usuario entre; no gastamos peticiones */
-  } else {
+  // La consola solo se ejecuta si su pestaña está abierta; si no, al abrirla.
+  if (document.querySelector('[data-panel-vista="probar"]')?.classList.contains("activo")) {
     ejecutarConsola();
   }
   return true;
@@ -1782,7 +1812,7 @@ if (guardarServidorBtn) {
 }
 
 const reintentarConexion = document.querySelector("#reintentar-conexion");
-if (reintentarConexion) reintentarConexion.addEventListener("click", cargarTelemetria);
+if (reintentarConexion) reintentarConexion.addEventListener("click", () => cargarTelemetria({ fresco: true }));
 
 if (botonCompartir) {
   botonCompartir.addEventListener("click", async () => {
@@ -1799,8 +1829,9 @@ if (botonCompartir) {
         await navigator.share(datos);
       } else {
         await navigator.clipboard.writeText(datos.url);
+        const contenidoOriginal = botonCompartir.innerHTML;
         botonCompartir.textContent = "Enlace copiado ✓";
-        setTimeout(() => (botonCompartir.textContent = "Compartir"), 1800);
+        setTimeout(() => (botonCompartir.innerHTML = contenidoOriginal), 1800);
       }
     } catch {
       /* el usuario canceló o no hay share disponible */
@@ -1818,7 +1849,7 @@ if (botonLimpiar) {
     aplicarTema("tema-claro");
     aplicarAcento("acento-indigo");
     if (estadoServidor) estadoServidor.textContent = "Preferencias borradas. Se usan los valores por defecto.";
-    cargarTelemetria();
+    cargarTelemetria({ fresco: true });
   });
 }
 
@@ -1838,7 +1869,7 @@ function vigilarRed(conectado) {
   if (avisoRed) avisoRed.classList.toggle("hidden", conectado);
   const red = document.querySelector("#nativo-red");
   if (red) red.textContent = conectado ? "En línea" : "Sin conexión";
-  if (conectado) cargarTelemetria();
+  if (conectado) cargarTelemetria({ fresco: true });
 }
 
 window.addEventListener("online", () => vigilarRed(true));
@@ -1851,7 +1882,8 @@ async function iniciarNativo() {
   if (insignia) insignia.classList.remove("hidden");
   const ctaDescarga = document.querySelector("#cta-descarga");
   if (ctaDescarga) {
-    ctaDescarga.textContent = "Compartir la app";
+    // Se conserva el icono: se reemplaza el contenido completo, no solo el texto.
+    ctaDescarga.innerHTML = '<svg class="h-4 w-4"><use href="#i-descarga" /></svg> Compartir la app';
     ctaDescarga.setAttribute("data-ir", "ajustes");
   }
   try {
@@ -1874,10 +1906,10 @@ async function iniciarNativo() {
 pintarServidor();
 navegar(panelDelHash() || "inicio", { silencio: true });
 cargarEscenario(ESCENARIOS[0]);
-cargarTelemetria();
 cargarLista();
 actualizarCodigoConsola();
-ejecutarConsola("/api/ejemplo-notas/notas");
-if (fuentesCaja) cargarFuentes();
+// La consola y las fuentes se cargan al abrir su pestaña (ver `navegar`).
+// La telemetría se pide una sola vez, desde `vigilarRed` (antes se pedía dos
+// veces seguidas: la llamada directa y la de este chequeo de red).
 vigilarRed(navigator.onLine !== false);
 iniciarNativo();

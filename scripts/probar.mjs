@@ -1366,6 +1366,57 @@ assert.ok(fs.existsSync(path.join(RAIZ, "PRIVACY.md")), "debe existir PRIVACY.md
 assert.ok(fs.existsSync(path.join(RAIZ, "SECURITY.md")), "debe existir SECURITY.md en la raíz");
 assert.ok(fs.existsSync(path.join(RAIZ, ".well-known/security.txt")));
 
+// --- Interfaz: lo que el JavaScript busca debe existir en su HTML, y cada
+// recurso local enlazado debe estar en el repositorio. Sin DOM a propósito:
+// basta leer los archivos y así un id renombrado en el HTML (que dejaría la
+// página sin funcionar en silencio) rompe aquí y no en producción.
+{
+  const paginas = [
+    ["index.html", "script.js"],
+    ["docs.html", "docs.js"],
+    ["privacidad.html", null],
+  ];
+  for (const [htmlNombre, jsNombre] of paginas) {
+    const html = fs.readFileSync(path.join(RAIZ, htmlNombre), "utf8");
+    const idsEnHtml = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((coincidencia) => coincidencia[1]));
+    if (jsNombre) {
+      const js = fs.readFileSync(path.join(RAIZ, jsNombre), "utf8");
+      const idsEnJs = new Set(
+        [...js.matchAll(/querySelector(?:All)?\("#([\w-]+)"\)/g)].map((coincidencia) => coincidencia[1])
+      );
+      for (const id of idsEnJs) {
+        assert.ok(idsEnHtml.has(id), jsNombre + " busca #" + id + " pero " + htmlNombre + " no lo tiene");
+      }
+    }
+    // Enlaces y recursos locales: las rutas /api/* son funciones y /docs,
+    // /privacidad y /security.txt son alias limpios; el resto son archivos.
+    const aliasLimpios = new Set(["/", "/docs", "/privacidad", "/security.txt"]);
+    for (const coincidencia of html.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)) {
+      const ruta = coincidencia[1];
+      if (aliasLimpios.has(ruta) || ruta.startsWith("/api/")) continue;
+      assert.ok(
+        fs.existsSync(path.join(RAIZ, "." + ruta)),
+        htmlNombre + " enlaza " + ruta + " pero ese archivo no existe"
+      );
+    }
+  }
+  // El sprite de iconos de la portada: todo <use href="#i-…"> debe tener su símbolo.
+  const htmlPortada = fs.readFileSync(path.join(RAIZ, "index.html"), "utf8");
+  const simbolos = new Set([...htmlPortada.matchAll(/<symbol id="(i-[\w-]+)"/g)].map((c) => c[1]));
+  const scriptPortada = fs.readFileSync(path.join(RAIZ, "script.js"), "utf8");
+  for (const texto of [htmlPortada, scriptPortada]) {
+    for (const coincidencia of texto.matchAll(/href="#(i-[\w-]+)"/g)) {
+      assert.ok(simbolos.has(coincidencia[1]), "falta el símbolo " + coincidencia[1] + " en el sprite");
+    }
+  }
+  // Regresiones puntuales ya corregidas (ver docs/VALIDACION.md):
+  // /api/salud devuelve normalizacion.activo; el snippet Python de /docs debe
+  // emitir literales Python (True/None), no JSON tal cual.
+  assert.ok(scriptPortada.includes("normalizacion.activo"), "la telemetría debe leer normalizacion.activo");
+  const docsJs = fs.readFileSync(path.join(RAIZ, "docs.js"), "utf8");
+  assert.ok(docsJs.includes("literalPython(cuerpo)"), "el snippet Python debe usar literalPython()");
+}
+
 // --- Servidor local: las rutas principales responden como en Vercel.
 const { spawn } = await import("node:child_process");
 const puerto = 4300 + Math.floor(Math.random() * 400);
@@ -1430,4 +1481,4 @@ try {
 if (ENTORNO_FUENTES === undefined) delete process.env.TALLER_FUENTES;
 else process.env.TALLER_FUENTES = ENTORNO_FUENTES;
 
-console.log("Pruebas ok: lector, motor, entrada, registro, generación, OpenAPI, límites, token, caché, índices, seguridad, fuentes públicas y servidor local (" + registradas.length + " API(s)).");
+console.log("Pruebas ok: lector, motor, entrada, registro, generación, OpenAPI, límites, token, caché, índices, seguridad, fuentes públicas, interfaz y servidor local (" + registradas.length + " API(s)).");

@@ -159,17 +159,29 @@ const servidor = http.createServer(async (req, res) => {
   const archivo = estatico(ruta);
   if (archivo) {
     try {
-      const datos = fs.readFileSync(path.join(RAIZ, archivo));
+      const destino = path.join(RAIZ, archivo);
+      const stats = fs.statSync(destino);
       const extension = path.extname(archivo);
-      res.statusCode = 200;
-      res.setHeader("Content-Type", TIPOS[extension] || "application/octet-stream");
-      // El CSS se revalida: si cambia, el navegador no puede quedarse con el viejo.
+      // ETag débil por tamaño+fecha: con `no-cache` el navegador revalida en
+      // cada visita, pero si nada cambió respondemos 304 sin cuerpo (antes se
+      // enviaba el archivo completo cada vez, también en local).
+      const etag = 'W/"' + stats.size + "-" + Math.trunc(stats.mtimeMs) + '"';
+      res.setHeader("ETag", etag);
+      // El CSS y el JS se revalidan: si cambian, el navegador no se queda con el viejo.
       // Las fuentes sí son inmutables (su contenido nunca cambia).
       res.setHeader(
         "Cache-Control",
         extension === ".woff2" ? CACHE_INMUTABLE : "no-cache"
       );
-      res.end(datos);
+      const pedidos = String(req.headers["if-none-match"] || "");
+      if (pedidos.split(",").some((valor) => valor.trim() === etag || valor.trim() === "*")) {
+        res.statusCode = 304;
+        res.end();
+        return;
+      }
+      res.statusCode = 200;
+      res.setHeader("Content-Type", TIPOS[extension] || "application/octet-stream");
+      res.end(req.method && req.method.toUpperCase() === "HEAD" ? undefined : fs.readFileSync(destino));
       return;
     } catch {
       /* Sigue: puede ser una API. */

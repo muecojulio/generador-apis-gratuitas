@@ -197,8 +197,10 @@ Detalles, firma y solución de problemas: **[docs/APP-NATIVA.md](docs/APP-NATIVA
 ## Uso diario
 
 1. Abre tu sitio en Vercel (o la app).
-2. Ve a **Diseñar API**, escribe el nombre de la ruta (por ejemplo `tienda-barrio`) y la descripción de
-   tablas, campos y acciones.
+2. Ve a **Diseñar API** y escribe tu idea en una o dos frases (por ejemplo «una API para mi taquería
+   con platillos y pedidos»): el motor crea las tablas y los campos en automático y la vista previa lo
+   muestra al instante. El nombre de la ruta se sugiere solo (`taqueria`); puedes cambiarlo. Si quieres
+   detallar tablas, campos y reglas («Tabla productos con campos: …»), eso se respeta tal cual.
 3. Ajusta si quieres: solo lectura, token, registros, tamaño o retención.
 4. Pulsa **Publicar API en la nube**.
 5. En uno o dos minutos, `/api/tienda-barrio` responde. Pulsa **Probar en consola** para verlo al instante.
@@ -237,7 +239,7 @@ curl -X POST https://TU-SITIO.vercel.app/api/generar \
   }'
 ```
 
-La respuesta es `202` con la dirección de la documentación. La descripción es obligatoria (20–8.000 caracteres).
+La respuesta es `202` con la dirección de la documentación. La descripción es obligatoria (10–8.000 caracteres): basta una idea breve de una frase, porque el motor completa tablas y campos en automático (y la IA configurada, si la hay, afina el diseño).
 
 ---
 

@@ -150,8 +150,14 @@ module.exports = async function handler(req, res) {
     const descripcion = String(entrada.descripcion || "")
       .replace(CONTROL, "")
       .trim();
-    if (descripcion.length < 20) {
-      http.enviarJson(req, res, 400, { error: "Cuéntame un poco más: tablas, campos y qué se puede hacer." }, { publico: false });
+    if (descripcion.length < 10) {
+      http.enviarJson(
+        req,
+        res,
+        400,
+        { error: "Escribe tu idea en una frase (al menos 10 caracteres): con eso basta, el motor completa tablas y campos." },
+        { publico: false }
+      );
       return;
     }
     if (descripcion.length > 8000) {

@@ -76,136 +76,6 @@ function fetchApi(ruta, opciones) {
   return fetch(urlApi(ruta), opciones);
 }
 
-const ESCENARIOS = [
-  {
-    id: "tienda-barrio",
-    icono: "🏪",
-    etiqueta: "Comercio",
-    titulo: "Tienda de Barrio",
-    nombre: "tienda-barrio",
-    texto: [
-      "Tabla productos con campos:",
-      "- nombre (texto, obligatorio, máximo 80)",
-      "- precio (número, obligatorio, mínimo 0)",
-      "- existencias (entero, obligatorio)",
-      "- activo (sí o no)",
-      "",
-      "Tabla categorias con campos nombre y descripcion.",
-      "Quiero listar, crear, actualizar y borrar.",
-      "El precio no puede ser negativo.",
-    ].join("\n"),
-  },
-  {
-    id: "atlas-viajes",
-    icono: "🌍",
-    etiqueta: "Normalización",
-    titulo: "Atlas y Divisas",
-    nombre: "atlas-viajes",
-    texto: [
-      "Tabla destinos con campos:",
-      "- nombre (texto, obligatorio, máximo 90)",
-      "- pais (texto, obligatorio, máximo 80)",
-      "- ciudad (texto, obligatorio, máximo 80)",
-      "- moneda (texto, obligatorio, máximo 12)",
-      "- presupuesto-diario (número, obligatorio, mínimo 1)",
-      "- visitado (sí o no)",
-      "",
-      "Tabla bitacoras con campos:",
-      "- destino (texto, obligatorio)",
-      "- fecha (fecha, obligatorio)",
-      "- notas (texto, máximo 400)",
-    ].join("\n"),
-  },
-  {
-    id: "taqueria-sol",
-    icono: "🌮",
-    etiqueta: "Gastronomía",
-    titulo: "Taquería & Pedidos",
-    nombre: "taqueria-sol",
-    texto: [
-      "Tabla platillos con campos:",
-      "- nombre (texto, obligatorio, máximo 70)",
-      "- precio (número, obligatorio, mínimo 1)",
-      "- picante (entero, mínimo 0, máximo 5)",
-      "- vegetariano (sí o no)",
-      "",
-      "Tabla comandas con campos:",
-      "- mesa (entero, obligatorio, mínimo 1)",
-      "- platillo (texto, obligatorio)",
-      "- cantidad (entero, obligatorio, mínimo 1)",
-      "- entregada (sí o no)",
-    ].join("\n"),
-  },
-  {
-    id: "club-atletico",
-    icono: "🏋️",
-    etiqueta: "Deporte",
-    titulo: "Club Deportivo",
-    nombre: "club-atletico",
-    texto: [
-      "Tabla atletas con campos:",
-      "- nombre (texto, obligatorio, máximo 80)",
-      "- correo (email, obligatorio)",
-      "- ciudad (texto, obligatorio)",
-      "- alta (fecha, obligatorio)",
-      "- activo (sí o no)",
-      "",
-      "Tabla entrenamientos con campos:",
-      "- disciplina (texto, obligatorio)",
-      "- duracion-minutos (entero, obligatorio, mínimo 10)",
-      "- intensidad (texto, obligatorio)",
-    ].join("\n"),
-  },
-  {
-    id: "biblioteca-barrio",
-    icono: "📚",
-    etiqueta: "Cultura",
-    titulo: "Biblioteca Abierta",
-    nombre: "biblioteca-barrio",
-    texto: [
-      "Tabla libros con campos:",
-      "- titulo (texto, obligatorio, máximo 120)",
-      "- autor (texto, obligatorio, máximo 90)",
-      "- anio (entero, mínimo 1450, máximo 2030)",
-      "- disponible (sí o no)",
-      "",
-      "Tabla prestamos con campos:",
-      "- libro (texto, obligatorio)",
-      "- lector (email, obligatorio)",
-      "- fecha-entrega (fecha, obligatorio)",
-    ].join("\n"),
-  },
-  {
-    id: "torneo-arcade",
-    icono: "🎮",
-    etiqueta: "Juegos",
-    titulo: "Liga Arcade",
-    nombre: "torneo-arcade",
-    texto: [
-      "Tabla jugadores con campos:",
-      "- alias (texto, obligatorio, máximo 40)",
-      "- pais (texto, obligatorio)",
-      "- puntos-totales (entero, obligatorio, mínimo 0)",
-      "- invicto (sí o no)",
-      "",
-      "Tabla partidas con campos:",
-      "- juego (texto, obligatorio)",
-      "- ganador (texto, obligatorio)",
-      "- puntaje (entero, obligatorio, mínimo 0)",
-      "- fecha (fecha, obligatorio)",
-    ].join("\n"),
-  },
-  {
-    id: "cafe-esquina",
-    icono: "☕",
-    etiqueta: "Idea breve",
-    titulo: "Café de la Esquina",
-    nombre: "cafe-esquina",
-    texto: "Una API para una cafetería: lleva los platillos del menú y los pedidos de cada mesa.",
-  },
-];
-
-const EJEMPLO = ESCENARIOS[0];
 
 const MOTORES = {
   gemini: "Gemini (capa gratuita)",
@@ -487,52 +357,7 @@ window.addEventListener("hashchange", () => {
   if (destino) navegar(destino, { silencio: true });
 });
 
-/* 2. Galería de Escenarios Creativos y Asistente de Bloques --------------- */
-
-const galeriaEscenarios = document.querySelector("#galeria-escenarios");
-
-function cargarEscenario(escenario) {
-  if (!escenario) return;
-  nombreInput.value = escenario.nombre;
-  descripcionInput.value = escenario.texto;
-  refrescarMeta();
-  if (galeriaEscenarios) {
-    for (const tarjeta of galeriaEscenarios.querySelectorAll("[data-escenario]")) {
-      const activo = tarjeta.getAttribute("data-escenario") === escenario.id;
-      tarjeta.className =
-        "flex flex-col justify-between rounded-2xl p-3 text-left transition-all " +
-        (activo ? "tarjeta-destacada" : "tarjeta-viva tarjeta-elevada");
-    }
-  }
-}
-
-function pintarGaleriaEscenarios() {
-  if (!galeriaEscenarios) return;
-  vaciar(galeriaEscenarios);
-  for (const escenario of ESCENARIOS) {
-    const tarjeta = document.createElement("button");
-    tarjeta.type = "button";
-    tarjeta.setAttribute("data-escenario", escenario.id);
-    tarjeta.className = "tarjeta-viva tarjeta-elevada flex flex-col justify-between rounded-2xl p-3 text-left";
-
-    const arriba = document.createElement("div");
-    const filaIcono = document.createElement("div");
-    filaIcono.className = "flex items-center justify-between gap-1";
-    filaIcono.appendChild(texto("span", escenario.icono, "text-lg"));
-    filaIcono.appendChild(
-      texto("span", escenario.etiqueta, "rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-stone")
-    );
-    arriba.appendChild(filaIcono);
-    arriba.appendChild(texto("p", escenario.titulo, "mt-2 text-xs font-semibold text-ivory"));
-    tarjeta.appendChild(arriba);
-
-    tarjeta.appendChild(texto("p", "/api/" + escenario.nombre, "mt-2 font-mono text-[10px] text-clay"));
-    tarjeta.addEventListener("click", () => cargarEscenario(escenario));
-    galeriaEscenarios.appendChild(tarjeta);
-  }
-}
-
-pintarGaleriaEscenarios();
+/* 2. Asistente de bloques: fragmentos listos para pegar en la descripción */
 
 const fragmentosBloques = {
   tabla: "\n\nTabla nuevos_registros con campos:\n- nombre (texto, obligatorio, máximo 80)\n- activo (sí o no)",
@@ -611,18 +436,10 @@ function dibujarPlano() {
     vacio.appendChild(
       texto(
         "p",
-        "Elige una chispa creativa de arriba o escribe tu idea en una frase (ej. «una API para mi taquería con platillos y pedidos»): el motor crea las tablas y los campos en automático y aquí ves el diagrama en tiempo real.",
+        "Escribe tu idea en una frase en la caja de arriba (ej. «una API para mi taquería con platillos y pedidos»): el motor crea las tablas y los campos en automático y aquí ves el diagrama en tiempo real.",
         "mt-1 text-xs leading-relaxed text-stone"
       )
     );
-    const botonRapido = texto(
-      "button",
-      "⚡ Cargar ejemplo «Atlas y Divisas»",
-      "chip-interactivo mt-3 rounded-xl px-3.5 py-2 text-xs font-medium text-clay"
-    );
-    botonRapido.type = "button";
-    botonRapido.addEventListener("click", () => cargarEscenario(ESCENARIOS[1]));
-    vacio.appendChild(botonRapido);
     plano.appendChild(vacio);
     return;
   }
@@ -1501,20 +1318,6 @@ forma.addEventListener("submit", async (evento) => {
   }
 });
 
-document.querySelector("#ejemplo")?.addEventListener("click", () => {
-  cargarEscenario(EJEMPLO);
-  descripcionInput.focus();
-});
-
-const sorprendemeBtn = document.querySelector("#sorprendeme");
-if (sorprendemeBtn) {
-  let ultimoIndice = 0;
-  sorprendemeBtn.addEventListener("click", () => {
-    ultimoIndice = (ultimoIndice + 1 + Math.floor(Math.random() * (ESCENARIOS.length - 1))) % ESCENARIOS.length;
-    cargarEscenario(ESCENARIOS[ultimoIndice]);
-  });
-}
-
 document.querySelector("#recargar")?.addEventListener("click", () => cargarLista({ forzar: true }));
 nombreInput?.addEventListener("input", refrescarMeta);
 descripcionInput?.addEventListener("input", refrescarMeta);
@@ -1909,11 +1712,10 @@ async function iniciarNativo() {
   }
 }
 
-/* Inicialización con escenario vivo para que nunca luzca vacío ----------- */
+/* Inicialización: la mesa empieza vacía, lista para tu descripción -------- */
 
 pintarServidor();
 navegar(panelDelHash() || "inicio", { silencio: true });
-cargarEscenario(ESCENARIOS[0]);
 cargarLista();
 actualizarCodigoConsola();
 // La consola y las fuentes se cargan al abrir su pestaña (ver `navegar`).

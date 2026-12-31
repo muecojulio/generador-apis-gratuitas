@@ -1323,6 +1323,10 @@ const soloClima = fuentesGithub.muestra(copiaLocal, { categoria: "Weather", limi
 assert.ok(soloClima.fuentes.every((fuente) => fuente.categoria === "Weather"));
 const soloClimaEs = fuentesGithub.muestra(copiaLocal, { categoria: "Clima", limite: 50 });
 assert.equal(soloClimaEs.total, soloClima.total, "el índice secundario de categorías admite el nombre en español");
+const buscadasM = fuentesGithub.muestra(copiaLocal, { buscar: "musica", limite: 200 });
+assert.ok(buscadasM.total > 0, "la búsqueda sin acentos encuentra la categoría Música");
+assert.ok(buscadasM.fuentes.every((fuente) => (fuente.nombre + " " + fuente.descripcion + " " + fuente.categoriaEs).toLowerCase().includes("musica") || fuente.categoria === "Music"), "la búsqueda por texto solo trae coincidencias");
+assert.ok(copiaLocal.actualizado, "la copia local trae su fecha de actualización");
 
 fuentesGithub.__pruebas.fijarFetch(async () =>
   respuestaFalsa({ content: Buffer.from(markdown, "utf8").toString("base64"), encoding: "base64" })

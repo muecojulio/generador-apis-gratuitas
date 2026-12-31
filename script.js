@@ -1395,6 +1395,18 @@ function tarjetaFuente(fuente, prueba) {
   return tarjeta;
 }
 
+/** Fecha en palabras («31 de diciembre de 2026») o cadena vacía si no vale. */
+function fechaLegible(iso) {
+  if (!iso) return "";
+  const fecha = new Date(iso);
+  if (Number.isNaN(fecha.getTime())) return "";
+  try {
+    return fecha.toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
+  } catch {
+    return String(iso).slice(0, 10);
+  }
+}
+
 async function cargarFuentes(opciones) {
   if (!fuentesCaja) return;
   const probar = Boolean(opciones && opciones.probar);
@@ -1475,6 +1487,23 @@ async function cargarFuentes(opciones) {
         "p",
         "Catálogo comunitario bajo licencia MIT filtrado a las APIs que no piden clave y usan HTTPS. Respaldado localmente en catalogos/fuentes-publicas.json.",
         "mt-1.5 text-xs leading-relaxed text-stone"
+      )
+    );
+
+    // Frescura visible: si el catálogo viene de hoy o de la copia de respaldo.
+    const fechaCat = fechaLegible(json.github.actualizado);
+    bloque.appendChild(
+      texto(
+        "p",
+        json.github.enVivo
+          ? "Leído hoy mismo desde GitHub" +
+            (fechaCat ? " · actualizado el " + fechaCat : "") +
+            "."
+          : "Sin conexión con GitHub: se muestra la copia local" +
+            (fechaCat ? " del " + fechaCat : "") +
+            "." +
+            (json.github.aviso ? " " + json.github.aviso : ""),
+        "mt-1 text-xs leading-relaxed text-stone"
       )
     );
 

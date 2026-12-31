@@ -111,6 +111,44 @@ assert.ok(
   "la tabla clientes debe completarse con sus campos típicos"
 );
 
+// Al revés: con descripción detallada manda lo escrito y el nombre dado,
+// aunque el tema sugiera otro nombre o tablas típicas distintas.
+const taqueriaDetallada = analizar(
+  [
+    "Tabla platillos con campos:",
+    "- nombre (texto, obligatorio, máximo 70)",
+    "- precio (número, obligatorio, mínimo 1)",
+    "- picante (entero, mínimo 0, máximo 5)",
+    "- vegetariano (sí o no)",
+    "",
+    "Tabla comandas con campos mesa y cantidad.",
+  ].join("\n"),
+  "la-esquina-azul"
+);
+assert.equal(taqueriaDetallada.nombre, "la-esquina-azul", "el nombre escrito manda sobre el tema");
+assert.deepEqual(
+  taqueriaDetallada.recursos.map((recurso) => recurso.nombre),
+  ["platillos", "comandas"],
+  "las tablas detalladas se respetan exactas, sin inferir otras"
+);
+const picante = taqueriaDetallada.recursos[0].campos.find((campo) => campo.nombre === "picante");
+assert.equal(picante.min, 0);
+assert.equal(picante.max, 5);
+const precioDetallado = taqueriaDetallada.recursos[0].campos.find((campo) => campo.nombre === "precio");
+assert.equal(precioDetallado.min, 1);
+assert.equal(precioDetallado.requerido, true);
+
+// Campos que no son los típicos del tema: no se rellenan con otros.
+const raros = analizar(
+  "Tabla productos con campos:\n- sku (texto, obligatorio)\n- costo (número, obligatorio, mínimo 0)",
+  "raros-demo"
+);
+assert.deepEqual(
+  raros.recursos.find((recurso) => recurso.nombre === "productos").campos.map((campo) => campo.nombre),
+  ["sku", "costo"],
+  "los campos ajenos a lo típico se quedan tal cual"
+);
+
 // Un plano de IA con basura alrededor se limpia igual.
 const sucio = normalizar(
   { titulo: "Notas", recursos: [{ nombre: "Notas", campos: [{ nombre: "Titulo", tipo: "texto", requerido: true }] }] },
@@ -732,6 +770,54 @@ try {
     specIdea.recursos.some((recurso) => recurso.nombre === "pedidos"),
     "la idea breve debe crear pedidos en automático"
   );
+
+  // Descripción larga detallada con su propio nombre: convive con las demás
+  // APIs creadas antes y, al regenerarla, conserva su nombre con el texto nuevo.
+  const largaTaqueria = [
+    "Tabla platillos con campos:",
+    "- nombre (texto, obligatorio, máximo 70)",
+    "- precio (número, obligatorio, mínimo 1)",
+    "- picante (entero, mínimo 0, máximo 5)",
+    "",
+    "Tabla comandas con campos mesa y cantidad.",
+  ].join("\n");
+  const largaCreada = disenar({
+    ...entorno,
+    NOMBRE: "taqueria-larga",
+    DESCRIPCION: largaTaqueria,
+    SOLO_LECTURA: "",
+    LIMITES: "",
+    TOKEN_ACCION: "",
+    TOKEN_HASH: "",
+  });
+  assert.equal(largaCreada.status, 0, largaCreada.stderr);
+  const specLarga = JSON.parse(fs.readFileSync(path.join(temporal, "api/taqueria-larga/spec.json"), "utf8"));
+  assert.equal(specLarga.nombre, "taqueria-larga", "la API detallada lleva el nombre dado");
+  assert.ok(specLarga.recursos.some((recurso) => recurso.nombre === "platillos"));
+  const nombresEnCatalogo = JSON.parse(fs.readFileSync(path.join(temporal, "catalogo.json"), "utf8")).apis.map(
+    (api) => api.nombre
+  );
+  assert.ok(nombresEnCatalogo.includes("taqueria-larga"), "el catálogo incluye la API nueva");
+  assert.ok(nombresEnCatalogo.includes("prueba-descripcion"), "y conserva las anteriores");
+
+  const largaEditada = largaTaqueria + "\nEl nombre es obligatorio.";
+  const largaRegenerada = disenar({
+    ...entorno,
+    NOMBRE: "taqueria-larga",
+    DESCRIPCION: largaEditada,
+    SOLO_LECTURA: "",
+    LIMITES: "",
+    TOKEN_ACCION: "",
+    TOKEN_HASH: "",
+  });
+  assert.equal(largaRegenerada.status, 0, largaRegenerada.stderr);
+  const specLarga2 = JSON.parse(fs.readFileSync(path.join(temporal, "api/taqueria-larga/spec.json"), "utf8"));
+  assert.equal(specLarga2.nombre, "taqueria-larga", "al regenerar conserva su nombre");
+  assert.equal(specLarga2.huella, huella(largaEditada), "al regenerar toma el texto nuevo");
+
+  const reservadaCli = disenar({ ...entorno, NOMBRE: "Docs", DESCRIPCION: largaTaqueria });
+  assert.notEqual(reservadaCli.status, 0, "el nombre reservado no se crea por CLI");
+  assert.equal(fs.existsSync(path.join(temporal, "api/docs/spec.json")), false);
 } finally {
   fs.rmSync(temporal, { recursive: true, force: true });
 }

@@ -1327,6 +1327,24 @@ const buscadasM = fuentesGithub.muestra(copiaLocal, { buscar: "musica", limite: 
 assert.ok(buscadasM.total > 0, "la búsqueda sin acentos encuentra la categoría Música");
 assert.ok(buscadasM.fuentes.every((fuente) => (fuente.nombre + " " + fuente.descripcion + " " + fuente.categoriaEs).toLowerCase().includes("musica") || fuente.categoria === "Music"), "la búsqueda por texto solo trae coincidencias");
 assert.ok(copiaLocal.actualizado, "la copia local trae su fecha de actualización");
+assert.ok(
+  fuentesGithub.traducirDescripcion("Live cryptocurrency prices").toLowerCase().includes("en vivo"),
+  "las frases frecuentes se traducen (Live … en vivo)"
+);
+assert.ok(
+  fuentesGithub.traducirDescripcion("Weather forecast API").includes("API de"),
+  "el sufijo API se vuelve «API de …»"
+);
+assert.match(
+  fuentesGithub.traducirDescripcion("Free stock photos"),
+  /fotos de stock gratis/i,
+  "las fotos de stock gratis quedan en español"
+);
+const traducidas = fuentesGithub.muestra(copiaLocal, { limite: 200 });
+assert.ok(
+  traducidas.fuentes.some((fuente) => fuente.descripcionEs),
+  "muestra() incluye la descripción en español cuando se puede traducir"
+);
 
 fuentesGithub.__pruebas.fijarFetch(async () =>
   respuestaFalsa({ content: Buffer.from(markdown, "utf8").toString("base64"), encoding: "base64" })

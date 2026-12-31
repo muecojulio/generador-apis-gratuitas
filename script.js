@@ -1485,7 +1485,7 @@ async function cargarFuentes(opciones) {
     bloque.appendChild(
       texto(
         "p",
-        "Catálogo comunitario bajo licencia MIT filtrado a las APIs que no piden clave y usan HTTPS. Respaldado localmente en catalogos/fuentes-publicas.json.",
+        "Catálogo comunitario bajo licencia MIT filtrado a las APIs que no piden clave y usan HTTPS. Descripciones traducidas al español automáticamente. Respaldado localmente en catalogos/fuentes-publicas.json.",
         "mt-1.5 text-xs leading-relaxed text-stone"
       )
     );
@@ -1530,8 +1530,10 @@ async function cargarFuentes(opciones) {
         );
         item.appendChild(cabItem);
 
-        if (fuente.descripcion) {
-          item.appendChild(texto("p", fuente.descripcion, "mt-1.5 line-clamp-2 text-[11px] text-stone"));
+        if (fuente.descripcionEs || fuente.descripcion) {
+          item.appendChild(
+            texto("p", fuente.descripcionEs || fuente.descripcion, "mt-1.5 line-clamp-2 text-[11px] text-stone")
+          );
         }
         listaGithub.appendChild(item);
       }

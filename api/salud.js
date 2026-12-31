@@ -19,14 +19,19 @@ const { estadoProveedores } = require("../lib/ia.mjs");
 
 const DIRECTORIO = __dirname;
 
+// El conteo no cambia mientras vive la instancia: se calcula una sola vez.
+let funcionesCacheadas = null;
+
 function contarFunciones() {
+  if (funcionesCacheadas !== null) return funcionesCacheadas;
   try {
     const fijos = fs.readdirSync(DIRECTORIO).filter((archivo) => archivo.endsWith(".js")).length;
     const dinamicos = fs.existsSync(path.join(DIRECTORIO, "[nombre]")) ? 2 : 0;
-    return fijos + dinamicos;
+    funcionesCacheadas = fijos + dinamicos;
   } catch {
     return null;
   }
+  return funcionesCacheadas;
 }
 
 module.exports = function handler(req, res) {

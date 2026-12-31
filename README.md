@@ -146,6 +146,7 @@ catalogos/                 -> copias locales de catálogos (fuentes públicas de
 catalogos/fuentes-publicas.json -> 958 APIs sin clave con su licencia y fecha
 privacidad.html            -> política de privacidad (sin cookies ni analítica)
 docs.html / docs.js        -> vista de documentación (estática, sin función de Vercel)
+docs/                      -> guías para desarrollar: APP-NATIVA.md y VALIDACION.md (qué se probó y qué se corrigió)
 ```
 
 Tres detalles importantes, explicados sin tecnicismos:

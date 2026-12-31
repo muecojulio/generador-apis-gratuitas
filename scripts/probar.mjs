@@ -26,6 +26,7 @@ import {
   huella,
   normalizar,
   normalizarLimites,
+  proponerNombre,
   LIMITES_POR_DEFECTO,
   slugValido,
 } from "../lib/motor.mjs";
@@ -84,6 +85,31 @@ assert.equal(slugValido("estado"), false, "«estado» es una ruta interna y no s
 assert.equal(slugValido("tienda-barrio"), true);
 assert.equal(slugValido("plantillas"), true, "el antiguo nombre de la ruta ya está disponible");
 assert.equal(slugValido("Tienda Barrio"), false);
+
+// Una idea breve (una o dos frases) se completa en automático: el motor
+// propone las tablas típicas del tema o las entidades mencionadas.
+const taqueria = analizar(
+  "Una API para una taquería: lleva los platillos del menú y los pedidos de cada mesa",
+  "taqueria"
+);
+assert.ok(taqueria.recursos.find((recurso) => recurso.nombre === "platillos"));
+assert.ok(taqueria.recursos.find((recurso) => recurso.nombre === "pedidos"));
+const platillo = taqueria.recursos.find((recurso) => recurso.nombre === "platillos");
+assert.ok(platillo.campos.find((campo) => campo.nombre === "precio" && campo.requerido));
+assert.equal(proponerNombre("Una API para una taquería con platillos y pedidos"), "taqueria");
+assert.equal(proponerNombre("Quiero llevar inventario de productos"), "productos");
+assert.equal(proponerNombre("API para gestionar clientes con nombre y correo"), "clientes");
+const clientesBreves = analizar("API para gestionar clientes con nombre y correo", "clientes");
+assert.equal(clientesBreves.recursos.length, 1);
+assert.equal(clientesBreves.recursos[0].nombre, "clientes");
+assert.ok(
+  clientesBreves.recursos[0].campos.find((campo) => campo.nombre === "correo" && campo.tipo === "email"),
+  "el campo correo mencionado debe adoptar el tipo típico"
+);
+assert.ok(
+  clientesBreves.recursos[0].campos.find((campo) => campo.nombre === "telefono"),
+  "la tabla clientes debe completarse con sus campos típicos"
+);
 
 // Un plano de IA con basura alrededor se limpia igual.
 const sucio = normalizar(
@@ -533,9 +559,10 @@ try {
   assert.equal(sinAjustes.tokenHash, "");
 
   // La descripción siempre es obligatoria, incluso en pedidos del cliente antiguo.
+  // Basta una idea breve (>= 10 caracteres): el motor completa solo lo demás.
   for (const body of [
     { nombre: "sin-descripcion" },
-    { nombre: "descripcion-corta", descripcion: "Tabla notas." },
+    { nombre: "descripcion-corta", descripcion: "hola" },
     { nombre: "pedido-antiguo", plantilla: "notas" },
     { nombre: "descripcion-larga", descripcion: "x".repeat(8001) },
   ]) {
@@ -545,6 +572,13 @@ try {
     assert.equal(rechazado.json().status, 400, body.nombre + " debe rechazarse");
     assert.equal(llamadas.length, antes, "una descripción inválida no debe llamar a GitHub");
   }
+
+  const ideaBrevePost = respuestaJson();
+  await handlerGenerar(
+    { method: "POST", headers: {}, body: { nombre: "idea-breve", descripcion: "Una API para una taquería con platillos y pedidos" } },
+    ideaBrevePost.res
+  );
+  assert.equal(ideaBrevePost.json().status, 202, "una idea breve en una frase debe aceptarse");
 
   const reservado = respuestaJson();
   await handlerGenerar(
@@ -676,6 +710,28 @@ try {
   assert.equal(actualizado.soloLectura, generado.soloLectura);
   assert.deepEqual(actualizado.limites, generado.limites);
   assert.deepEqual(actualizado.auth, generado.auth);
+
+  const conIdeaBreve = disenar({
+    ...entorno,
+    NOMBRE: "prueba-idea-breve",
+    DESCRIPCION: "Una API para una taquería: lleva los platillos del menú y los pedidos de cada mesa",
+    SOLO_LECTURA: "1",
+    LIMITES: "",
+    TOKEN_ACCION: "",
+    TOKEN_HASH: "",
+  });
+  assert.equal(conIdeaBreve.status, 0, conIdeaBreve.stderr);
+  const specIdea = JSON.parse(
+    fs.readFileSync(path.join(temporal, "api/prueba-idea-breve/spec.json"), "utf8")
+  );
+  assert.ok(
+    specIdea.recursos.some((recurso) => recurso.nombre === "platillos"),
+    "la idea breve debe crear platillos en automático"
+  );
+  assert.ok(
+    specIdea.recursos.some((recurso) => recurso.nombre === "pedidos"),
+    "la idea breve debe crear pedidos en automático"
+  );
 } finally {
   fs.rmSync(temporal, { recursive: true, force: true });
 }

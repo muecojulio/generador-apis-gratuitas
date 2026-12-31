@@ -195,6 +195,14 @@ const ESCENARIOS = [
       "- fecha (fecha, obligatorio)",
     ].join("\n"),
   },
+  {
+    id: "cafe-esquina",
+    icono: "☕",
+    etiqueta: "Idea breve",
+    titulo: "Café de la Esquina",
+    nombre: "cafe-esquina",
+    texto: "Una API para una cafetería: lleva los platillos del menú y los pedidos de cada mesa.",
+  },
 ];
 
 const EJEMPLO = ESCENARIOS[0];
@@ -261,7 +269,7 @@ function dormir(ms) {
 function nombreActual() {
   const escrito = slug(nombreInput.value);
   if (escrito) return escrito;
-  if (descripcionInput.value.trim().length >= 8) return proponerNombre(descripcionInput.value);
+  if (descripcionInput.value.trim().length >= 5) return proponerNombre(descripcionInput.value);
   return "";
 }
 
@@ -596,14 +604,14 @@ function dibujarPlano() {
   const nombre = nombreActual();
   const descripcion = descripcionInput.value.trim();
 
-  if (!nombre || descripcion.length < 20) {
+  if (!nombre || descripcion.length < 10) {
     const vacio = document.createElement("div");
     vacio.className = "mt-4 rounded-2xl border border-dashed border-line bg-ink/50 p-5 text-center";
     vacio.appendChild(texto("p", "🧬 El lienzo de arquitectura está listo", "text-sm font-medium text-ivory"));
     vacio.appendChild(
       texto(
         "p",
-        "Elige una de las 6 chispas creativas de arriba o escribe al menos 20 caracteres para ver el diagrama de tablas, rutas HTTP y JSON en tiempo real.",
+        "Elige una chispa creativa de arriba o escribe tu idea en una frase (ej. «una API para mi taquería con platillos y pedidos»): el motor crea las tablas y los campos en automático y aquí ves el diagrama en tiempo real.",
         "mt-1 text-xs leading-relaxed text-stone"
       )
     );
@@ -1440,8 +1448,8 @@ forma.addEventListener("submit", async (evento) => {
   const nombre = nombreActual();
   resultado.classList.add("hidden");
 
-  if (!nombre || descripcion.length < 20) {
-    estado.textContent = "Escribe un nombre y cuenta las tablas, los campos y las acciones deseadas.";
+  if (!nombre || descripcion.length < 10) {
+    estado.textContent = "Escribe un nombre y tu idea en una frase: con eso basta, el motor completa tablas y campos.";
     return;
   }
   if (!nombreValido(nombre)) {

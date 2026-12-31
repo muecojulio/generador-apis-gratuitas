@@ -95,8 +95,8 @@ if (!slugValido(nombre)) {
   console.error("Nombre inválido. Usa letras minúsculas, números y guiones (2 a 48 caracteres).");
   process.exit(1);
 }
-if (descripcion.length < 20) {
-  console.error("La descripción es demasiado corta: cuenta tablas, campos y acciones.");
+if (descripcion.length < 3) {
+  console.error("La descripción es demasiado corta: escribe al menos una idea de lo que quieres guardar.");
   process.exit(1);
 }
 

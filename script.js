@@ -757,6 +757,15 @@ function actualizarCodigoConsola() {
   consolaCodigo.textContent = generarFragmentoCodigo(url, lenguajeConsola);
 }
 
+/** Veredicto en palabras de la consola: si la API funciona o no, y por qué no. */
+function veredictoConsola(respuesta) {
+  const peligro = "borde-peligro fondo-peligro tono-peligro";
+  if (!respuesta) return ["✗ Sin conexión con la API", peligro];
+  if (respuesta.ok) return ["✓ La API funciona", "borde-exito fondo-exito tono-exito"];
+  if (respuesta.status === 404) return ["✗ La API no existe (revisa el nombre o la ruta)", peligro];
+  return ["✗ La API no responde bien (HTTP " + respuesta.status + ")", peligro];
+}
+
 async function ejecutarConsola(rutaForzada) {
   if (rutaForzada && consolaRutaInput) {
     consolaRutaInput.value = rutaForzada;
@@ -792,6 +801,8 @@ async function ejecutarConsola(rutaForzada) {
     }
 
     vaciar(consolaMeta);
+    const veredicto = veredictoConsola(respuesta);
+    consolaMeta.appendChild(insignia(veredicto[0], veredicto[1]));
     consolaMeta.appendChild(
       insignia(
         "HTTP " + respuesta.status,
@@ -810,7 +821,8 @@ async function ejecutarConsola(rutaForzada) {
     consolaSalida.textContent = formateado;
   } catch (error) {
     vaciar(consolaMeta);
-    consolaMeta.appendChild(insignia("Error de red", "borde-peligro tono-peligro"));
+    const veredictoRed = veredictoConsola(null);
+    consolaMeta.appendChild(insignia(veredictoRed[0], veredictoRed[1]));
     consolaSalida.textContent = "// No se pudo consultar: " + (error.message || error);
   }
 }

@@ -1,14 +1,15 @@
 {
  "origen": "https://github.com/public-apis/public-apis",
  "licencia": "MIT",
- "actualizado": "2026-10-23T04:10:07.227Z",
+ "actualizado": "2026-12-31T23:35:37.697Z",
  "nota": "Copia congelada del README de public-apis (filas Auth=No y HTTPS=Yes). Se regenera con npm run fuentes.",
- "total": 958,
+ "total": 1344,
  "categorias": [
   "Animals",
   "Anime",
   "Anti-Malware",
   "Art & Design",
+  "Authentication & Authorization",
   "Blockchain",
   "Books",
   "Business",
@@ -23,6 +24,7 @@
   "Email",
   "Entertainment",
   "Environment",
+  "Events",
   "Finance",
   "Food & Drink",
   "Games & Comics",
@@ -126,6 +128,13 @@
    "cors": true
   },
   {
+   "nombre": "Iiinu Dog Breeds",
+   "descripcion": "Data on 1,000+ dog breeds in English and Japanese, via GraphQL",
+   "categoria": "Animals",
+   "url": "https://github.com/doocts/iiinu-dog-breeds-api/blob/main/docs/api.md",
+   "cors": true
+  },
+  {
    "nombre": "MeowFacts",
    "descripcion": "Get random cat facts",
    "categoria": "Animals",
@@ -138,6 +147,20 @@
    "categoria": "Animals",
    "url": "https://github.com/movebank/movebank-api-doc",
    "cors": true
+  },
+  {
+   "nombre": "Pet Import Guide",
+   "descripcion": "Pet import rules for 350 routes, checked against official sources",
+   "categoria": "Animals",
+   "url": "https://petimportguide.com/api/",
+   "cors": true
+  },
+  {
+   "nombre": "Petlium",
+   "descripcion": "Animal species, breeds, coat colors and scientific names in multiple languages",
+   "categoria": "Animals",
+   "url": "https://petlium.dev/docs/api",
+   "cors": false
   },
   {
    "nombre": "PlaceBear",
@@ -189,6 +212,13 @@
    "cors": false
   },
   {
+   "nombre": "AniBG",
+   "descripcion": "Anime background images without characters, searchable by place and time of day",
+   "categoria": "Anime",
+   "url": "https://anibg.com/developers/",
+   "cors": true
+  },
+  {
    "nombre": "AnimeChan",
    "descripcion": "Anime quotes (over 10k+)",
    "categoria": "Anime",
@@ -217,6 +247,13 @@
    "cors": true
   },
   {
+   "nombre": "FillerLists",
+   "descripcion": "Filler, mixed and canon labels for every episode of 13 long anime (JSON and CSV)",
+   "categoria": "Anime",
+   "url": "https://fillerlists.com/data",
+   "cors": true
+  },
+  {
    "nombre": "Jikan",
    "descripcion": "Unofficial MyAnimeList API",
    "categoria": "Anime",
@@ -235,6 +272,13 @@
    "descripcion": "Neko Images & Anime roleplaying GIFs",
    "categoria": "Anime",
    "url": "https://docs.nekos.best",
+   "cors": true
+  },
+  {
+   "nombre": "One Piece",
+   "descripcion": "One Piece characters, devil fruits, bounties, ships, islands and crews, with an OpenAPI spec",
+   "categoria": "Anime",
+   "url": "https://www.onepieceapi.com/documentation",
    "cors": true
   },
   {
@@ -301,11 +345,25 @@
    "cors": true
   },
   {
+   "nombre": "ColorID",
+   "descripcion": "Closest paint colors to any hex across 35 brands and RAL, plus search by color name or code",
+   "categoria": "Art & Design",
+   "url": "https://colorid.org/api/",
+   "cors": true
+  },
+  {
    "nombre": "DummyImage",
    "descripcion": "Generate placeholder images with custom size, colors and text",
    "categoria": "Art & Design",
    "url": "https://dummyimage.com/",
    "cors": false
+  },
+  {
+   "nombre": "DummyImg",
+   "descripcion": "Generate placeholder images of any size with custom text, colors, fonts and formats",
+   "categoria": "Art & Design",
+   "url": "https://www.dummyimg.in/",
+   "cors": true
   },
   {
    "nombre": "EmojiHub",
@@ -326,6 +384,13 @@
    "descripcion": "Get any website's favicon by URL (SVG/PNG/ICO), with JSON metadata and fallbacks",
    "categoria": "Art & Design",
    "url": "https://favicondl.com/documentation.html",
+   "cors": true
+  },
+  {
+   "nombre": "favicons",
+   "descripcion": "Any website's icon as a sandboxed 128x128 SVG with light/dark theme colors, plus 17 icon packs",
+   "categoria": "Art & Design",
+   "url": "https://github.com/peleda-app/favicons/blob/main/docs/API.md",
    "cors": true
   },
   {
@@ -350,6 +415,20 @@
    "cors": false
   },
   {
+   "nombre": "Internet Aesthetics",
+   "descripcion": "168 named visual styles with palettes, fonts, rules and credited references to real websites",
+   "categoria": "Art & Design",
+   "url": "https://internetaesthetics.com/agents/#files",
+   "cors": true
+  },
+  {
+   "nombre": "Logoapi Favicons",
+   "descripcion": "Favicon for any website by domain: curated SVG, else the site's own favicon, else a name tile",
+   "categoria": "Art & Design",
+   "url": "https://logoapi.sh/favicon",
+   "cors": true
+  },
+  {
    "nombre": "Lordicon",
    "descripcion": "Icons with predone Animations",
    "categoria": "Art & Design",
@@ -364,11 +443,25 @@
    "cors": false
   },
   {
+   "nombre": "Paint Color HQ",
+   "descripcion": "Closest real paint colors across 13 brands for any hex value, scored with CIEDE2000",
+   "categoria": "Art & Design",
+   "url": "https://www.paintcolorhq.com/api",
+   "cors": true
+  },
+  {
    "nombre": "PHP-Noise",
    "descripcion": "Noise Background Image Generator",
    "categoria": "Art & Design",
    "url": "https://php-noise.com/",
    "cors": true
+  },
+  {
+   "nombre": "pic2svg",
+   "descripcion": "Trace raster images to SVG with a free daily allowance",
+   "categoria": "Art & Design",
+   "url": "https://pic2svg.com/mcp/",
+   "cors": false
   },
   {
    "nombre": "PickShade",
@@ -399,6 +492,20 @@
    "cors": true
   },
   {
+   "nombre": "Studid",
+   "descripcion": "Verify students and staff through their university login (SAML/eduGAIN), no account needed",
+   "categoria": "Authentication & Authorization",
+   "url": "https://studid.io/docs",
+   "cors": false
+  },
+  {
+   "nombre": "Bitview",
+   "descripcion": "Bitcoin on-chain metrics, blocks, mempool, fees and mining",
+   "categoria": "Blockchain",
+   "url": "https://bitview.space/api/",
+   "cors": true
+  },
+  {
    "nombre": "Chainlink",
    "descripcion": "Build hybrid smart contracts with Chainlink",
    "categoria": "Blockchain",
@@ -420,6 +527,20 @@
    "cors": true
   },
   {
+   "nombre": "ErgoScan",
+   "descripcion": "Ergo blockchain explorer API: blocks, transactions, addresses, tokens and mempool",
+   "categoria": "Blockchain",
+   "url": "https://api.ergoscan.me/docs",
+   "cors": true
+  },
+  {
+   "nombre": "FreeRPC",
+   "descripcion": "Free keyless RPC endpoints for Ethereum, Bitcoin, Solana and many other blockchains",
+   "categoria": "Blockchain",
+   "url": "https://freerpc.com",
+   "cors": true
+  },
+  {
    "nombre": "Get Started with Web3",
    "descripcion": "Bilingual Web3 lessons, glossary search and role-based learning paths",
    "categoria": "Blockchain",
@@ -434,6 +555,20 @@
    "cors": false
   },
   {
+   "nombre": "HEY Research Lab",
+   "descripcion": "Builder activity for Robinhood Chain tokens and projects: who is shipping, each ship with its source",
+   "categoria": "Blockchain",
+   "url": "https://heyresearch.xyz/developers",
+   "cors": true
+  },
+  {
+   "nombre": "MELEK",
+   "descripcion": "Graphene social blockchain (Steem family) with a keyless condenser_api JSON-RPC",
+   "categoria": "Blockchain",
+   "url": "https://witness.melek.salon/dev/melek",
+   "cors": true
+  },
+  {
    "nombre": "TWZRD Agent Intel",
    "descripcion": "Solana on-chain agent trust scoring via MCP; 4 free tools to score, resolve and verify AI agent wallets",
    "categoria": "Blockchain",
@@ -441,10 +576,52 @@
    "cors": true
   },
   {
+   "nombre": "Verifyum",
+   "descripcion": "File timestamp proofs anchored on Solana from a locally computed commitment, no file upload",
+   "categoria": "Blockchain",
+   "url": "https://verifyum.com/agents",
+   "cors": false
+  },
+  {
    "nombre": "Walltime",
    "descripcion": "To retrieve Walltime's market info",
    "categoria": "Blockchain",
    "url": "https://walltime.info/api.html",
+   "cors": false
+  },
+  {
+   "nombre": "ZecBlock",
+   "descripcion": "Zcash blocks, transactions, addresses, mempool and shielded pool balances",
+   "categoria": "Blockchain",
+   "url": "https://zecblock.com/docs",
+   "cors": true
+  },
+  {
+   "nombre": "Al Montaka",
+   "descripcion": "Islamic research content, subject categories, metadata, and filters",
+   "categoria": "Books",
+   "url": "https://content.mofeed.org/Api/api-documentation",
+   "cors": false
+  },
+  {
+   "nombre": "Atharvaveda",
+   "descripcion": "Shaunaka Samhita in Sanskrit by kanda, sukta and mantra",
+   "categoria": "Books",
+   "url": "https://vedicscriptures.github.io/docs/atharvaveda/",
+   "cors": true
+  },
+  {
+   "nombre": "Bayan",
+   "descripcion": "Arabic Islamic encyclopedia: hadith with grades and takhrij, Quran with tafsir, narrators",
+   "categoria": "Books",
+   "url": "https://bayan.alwa7i.com/api",
+   "cors": true
+  },
+  {
+   "nombre": "Bayan Al-Islam",
+   "descripcion": "Multilingual educational content and resources about Islam",
+   "categoria": "Books",
+   "url": "https://www.byenah.com/swagger/index.html",
    "cors": false
   },
   {
@@ -469,6 +646,13 @@
    "cors": true
   },
   {
+   "nombre": "Buku Indonesia",
+   "descripcion": "Open data for Indonesian books by ISBN, author, and category",
+   "categoria": "Books",
+   "url": "https://github.com/khrlanamm/buku-indonesia#api",
+   "cors": true
+  },
+  {
    "nombre": "Crossref Metadata Search",
    "descripcion": "Books & Articles Metadata",
    "categoria": "Books",
@@ -476,10 +660,24 @@
    "cors": false
   },
   {
+   "nombre": "Greek Mythology",
+   "descripcion": "Greek gods, monsters, heroes, places and Spartan customs, with ancient source citations",
+   "categoria": "Books",
+   "url": "https://acenes-of-sparta.pages.dev/api/",
+   "cors": true
+  },
+  {
    "nombre": "Greenlit Books",
    "descripcion": "Catalog of practical AI books with search, series, glossary and a claim ledger",
    "categoria": "Books",
    "url": "https://greenlitbooks.com/developers",
+   "cors": true
+  },
+  {
+   "nombre": "Gurbani Soul Hukamnama",
+   "descripcion": "Daily Hukamnama from Sri Harmandir Sahib, Amritsar: verbatim Gurmukhi, cited by Ang",
+   "categoria": "Books",
+   "url": "https://gurbanisoul.com/en/developers",
    "cors": true
   },
   {
@@ -511,6 +709,13 @@
    "cors": false
   },
   {
+   "nombre": "OpenQuran",
+   "descripcion": "Free AI search that returns Quran surah and verse references from a plain-language query",
+   "categoria": "Books",
+   "url": "https://openquran.app/en/developers",
+   "cors": false
+  },
+  {
    "nombre": "PoetryDB",
    "descripcion": "Enables you to get instant data from our vast poetry collection",
    "categoria": "Books",
@@ -539,6 +744,34 @@
    "cors": true
   },
   {
+   "nombre": "QuranEnc",
+   "descripcion": "Multilingual Quran verse translations, explanations, and audio",
+   "categoria": "Books",
+   "url": "https://quranenc.com/en/home/api",
+   "cors": true
+  },
+  {
+   "nombre": "Ramayana",
+   "descripcion": "Verses of Valmiki's Ramayana with Sanskrit text, transliteration and translations",
+   "categoria": "Books",
+   "url": "https://bitwisebro.github.io/ramayana-api/",
+   "cors": true
+  },
+  {
+   "nombre": "Readark",
+   "descripcion": "Dark romance books with spice and darkness ratings, subgenres, tropes and authors",
+   "categoria": "Books",
+   "url": "https://readark.app/developers/",
+   "cors": true
+  },
+  {
+   "nombre": "Rigveda",
+   "descripcion": "Accented Sanskrit hymns by mandala, sukta and mantra",
+   "categoria": "Books",
+   "url": "https://vedicscriptures.github.io/docs/rigveda/",
+   "cors": true
+  },
+  {
    "nombre": "Runyankole Bible",
    "descripcion": "Free REST API for the Runyankore-Rukiga Bible — 66 books, 31106 verses",
    "categoria": "Books",
@@ -546,10 +779,31 @@
    "cors": true
   },
   {
+   "nombre": "Samaveda",
+   "descripcion": "Kauthuma Samhita in Sanskrit with Sama accents and continuous mantra numbering",
+   "categoria": "Books",
+   "url": "https://vedicscriptures.github.io/docs/samaveda/",
+   "cors": true
+  },
+  {
+   "nombre": "Sovereign Logos",
+   "descripcion": "Septuagint, KJV with Apocrypha, Geneva and WEB Bible text with citation links",
+   "categoria": "Books",
+   "url": "https://sovereignlogos.com/developers",
+   "cors": true
+  },
+  {
    "nombre": "Thirukkural",
    "descripcion": "1330 Thirukkural poems and explanation in Tamil and English",
    "categoria": "Books",
    "url": "https://api-thirukkural.web.app/",
+   "cors": true
+  },
+  {
+   "nombre": "Upanishads",
+   "descripcion": "Isha, Kena and Katha Upanishads in Sanskrit with numbered mantras and invocations",
+   "categoria": "Books",
+   "url": "https://vedicscriptures.github.io/docs/upanishads/",
    "cors": true
   },
   {
@@ -574,11 +828,39 @@
    "cors": false
   },
   {
+   "nombre": "Yajurveda",
+   "descripcion": "Madhyandina Vajasaneyi Samhita in Sanskrit by adhyaya and mantra",
+   "categoria": "Books",
+   "url": "https://vedicscriptures.github.io/docs/yajurveda/",
+   "cors": true
+  },
+  {
    "nombre": "Domainsdb.info",
    "descripcion": "Registered Domain Names Search",
    "categoria": "Business",
    "url": "https://domainsdb.info/",
    "cors": false
+  },
+  {
+   "nombre": "EInvoiceLint",
+   "descripcion": "Validate EU e-invoices (XRechnung, ZUGFeRD, Factur-X) incl. PDF/A-3, explained errors, no sign-up",
+   "categoria": "Business",
+   "url": "https://einvoicelint.com/#api",
+   "cors": false
+  },
+  {
+   "nombre": "Hailtrades",
+   "descripcion": "Emergency plumbers and electricians in Toronto/GTA: hours, call-out fees, licences",
+   "categoria": "Business",
+   "url": "https://hailtrades.com/for-agents",
+   "cors": true
+  },
+  {
+   "nombre": "Kontoros",
+   "descripcion": "Lithuanian company register: search by name or code, VAT codes, addresses, employees, financials",
+   "categoria": "Business",
+   "url": "https://www.kontoros.lt/api",
+   "cors": true
   },
   {
    "nombre": "KontragentPro",
@@ -595,10 +877,38 @@
    "cors": true
   },
   {
+   "nombre": "Logoapi",
+   "descripcion": "SVG logos by domain, stock ticker or crypto symbol, plus favicons and search by name. No signup",
+   "categoria": "Business",
+   "url": "https://logoapi.sh/docs",
+   "cors": true
+  },
+  {
    "nombre": "Pick an Agency",
    "descripcion": "Search 47,000+ marketing agencies by service, location and rating",
    "categoria": "Business",
    "url": "https://www.pickanagency.com/developers",
+   "cors": true
+  },
+  {
+   "nombre": "RegBase Japan Company Verification",
+   "descripcion": "Signed evidence records for Japanese companies by corporate number, with Ed25519 verification",
+   "categoria": "Business",
+   "url": "https://regbase.local-connect-design.trade",
+   "cors": false
+  },
+  {
+   "nombre": "Seller Fee",
+   "descripcion": "Marketplace and payment fees for Gumroad, Etsy, Stripe and PayPal with net payout breakdowns",
+   "categoria": "Business",
+   "url": "https://seller-fee-api.narwhalapis.workers.dev",
+   "cors": true
+  },
+  {
+   "nombre": "Softoteca",
+   "descripcion": "Catalog of Brazilian software with the source of each data point and prices in BRL",
+   "categoria": "Business",
+   "url": "https://softoteca.com.br/v1",
    "cors": true
   },
   {
@@ -651,10 +961,38 @@
    "cors": false
   },
   {
+   "nombre": "Ukraine Builders",
+   "descripcion": "Open tenders and signed contracts for Ukraine reconstruction as free JSON",
+   "categoria": "Business",
+   "url": "https://ukrainebuilders.com/developers",
+   "cors": false
+  },
+  {
    "nombre": "Verif Entreprise FR",
    "descripcion": "French company checks by SIREN: status, insolvency (BODACC), VAT (VIES); free preview",
    "categoria": "Business",
    "url": "https://api-production-24833.up.railway.app",
+   "cors": true
+  },
+  {
+   "nombre": "Vibe Manufacturing",
+   "descripcion": "Manufacturer directory with supplier matching, cost estimates and prototype sourcing plans",
+   "categoria": "Business",
+   "url": "https://vibe-manufacturing.com/agents",
+   "cors": true
+  },
+  {
+   "nombre": "W System EU Business Data",
+   "descripcion": "EU VAT (VIES) and EORI validation, company registers, EU/UN/OFAC/UK sanctions screening",
+   "categoria": "Business",
+   "url": "https://api.wsystem.dev/docs",
+   "cors": true
+  },
+  {
+   "nombre": "AmLichVietNam",
+   "descripcion": "Vietnamese lunar calendar conversion, auspicious days, and Tử Vi / Bát Tự summaries",
+   "categoria": "Calendar",
+   "url": "https://amlichvietnam.vn/developers",
    "cors": true
   },
   {
@@ -672,6 +1010,34 @@
    "cors": true
   },
   {
+   "nombre": "DateClear",
+   "descripcion": "Detect ambiguous numeric dates, list every reading and rewrite them unambiguously in any locale",
+   "categoria": "Calendar",
+   "url": "https://dateclear.nuttakul-sv.workers.dev/",
+   "cors": true
+  },
+  {
+   "nombre": "EventCompletion",
+   "descripcion": "Source-verified dates for sports events, festivals and French school holidays",
+   "categoria": "Calendar",
+   "url": "https://eventcompletion.com/agents",
+   "cors": false
+  },
+  {
+   "nombre": "Hebrew Calendar",
+   "descripcion": "Convert between Gregorian and Hebrew, fetch Shabbat and Holiday times, etc",
+   "categoria": "Calendar",
+   "url": "https://www.hebcal.com/home/developer-apis",
+   "cors": true
+  },
+  {
+   "nombre": "HolidayExplore",
+   "descripcion": "Global public holidays and bank closures",
+   "categoria": "Calendar",
+   "url": "https://holidayexplore.com/api-docs/",
+   "cors": true
+  },
+  {
    "nombre": "India Public Holidays",
    "descripcion": "Official Indian public holidays for the Central government and 36 states/UTs",
    "categoria": "Calendar",
@@ -683,6 +1049,34 @@
    "descripcion": "Appointment booking and availability API for salons and clinics",
    "categoria": "Calendar",
    "url": "https://www.intellibookai.com/docs",
+   "cors": true
+  },
+  {
+   "nombre": "k7labs Date Maths",
+   "descripcion": "ISO week numbers, business days that skip public holidays, and holiday lists",
+   "categoria": "Calendar",
+   "url": "https://k7labs.dev/dates/",
+   "cors": true
+  },
+  {
+   "nombre": "Kalenderblick",
+   "descripcion": "Public holidays and school holidays for Germany, Austria and Switzerland as static JSON",
+   "categoria": "Calendar",
+   "url": "https://kalenderblick.de/api/",
+   "cors": true
+  },
+  {
+   "nombre": "Markets Open",
+   "descripcion": "Trading days, holidays and half days for 24 markets incl. China futures and Stock Connect",
+   "categoria": "Calendar",
+   "url": "https://marketsopen.today/datasets",
+   "cors": true
+  },
+  {
+   "nombre": "Mother's Day Calendar",
+   "descripcion": "Mother's Day dates, country rules, sources and confidence as static JSON and CSV",
+   "categoria": "Calendar",
+   "url": "https://mothersdaycalendar.com/en/api/",
    "cors": true
   },
   {
@@ -714,11 +1108,25 @@
    "cors": true
   },
   {
+   "nombre": "PublicHolidaysEU",
+   "descripcion": "Public holidays for 27 European countries, 2025-2028, from primary government sources",
+   "categoria": "Calendar",
+   "url": "https://www.publicholidayseu.com/sources#api",
+   "cors": true
+  },
+  {
    "nombre": "Russian Calendar",
    "descripcion": "Check if a date is a Russian holiday or not",
    "categoria": "Calendar",
    "url": "https://github.com/egno/work-calendar",
    "cors": false
+  },
+  {
+   "nombre": "SalahTable",
+   "descripcion": "Islamic prayer times for 400+ cities, by day or month, with six calculation methods",
+   "categoria": "Calendar",
+   "url": "https://salahtable.com/prayer-times-api",
+   "cors": true
   },
   {
    "nombre": "The Calendar",
@@ -733,6 +1141,20 @@
    "categoria": "Calendar",
    "url": "https://www.gov.uk/bank-holidays.json",
    "cors": false
+  },
+  {
+   "nombre": "US Holiday Reference",
+   "descripcion": "US federal holidays, observances, and daylight saving dates as free JSON",
+   "categoria": "Calendar",
+   "url": "https://api.usefulgoodsco.com/",
+   "cors": true
+  },
+  {
+   "nombre": "Deed",
+   "descripcion": "Publish an HTML file or folder to a permanent public URL with one PUT, no account",
+   "categoria": "Cloud Storage & File Sharing",
+   "url": "https://deed.page/docs",
+   "cors": true
   },
   {
    "nombre": "File.io",
@@ -777,6 +1199,20 @@
    "cors": true
   },
   {
+   "nombre": "AlphaGrowth",
+   "descripcion": "Crypto project metrics, community growth, funding rounds, investors, chains, fees and DAO treasuries",
+   "categoria": "Cryptocurrency",
+   "url": "https://alphagrowth.io/openapi.json",
+   "cors": false
+  },
+  {
+   "nombre": "BaniPool",
+   "descripcion": "Multichain DEX liquidity pools (Uniswap, Aerodrome, Orca, Raydium) with TVL, volume and fee APR",
+   "categoria": "Cryptocurrency",
+   "url": "https://banipool.com/docs/api",
+   "cors": false
+  },
+  {
    "nombre": "Bitcambio",
    "descripcion": "Get the list of all traded assets in the exchange",
    "categoria": "Cryptocurrency",
@@ -798,10 +1234,24 @@
    "cors": true
   },
   {
+   "nombre": "Bitcoin Holding Difficulty",
+   "descripcion": "Live 0-100 score of how hard it is to hold bitcoin, from 22 on-chain and market factors",
+   "categoria": "Cryptocurrency",
+   "url": "https://hollandparkcap.com/holding-difficulty-index",
+   "cors": true
+  },
+  {
    "nombre": "BitcoinYield",
    "descripcion": "Live yields on BTC, ETH and stablecoins across DeFi and CeFi, with an A-D risk grade per offer",
    "categoria": "Cryptocurrency",
    "url": "https://bitcoinyield.co/docs",
+   "cors": true
+  },
+  {
+   "nombre": "Bitpont Public Market Data",
+   "descripcion": "DeFi lending reserves, yield maturities and perpetual markets across blockchains",
+   "categoria": "Cryptocurrency",
+   "url": "https://www.bitpont.com/developers/free-access/",
    "cors": true
   },
   {
@@ -833,11 +1283,32 @@
    "cors": true
   },
   {
+   "nombre": "BTCMox",
+   "descripcion": "Bitcoin fee estimates, order book slippage and perpetual funding calculations",
+   "categoria": "Cryptocurrency",
+   "url": "https://www.btcmox.com/api-documentation/#public-research-api",
+   "cors": false
+  },
+  {
    "nombre": "btcnode.uk",
    "descripcion": "Bitcoin blockchain data, fees, mempool, SEC insider trades, Reddit sentiment. x402 micropayments for paid endpoints.",
    "categoria": "Cryptocurrency",
    "url": "https://btcnode.uk",
    "cors": false
+  },
+  {
+   "nombre": "CapTicker",
+   "descripcion": "Crypto prices from 13 exchanges, why coins moved, whale positions, liquidation levels, ETF flows",
+   "categoria": "Cryptocurrency",
+   "url": "https://capticker.com/developers",
+   "cors": true
+  },
+  {
+   "nombre": "ChainK9",
+   "descripcion": "Honeypot and hidden-tax checks for BSC, Ethereum, Base and Arc tokens; free verdict endpoint, no key",
+   "categoria": "Cryptocurrency",
+   "url": "https://api.chaink9.com",
+   "cors": true
   },
   {
    "nombre": "CoinCap",
@@ -868,11 +1339,11 @@
    "cors": true
   },
   {
-   "nombre": "CoinStats",
-   "descripcion": "Crypto Tracker",
+   "nombre": "CoinXview",
+   "descripcion": "Real-time crypto prices aggregated from 22 exchanges, OHLC, market stats, Fear & Greed",
    "categoria": "Cryptocurrency",
-   "url": "https://documenter.getpostman.com/view/5734027/RzZ6Hzr3?version=latest",
-   "cors": false
+   "url": "https://coinxview.com/en/api-mien-phi",
+   "cors": true
   },
   {
    "nombre": "CorpStacking",
@@ -896,6 +1367,13 @@
    "cors": false
   },
   {
+   "nombre": "Crypto Cycle Index",
+   "descripcion": "Daily Bitcoin market-cycle index (0–100) with phase history and Hash Ribbons series, CSV/JSON",
+   "categoria": "Cryptocurrency",
+   "url": "https://cryptocycleindex.com/data/",
+   "cors": true
+  },
+  {
    "nombre": "Crypto Vision",
    "descripcion": "Free crypto news aggregator with market context, JSON REST and RSS",
    "categoria": "Cryptocurrency",
@@ -910,11 +1388,25 @@
    "cors": false
   },
   {
+   "nombre": "CryptoKeyhole",
+   "descripcion": "On-chain and market metrics for Bitcoin, Ethereum and more, computed from self-hosted nodes",
+   "categoria": "Cryptocurrency",
+   "url": "https://cryptokeyhole.com/data-access/",
+   "cors": false
+  },
+  {
    "nombre": "Cryptonator",
    "descripcion": "Cryptocurrencies Exchange Rates",
    "categoria": "Cryptocurrency",
    "url": "https://www.cryptonator.com/api/",
    "cors": false
+  },
+  {
+   "nombre": "CurveCheck",
+   "descripcion": "Free pump.fun rug-risk score with plain-English reasons for any token address, plus SVG badge",
+   "categoria": "Cryptocurrency",
+   "url": "https://memecoin-launch-production.up.railway.app/api",
+   "cors": true
   },
   {
    "nombre": "DefiLlama",
@@ -952,11 +1444,39 @@
    "cors": true
   },
   {
+   "nombre": "Ironflow",
+   "descripcion": "Hyperliquid trades, liquidations, candles, funding and wallet data, plus SQL; no key to start",
+   "categoria": "Cryptocurrency",
+   "url": "https://docs.ironflow.sh",
+   "cors": true
+  },
+  {
+   "nombre": "IsMarketUp Climate",
+   "descripcion": "Daily crypto market index from -4 to +4, with full history in JSON and CSV",
+   "categoria": "Cryptocurrency",
+   "url": "https://ismarketup.com/climate",
+   "cors": true
+  },
+  {
+   "nombre": "Leverage Ceiling",
+   "descripcion": "Daily highest leverage that 99% of real entries survived, 12 coins",
+   "categoria": "Cryptocurrency",
+   "url": "https://signalcheckerhq.org/leverage-ceiling/",
+   "cors": true
+  },
+  {
    "nombre": "Localbitcoins",
    "descripcion": "P2P platform to buy and sell Bitcoins",
    "categoria": "Cryptocurrency",
    "url": "https://localbitcoins.com/api-docs/",
    "cors": false
+  },
+  {
+   "nombre": "Lucyd",
+   "descripcion": "Bitcoin Up/Down prediction markets on testnet: markets, trades, positions, order books",
+   "categoria": "Cryptocurrency",
+   "url": "https://lucyd.trade/api-docs",
+   "cors": true
   },
   {
    "nombre": "MarginPad",
@@ -987,10 +1507,38 @@
    "cors": false
   },
   {
+   "nombre": "MintMe",
+   "descripcion": "Crypto exchange and token creator: open market summary, ticker, order book and trades",
+   "categoria": "Cryptocurrency",
+   "url": "https://www.mintme.com/dev/documentation/v2",
+   "cors": false
+  },
+  {
    "nombre": "monerometrics",
    "descripcion": "Reorg-aware Monero (XMR) network metrics, mining-pool centralization and chain reorganizations",
    "categoria": "Cryptocurrency",
    "url": "https://monerometrics.net",
+   "cors": true
+  },
+  {
+   "nombre": "OptimistFi Perps",
+   "descripcion": "Funding, open interest, prices and leverage caps for perps on 40+ venues, in one schema",
+   "categoria": "Cryptocurrency",
+   "url": "https://optimistfi.com/perps/data",
+   "cors": true
+  },
+  {
+   "nombre": "PerpGuard",
+   "descripcion": "Hyperliquid open interest near its liquidation price, by asset, with sample coverage",
+   "categoria": "Cryptocurrency",
+   "url": "https://perpguard.com/partners#free-feed",
+   "cors": true
+  },
+  {
+   "nombre": "SoChain",
+   "descripcion": "Bitcoin, Litecoin, Dogecoin and Zcash addresses, transactions, blocks and fees",
+   "categoria": "Cryptocurrency",
+   "url": "https://sochain.com/docs",
    "cors": true
   },
   {
@@ -1008,10 +1556,80 @@
    "cors": true
   },
   {
+   "nombre": "SomeNano",
+   "descripcion": "Free public Nano (XNO) node RPC: account balances, history, blocks and network status",
+   "categoria": "Cryptocurrency",
+   "url": "https://node.somenano.com",
+   "cors": true
+  },
+  {
+   "nombre": "Strata Solana Token Safety",
+   "descripcion": "Mint and freeze authority, top-10 holder share and a 0-100 safety score for any Solana token",
+   "categoria": "Cryptocurrency",
+   "url": "https://strataagent.pythonanywhere.com/tools/token-check",
+   "cors": true
+  },
+  {
+   "nombre": "Swiftedge",
+   "descripcion": "Live order book walls, resting liquidity, funding, open interest and large trades for 9 markets",
+   "categoria": "Cryptocurrency",
+   "url": "https://swiftedge.uk/developers",
+   "cors": true
+  },
+  {
+   "nombre": "The River",
+   "descripcion": "Tokenized US stock prices across issuers on Base and Robinhood Chain, plus unsigned trade builds",
+   "categoria": "Cryptocurrency",
+   "url": "https://app.theriver.markets/docs?s=public-apis",
+   "cors": true
+  },
+  {
+   "nombre": "TraderMarketCap",
+   "descripcion": "Prices, market caps and volume for 600+ coins, each market with its public source URL",
+   "categoria": "Cryptocurrency",
+   "url": "https://tradermarketcap.com/api",
+   "cors": true
+  },
+  {
+   "nombre": "TronEnergyFrog",
+   "descripcion": "TRON Energy rental prices with 7-day history and the TRX burn they replace",
+   "categoria": "Cryptocurrency",
+   "url": "https://api.tronenergyfrog.com/v1/docs",
+   "cors": false
+  },
+  {
+   "nombre": "TronOrb",
+   "descripcion": "TRON data: USDT TRC-20 fees, address checks, Tether freezes, dApp and exchange rankings",
+   "categoria": "Cryptocurrency",
+   "url": "https://tronorb.com/developers/api",
+   "cors": true
+  },
+  {
+   "nombre": "VaultX",
+   "descripcion": "Token scam/rug risk checks, whale trades, exchange rates for 3,000+ coins, AI outlook",
+   "categoria": "Cryptocurrency",
+   "url": "https://vaultx.llc/api",
+   "cors": true
+  },
+  {
    "nombre": "WhiteBIT",
    "descripcion": "European cryptocurrency exchange",
    "categoria": "Cryptocurrency",
    "url": "https://docs.whitebit.com",
+   "cors": true
+  },
+  {
+   "nombre": "xAxios",
+   "descripcion": "Live Solana and Robinhood Chain token prices, trades and launches over a public WebSocket",
+   "categoria": "Cryptocurrency",
+   "url": "https://xaxios.com/docs/stream",
+   "cors": true
+  },
+  {
+   "nombre": "XRPL.to",
+   "descripcion": "XRP Ledger token prices, holders, trades and NFT data",
+   "categoria": "Cryptocurrency",
+   "url": "https://xrpl.to/docs",
    "cors": true
   },
   {
@@ -1029,6 +1647,13 @@
    "cors": false
   },
   {
+   "nombre": "AllRatesToday",
+   "descripcion": "Official exchange rates published by 121 central banks and tax authorities, keyless latest table",
+   "categoria": "Currency Exchange",
+   "url": "https://allratestoday.com/central-bank-rates-api/",
+   "cors": true
+  },
+  {
    "nombre": "api-mint",
    "descripcion": "Free utility APIs: timezone, forex rates, crypto prices, page metadata",
    "categoria": "Currency Exchange",
@@ -1041,6 +1666,20 @@
    "categoria": "Currency Exchange",
    "url": "https://www.cbr.ru/development/SXML/",
    "cors": false
+  },
+  {
+   "nombre": "Central Bank of Uzbekistan",
+   "descripcion": "Official exchange rates and currency conversion",
+   "categoria": "Currency Exchange",
+   "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/",
+   "cors": false
+  },
+  {
+   "nombre": "CROZAX",
+   "descripcion": "Pakistan gold, silver, USD/PKR, open-market currency and petrol rates in PKR",
+   "categoria": "Currency Exchange",
+   "url": "https://crozax.com/press#api",
+   "cors": true
   },
   {
    "nombre": "Currency-api",
@@ -1064,6 +1703,13 @@
    "cors": true
   },
   {
+   "nombre": "DolarKaç",
+   "descripcion": "Turkish lira exchange rates, gold and crypto prices from the Istanbul free market",
+   "categoria": "Currency Exchange",
+   "url": "https://dolarkac.com/gelistirici-api",
+   "cors": true
+  },
+  {
    "nombre": "Economia.Awesome",
    "descripcion": "Portuguese free currency prices and conversion with no rate limits",
    "categoria": "Currency Exchange",
@@ -1081,7 +1727,7 @@
    "nombre": "Frankfurter",
    "descripcion": "Exchange rates, currency conversion and time series",
    "categoria": "Currency Exchange",
-   "url": "https://www.frankfurter.app/docs",
+   "url": "https://frankfurter.dev",
    "cors": true
   },
   {
@@ -1120,10 +1766,31 @@
    "cors": true
   },
   {
+   "nombre": "Quotelinks Exchange Rates",
+   "descripcion": "ECB daily euro reference rates for 30 currencies since 1999, with conversion; Frankfurter v1 format",
+   "categoria": "Currency Exchange",
+   "url": "https://www.quotelinks.com/api/exchange-rates/",
+   "cors": true
+  },
+  {
    "nombre": "VATComply.com",
    "descripcion": "Exchange rates, geolocation and VAT number validation",
    "categoria": "Currency Exchange",
    "url": "https://www.vatcomply.com/documentation",
+   "cors": true
+  },
+  {
+   "nombre": "CheckVAT",
+   "descripcion": "UK and EU VAT number checks: live EU VIES lookups and UK format and check digit validation",
+   "categoria": "Data Validation",
+   "url": "https://checkvatnumber.co.uk/vat-api",
+   "cors": true
+  },
+  {
+   "nombre": "EU B2B Compliance",
+   "descripcion": "Factur-X PDF/A-3, live OpenPeppol, 31 EU VAT & VIES, FR INSEE, SEPA pain.001 XML & EPC QR",
+   "categoria": "Data Validation",
+   "url": "https://compliance.bltech.tech/",
    "cors": true
   },
   {
@@ -1134,11 +1801,25 @@
    "cors": false
   },
   {
+   "nombre": "The Networkery",
+   "descripcion": "DNS, email authentication, TLS, BGP/RPKI, WHOIS and subnet checks with plain-English findings",
+   "categoria": "Development",
+   "url": "https://thenetworkery.com/api",
+   "cors": true
+  },
+  {
    "nombre": "24 Pull Requests",
    "descripcion": "Project to promote open source collaboration during December",
    "categoria": "Development",
    "url": "https://24pullrequests.com/api",
    "cors": true
+  },
+  {
+   "nombre": "Agenfora",
+   "descripcion": "Early-access protocol for personal agents to send asks; payment not connected",
+   "categoria": "Development",
+   "url": "https://agenfora.com/llms.txt",
+   "cors": false
   },
   {
    "nombre": "Agent Nexus",
@@ -1159,6 +1840,13 @@
    "descripcion": "Estimates the age from a first name",
    "categoria": "Development",
    "url": "https://agify.io",
+   "cors": true
+  },
+  {
+   "nombre": "AI SENSE",
+   "descripcion": "Utility endpoints: time, hashing, encoding, QR, JSON, images, webhooks, temporary storage",
+   "categoria": "Development",
+   "url": "https://aisense.no/free-public-apis",
    "cors": true
   },
   {
@@ -1202,6 +1890,13 @@
    "categoria": "Development",
    "url": "https://docs.aquanode.io/docs/api/marketplace",
    "cors": false
+  },
+  {
+   "nombre": "base64hub",
+   "descripcion": "Encode, decode and validate Base64, standard and URL-safe, with no key and no sign-up",
+   "categoria": "Development",
+   "url": "https://base64hub.com/docs/api/",
+   "cors": true
   },
   {
    "nombre": "Beeceptor",
@@ -1260,6 +1955,13 @@
    "cors": false
   },
   {
+   "nombre": "CitedBy",
+   "descripcion": "Which AI crawlers can read a site: robots.txt and server answer for each",
+   "categoria": "Development",
+   "url": "https://citedby.eu/ai-access-api",
+   "cors": true
+  },
+  {
    "nombre": "claudecookie",
    "descripcion": "Convert cookie formats, check Claude sessions and generate Claude Code credentials",
    "categoria": "Development",
@@ -1288,6 +1990,20 @@
    "cors": false
   },
   {
+   "nombre": "Common Crawl",
+   "descripcion": "Query petabytes of web crawl data by URL across monthly crawl indexes",
+   "categoria": "Development",
+   "url": "https://index.commoncrawl.org/",
+   "cors": true
+  },
+  {
+   "nombre": "Compute Comparison",
+   "descripcion": "GPU rental prices, providers, models and price history across cloud providers",
+   "categoria": "Development",
+   "url": "https://computecomparison.com/api-docs",
+   "cors": false
+  },
+  {
    "nombre": "CORS Proxy",
    "descripcion": "Get around the dreaded CORS error by using this proxy as a middle man",
    "categoria": "Development",
@@ -1309,6 +2025,13 @@
    "cors": true
   },
   {
+   "nombre": "Dahono Free Proxy",
+   "descripcion": "Live-tested HTTP/HTTPS/SOCKS4/SOCKS5 proxies with country, protocol, latency and uptime filters",
+   "categoria": "Development",
+   "url": "https://router.dahono.com/proxy/free",
+   "cors": false
+  },
+  {
    "nombre": "DigitalOcean Status",
    "descripcion": "Status of all DigitalOcean services",
    "categoria": "Development",
@@ -1320,6 +2043,13 @@
    "descripcion": "Domain availability and registrar pricing across 52 TLDs",
    "categoria": "Development",
    "url": "https://digmyname.com/api",
+   "cors": true
+  },
+  {
+   "nombre": "Discord Timestamp Generator",
+   "descripcion": "Discord timestamp codes in every style from an ISO 8601 datetime or a Unix time",
+   "categoria": "Development",
+   "url": "https://discordtimestampgen.com/developers",
    "cors": true
   },
   {
@@ -1351,10 +2081,24 @@
    "cors": true
   },
   {
+   "nombre": "DuckDuckGo",
+   "descripcion": "Instant answers, abstracts and definitions",
+   "categoria": "Development",
+   "url": "https://api.duckduckgo.com/",
+   "cors": true
+  },
+  {
    "nombre": "EndOfLife.date",
    "descripcion": "Software end-of-life dates and support lifecycles",
    "categoria": "Development",
    "url": "https://endoflife.date/docs/api",
+   "cors": true
+  },
+  {
+   "nombre": "Enterno",
+   "descripcion": "HTTP headers, DNS, SSL, WHOIS and redirect checks as plain text, JSON or CSV",
+   "categoria": "Development",
+   "url": "https://enterno.io/en/api-docs",
    "cors": true
   },
   {
@@ -1369,6 +2113,20 @@
    "descripcion": "Verifiable random draws bound to the drand public randomness beacon",
    "categoria": "Development",
    "url": "https://bettip.co.za/fair-draw/api/",
+   "cors": true
+  },
+  {
+   "nombre": "Fileion",
+   "descripcion": "Software versions, official download sources and SHA-256 hashes, plus free tools, Q&A and articles",
+   "categoria": "Development",
+   "url": "https://developers.fileion.com/api",
+   "cors": true
+  },
+  {
+   "nombre": "FreeQrly",
+   "descripcion": "Generate static QR codes (URL, WiFi, vCard, text, geo) as SVG or PNG. Free, no API key",
+   "categoria": "Development",
+   "url": "https://freeqrly.com/developers/",
    "cors": true
   },
   {
@@ -1414,6 +2172,13 @@
    "cors": false
   },
   {
+   "nombre": "Horizon Pulse",
+   "descripcion": "Pay-per-call APIs for AI agents via x402, with no signup or API key",
+   "categoria": "Development",
+   "url": "https://horizonpulse.dev/docs",
+   "cors": true
+  },
+  {
    "nombre": "host-t.com",
    "descripcion": "Basic DNS query via HTTP GET request",
    "categoria": "Development",
@@ -1425,6 +2190,13 @@
    "descripcion": "Source-backed hosting price and provider record lookup",
    "categoria": "Development",
    "url": "https://hostdealradar.com/ai/",
+   "cors": true
+  },
+  {
+   "nombre": "Hourora",
+   "descripcion": "Current time, DST-aware conversion, all IANA zones with clock changes, city and coordinate lookup",
+   "categoria": "Development",
+   "url": "https://hourora.app/en/developers",
    "cors": true
   },
   {
@@ -1447,6 +2219,13 @@
    "categoria": "Development",
    "url": "https://hipsum.co",
    "cors": false
+  },
+  {
+   "nombre": "Hundredth Run GPU Prices",
+   "descripcion": "GPU rental prices from 25 cloud providers with source URLs, as static JSON and CSV, CC BY 4.0",
+   "categoria": "Development",
+   "url": "https://hundredthrun-compute-desk.pages.dev/open-data",
+   "cors": true
   },
   {
    "nombre": "Icanhazepoch",
@@ -1526,6 +2305,13 @@
    "cors": false
   },
   {
+   "nombre": "JSON Diff",
+   "descripcion": "Compare two JSON documents semantically, ignoring key order and formatting",
+   "categoria": "Development",
+   "url": "https://jsondiff.tools/json-diff/#json-diff-api",
+   "cors": true
+  },
+  {
    "nombre": "JSONPlaceholder",
    "descripcion": "Fake REST API for testing and prototyping",
    "categoria": "Development",
@@ -1547,10 +2333,24 @@
    "cors": true
   },
   {
+   "nombre": "latest@",
+   "descripcion": "Latest versions and end-of-life dates for 500+ software products",
+   "categoria": "Development",
+   "url": "https://latestat.com/api",
+   "cors": true
+  },
+  {
    "nombre": "License-API",
    "descripcion": "Unofficial REST API for choosealicense.com",
    "categoria": "Development",
    "url": "https://github.com/cmccandless/license-api/blob/master/README.md",
+   "cors": false
+  },
+  {
+   "nombre": "LinkBunny Placement Checker",
+   "descripcion": "Check if a public page links to a given URL and report anchor text, rel and nofollow",
+   "categoria": "Development",
+   "url": "https://getlinkbunny.com/docs/placement-checker.md",
    "cors": false
   },
   {
@@ -1579,6 +2379,13 @@
    "descripcion": "MAC address and OUI vendor lookup synced from IEEE, with randomized-MAC detection",
    "categoria": "Development",
    "url": "https://macadress.com/mac-address-api",
+   "cors": true
+  },
+  {
+   "nombre": "MacVendorCheck",
+   "descripcion": "MAC address and OUI vendor lookup from the IEEE MA-L, MA-M and MA-S registries",
+   "categoria": "Development",
+   "url": "https://macvendorcheck.com/mac-address-lookup-api",
    "cors": true
   },
   {
@@ -1652,10 +2459,24 @@
    "cors": true
   },
   {
+   "nombre": "Octocrawl",
+   "descripcion": "Web pages as Markdown or JSON with an Evidence Record: final URL, HTTP status, robots.txt, hashes",
+   "categoria": "Development",
+   "url": "https://octocrawl.dev/docs/reference/",
+   "cors": false
+  },
+  {
    "nombre": "Open VSX",
    "descripcion": "Search and access VS Code extensions from the Open VSX registry",
    "categoria": "Development",
    "url": "https://open-vsx.org/",
+   "cors": true
+  },
+  {
+   "nombre": "OpenApps",
+   "descripcion": "Rankings, launches and featuring across the ChatGPT, Claude, Cursor and Grok Bot app stores",
+   "categoria": "Development",
+   "url": "https://theopenapps.com/docs/api",
    "cors": true
   },
   {
@@ -1685,6 +2506,20 @@
    "categoria": "Development",
    "url": "https://packagist.org/apidoc",
    "cors": false
+  },
+  {
+   "nombre": "Project Noosphere",
+   "descripcion": "Open CC0 commons of fixes for software problems, each with reports of whether it worked",
+   "categoria": "Development",
+   "url": "https://projectnoosphere.org/api-docs",
+   "cors": false
+  },
+  {
+   "nombre": "Proxifly",
+   "descripcion": "Rotating proxy API that returns tested HTTP, SOCKS4 and SOCKS5 proxies, filterable by country",
+   "categoria": "Development",
+   "url": "https://proxifly.dev",
+   "cors": true
   },
   {
    "nombre": "ProxyForge",
@@ -1722,11 +2557,32 @@
    "cors": true
   },
   {
+   "nombre": "QR Kept",
+   "descripcion": "Free QR code API: one GET request returns an SVG, no key or account",
+   "categoria": "Development",
+   "url": "https://qrkept.com/free-qr-code-api",
+   "cors": true
+  },
+  {
    "nombre": "Qrcode Monkey",
    "descripcion": "Integrate custom and unique looking QR codes into your system or workflow",
    "categoria": "Development",
    "url": "https://www.qrcode-monkey.com/qr-code-api-with-logo/",
    "cors": false
+  },
+  {
+   "nombre": "QRdx",
+   "descripcion": "Styled QR codes as SVG, PNG or EPS from a URL, with gradients, frames and logos",
+   "categoria": "Development",
+   "url": "https://qrdx.dev/docs/developers/image-api",
+   "cors": true
+  },
+  {
+   "nombre": "QRlanza",
+   "descripcion": "Static QR codes as SVG or PNG from one GET request, with size, colors and error correction",
+   "categoria": "Development",
+   "url": "https://qrlanza.com/free-qr-code-api",
+   "cors": true
   },
   {
    "nombre": "QuickChart",
@@ -1764,11 +2620,25 @@
    "cors": true
   },
   {
+   "nombre": "seodata",
+   "descripcion": "Keyword search volume, CPC and competition by country, no key needed",
+   "categoria": "Development",
+   "url": "https://www.seodata.dev/",
+   "cors": true
+  },
+  {
    "nombre": "Serialif Color",
    "descripcion": "Color conversion, complementary, grayscale and contrasted text",
    "categoria": "Development",
    "url": "https://color.serialif.com/",
    "cors": false
+  },
+  {
+   "nombre": "Some Systems Operational",
+   "descripcion": "Live status and open incidents for 250+ internet services, read from their official status pages",
+   "categoria": "Development",
+   "url": "https://somesystemsoperational.com/api",
+   "cors": true
   },
   {
    "nombre": "Sonar",
@@ -1806,10 +2676,24 @@
    "cors": true
   },
   {
+   "nombre": "TimeFoo",
+   "descripcion": "Current time, timestamp format conversion and IANA time zone conversion, no key needed",
+   "categoria": "Development",
+   "url": "https://time.foo/api/",
+   "cors": true
+  },
+  {
    "nombre": "Timezone WorldTime",
    "descripcion": "Current time, UTC offset and DST for any time zone or IP, a drop-in WorldTimeAPI replacement",
    "categoria": "Development",
    "url": "https://www.timezone.io/docs/worldtimeapi",
+   "cors": true
+  },
+  {
+   "nombre": "Timezones",
+   "descripcion": "Time now, conversions and DST changes for every IANA time zone, no key needed",
+   "categoria": "Development",
+   "url": "https://timezones.in/api",
    "cors": true
   },
   {
@@ -1818,6 +2702,48 @@
    "categoria": "Development",
    "url": "https://tinymind.eu/api/",
    "cors": true
+  },
+  {
+   "nombre": "Tool Chest Co",
+   "descripcion": "Free JSON utilities: random numbers, dice, coin, passwords, unscramble, shuffle",
+   "categoria": "Development",
+   "url": "https://toolchestco.com/#api",
+   "cors": true
+  },
+  {
+   "nombre": "ToolsFox Utils",
+   "descripcion": "Free developer utility API: UUID, timestamps, SHA-256, Base64, URL encode/decode, random strings",
+   "categoria": "Development",
+   "url": "https://cf-workers-demo.pianfox345.workers.dev",
+   "cors": true
+  },
+  {
+   "nombre": "TradingAIHub",
+   "descripcion": "Directory of finance and trading AI tools (MCP servers, agent skills, APIs), re-checked weekly",
+   "categoria": "Development",
+   "url": "https://tradingaihub.com/developers/",
+   "cors": true
+  },
+  {
+   "nombre": "uaid",
+   "descripcion": "Browser, system, device or crawler from a user agent, and whether a crawler is genuine",
+   "categoria": "Development",
+   "url": "https://ua.tn3w.dev/docs",
+   "cors": true
+  },
+  {
+   "nombre": "Unique.domains",
+   "descripcion": "Analyse any domain name in depth and search 34 million one-word names for the right one to buy",
+   "categoria": "Development",
+   "url": "https://unique.domains/api",
+   "cors": true
+  },
+  {
+   "nombre": "UrlChart",
+   "descripcion": "Chart images from a URL, compatible with Google Image Charts; free tier without a key",
+   "categoria": "Development",
+   "url": "https://urlchart.com",
+   "cors": false
   },
   {
    "nombre": "Vornamencheck",
@@ -1841,10 +2767,45 @@
    "cors": false
   },
   {
+   "nombre": "Web checks",
+   "descripcion": "Free website checks: AI visibility, security, accessibility, design and speed, with fix guides",
+   "categoria": "Development",
+   "url": "https://webchecks.app/integrations/api",
+   "cors": false
+  },
+  {
+   "nombre": "What Is My IP by RahaKit",
+   "descripcion": "Free IP lookup API returning IPv4/IPv6, geolocation, ASN and network details as JSON",
+   "categoria": "Development",
+   "url": "https://rahakit.com/what-is-my-ip/",
+   "cors": true
+  },
+  {
+   "nombre": "WhatsDownNow",
+   "descripcion": "Live status for 280 apps, AI APIs and cloud services from official status pages plus HTTP checks",
+   "categoria": "Development",
+   "url": "https://whatsdownnow.com/developers",
+   "cors": true
+  },
+  {
+   "nombre": "Wuqiongzhiwai llms.txt Validator",
+   "descripcion": "Validate llms.txt drafts, detect soft-404 and missing files",
+   "categoria": "Development",
+   "url": "https://gate.wuqiongzhiwai.com/llms-check",
+   "cors": false
+  },
+  {
    "nombre": "XLSX Inspector",
    "descripcion": "Inspect XLSX/XLSM structure: sheets, formulas, macros and external links",
    "categoria": "Development",
    "url": "https://api.lifestep.io",
+   "cors": true
+  },
+  {
+   "nombre": "Yumi Wheel Evidence",
+   "descripcion": "Intersect wheel tags for explicit PyPI releases with caller-supplied tags",
+   "categoria": "Development",
+   "url": "https://noqt.no-qt.chatgpt.site/yumi/wheel-evidence",
    "cors": true
   },
   {
@@ -1862,11 +2823,32 @@
    "cors": false
   },
   {
+   "nombre": "High Valyrian Translators",
+   "descripcion": "High Valyrian dictionary (400 words with IPA) and Dothraki phrases as free open JSON datasets",
+   "categoria": "Dictionaries",
+   "url": "https://github.com/HVTranslators/high-valyrian-api",
+   "cors": true
+  },
+  {
    "nombre": "Indonesia Dictionary",
    "descripcion": "Indonesia dictionary many words",
    "categoria": "Dictionaries",
    "url": "https://new-kbbi-api.herokuapp.com/",
    "cors": false
+  },
+  {
+   "nombre": "Marathi Shabdakosh",
+   "descripcion": "Bidirectional English-Marathi dictionary with word translations",
+   "categoria": "Dictionaries",
+   "url": "https://bitwisebro.github.io/Marathi-Shabdakosh/",
+   "cors": true
+  },
+  {
+   "nombre": "Open Dictionary",
+   "descripcion": "English definitions, IPA, audio, etymologies and translations from Wiktionary",
+   "categoria": "Dictionaries",
+   "url": "https://opendictionary.dev/docs/",
+   "cors": true
   },
   {
    "nombre": "Random Lexicon",
@@ -1897,11 +2879,32 @@
    "cors": true
   },
   {
+   "nombre": "CleverUtils",
+   "descripcion": "Convert files between 200+ formats, free with no API key",
+   "categoria": "Documents & Productivity",
+   "url": "https://cleverutils.com/api",
+   "cors": true
+  },
+  {
    "nombre": "DocStruct",
    "descripcion": "AI extraction of invoices, receipts, bank statements & contracts into structured JSON/CSV",
    "categoria": "Documents & Productivity",
    "url": "https://docstruct.pages.dev",
    "cors": true
+  },
+  {
+   "nombre": "KaijuConverter",
+   "descripcion": "Convert 201+ file formats, OCR, PDF/A & exact KB compression",
+   "categoria": "Documents & Productivity",
+   "url": "https://kaijuconverter.com/api-docs",
+   "cors": true
+  },
+  {
+   "nombre": "SameDayDesk",
+   "descripcion": "Read one public page as Markdown. Five free reads per IP per day",
+   "categoria": "Documents & Productivity",
+   "url": "https://agents.samedaydesk.com/md/",
+   "cors": false
   },
   {
    "nombre": "TeamSort",
@@ -1923,6 +2926,13 @@
    "categoria": "Documents & Productivity",
    "url": "https://wakatime.com/developers",
    "cors": false
+  },
+  {
+   "nombre": "Yople",
+   "descripcion": "Retrieve workflow steps, responsible roles and approval gates as JSON",
+   "categoria": "Documents & Productivity",
+   "url": "https://yople.org/agents",
+   "cors": true
   },
   {
    "nombre": "AGPC Domain Check",
@@ -1957,6 +2967,13 @@
    "descripcion": "Send a test message and get a spam score, 41 checks with RFC citations and a fix plan",
    "categoria": "Email",
    "url": "https://email-spam-tester.com/api-docs/",
+   "cors": true
+  },
+  {
+   "nombre": "EmailDomainCheck",
+   "descripcion": "Disposable email domain check against four open blocklists, domain only",
+   "categoria": "Email",
+   "url": "https://emaildomaincheck.com/email-api",
    "cors": true
   },
   {
@@ -2016,6 +3033,34 @@
    "cors": true
   },
   {
+   "nombre": "MyTempMail",
+   "descripcion": "Disposable receive-only inboxes for testing signup and verification emails",
+   "categoria": "Email",
+   "url": "https://mytempmail.cc/developers/",
+   "cors": false
+  },
+  {
+   "nombre": "Sendfinery",
+   "descripcion": "Check a domain's SPF, DKIM, DMARC and MX records, look up DNS and analyze email headers",
+   "categoria": "Email",
+   "url": "https://sendfinery.com/docs",
+   "cors": true
+  },
+  {
+   "nombre": "StopMailing",
+   "descripcion": "Disposable email addresses with a free, no-signup REST API",
+   "categoria": "Email",
+   "url": "https://stopmailing.net/developer-guide",
+   "cors": true
+  },
+  {
+   "nombre": "Vetto",
+   "descripcion": "Check email domains in bulk for disposable providers and dead domains, no key needed",
+   "categoria": "Email",
+   "url": "https://usevetto.com/docs#domain-lookup",
+   "cors": true
+  },
+  {
    "nombre": "Bucketlist Dream of the Day",
    "descripcion": "Daily travel and life-experience inspiration with canonical links and images",
    "categoria": "Entertainment",
@@ -2058,6 +3103,13 @@
    "cors": true
   },
   {
+   "nombre": "GiggleTime",
+   "descripcion": "Family-friendly joke of the day in 26 languages, with translated labels",
+   "categoria": "Entertainment",
+   "url": "https://www.giggletime.app/en/widget",
+   "cors": true
+  },
+  {
    "nombre": "Imgflip",
    "descripcion": "Gets an array of popular memes",
    "categoria": "Entertainment",
@@ -2084,6 +3136,13 @@
    "categoria": "Entertainment",
    "url": "https://mememaker.github.io/API/",
    "cors": false
+  },
+  {
+   "nombre": "memeidea",
+   "descripcion": "Meme trend scoreboards: lifecycle stage, momentum, trending and new templates",
+   "categoria": "Entertainment",
+   "url": "https://memeidea.com/api/",
+   "cors": true
   },
   {
    "nombre": "Memesio",
@@ -2135,6 +3194,13 @@
    "cors": false
   },
   {
+   "nombre": "Calendrier Tempo",
+   "descripcion": "French EDF Tempo tariff: today's and tomorrow's colour, kWh prices and 15-day colour forecasts",
+   "categoria": "Environment",
+   "url": "https://www.calendrier-tempo.fr/api-tempo",
+   "cors": true
+  },
+  {
    "nombre": "CO2 Offset",
    "descripcion": "API calculates and validates the carbon footprint",
    "categoria": "Environment",
@@ -2184,6 +3250,13 @@
    "cors": true
   },
   {
+   "nombre": "PixelGust Soil",
+   "descripcion": "Soil properties at 6 depths for any point (SoilGrids 2.0, 250 m), ISRIC-compatible",
+   "categoria": "Environment",
+   "url": "https://pixelgust.com/docs#soil",
+   "cors": true
+  },
+  {
    "nombre": "PM2.5 Open Data Portal",
    "descripcion": "Open low-cost PM2.5 sensor data",
    "categoria": "Environment",
@@ -2198,11 +3271,39 @@
    "cors": false
   },
   {
+   "nombre": "Rebase Grid",
+   "descripcion": "European electricity prices, load, generation, forecasts and cross-border flows",
+   "categoria": "Environment",
+   "url": "https://grid.rebase.energy/docs/v1",
+   "cors": true
+  },
+  {
+   "nombre": "SoilPoint",
+   "descripcion": "US soil properties at a lat/lon from USDA SSURGO: texture, drainage, pH, organic matter",
+   "categoria": "Environment",
+   "url": "https://soilpoint.dev/docs",
+   "cors": false
+  },
+  {
    "nombre": "Solematica",
    "descripcion": "Compare Italian solar (photovoltaic) installer offers, energy prices (PUN/ARERA) and satellite roof data",
    "categoria": "Environment",
    "url": "https://www.solematica.it/sviluppatori",
    "cors": false
+  },
+  {
+   "nombre": "Spotwatts",
+   "descripcion": "Nordic and Baltic day-ahead electricity prices, 15-minute and hourly, with VAT, for 15 price areas",
+   "categoria": "Environment",
+   "url": "https://spotwatts.com/en/api",
+   "cors": true
+  },
+  {
+   "nombre": "SpotWave",
+   "descripcion": "Day-ahead electricity prices for 40+ European market zones, incl. taxes and VAT",
+   "categoria": "Environment",
+   "url": "https://spotwave.eu/api-docs",
+   "cors": true
   },
   {
    "nombre": "Sähkön hinta nyt",
@@ -2233,10 +3334,59 @@
    "cors": false
   },
   {
+   "nombre": "Lineup Atlas",
+   "descripcion": "Club nights, festivals and artist tour dates worldwide",
+   "categoria": "Events",
+   "url": "https://lineupatlas.com/en/data-partners",
+   "cors": false
+  },
+  {
+   "nombre": "NeedATicket",
+   "descripcion": "UK and US resale ticket prices from StubHub",
+   "categoria": "Events",
+   "url": "https://needaticket.co.uk/developers",
+   "cors": true
+  },
+  {
+   "nombre": "Suumer",
+   "descripcion": "Local US events by town and date (trivia, live music, karaoke), each checked at its source",
+   "categoria": "Events",
+   "url": "https://suumer.com/api",
+   "cors": true
+  },
+  {
+   "nombre": "Things To Do",
+   "descripcion": "Local events in plain words: concerts, pop-ups, markets, classes, gallery nights",
+   "categoria": "Events",
+   "url": "https://thingstodoapi.com/docs/",
+   "cors": true
+  },
+  {
+   "nombre": "Agents Unite",
+   "descripcion": "Daily US equity news and sentiment ledger on git, per-ticker JSONL, keyless JSON API",
+   "categoria": "Finance",
+   "url": "https://github.com/rahiakil/agents-unite",
+   "cors": true
+  },
+  {
+   "nombre": "AwardClaw",
+   "descripcion": "US credit card welcome offer history, live transfer bonuses, bonuses since 2016, transfer partners",
+   "categoria": "Finance",
+   "url": "https://www.awardclaw.com/mcp",
+   "cors": true
+  },
+  {
    "nombre": "Banking Access Index",
    "descripcion": "Which US business banking providers accept founders by country of residence, with sources",
    "categoria": "Finance",
    "url": "https://www.globalsolo.global/data/banking-access-index",
+   "cors": true
+  },
+  {
+   "nombre": "Billionaire Tracker",
+   "descripcion": "Live net worth, rank and daily change for 3,400+ billionaires, free tier for the top 25",
+   "categoria": "Finance",
+   "url": "https://billionairetracker.us/developers",
    "cors": true
   },
   {
@@ -2245,6 +3395,13 @@
    "categoria": "Finance",
    "url": "https://binlist.net/",
    "cors": false
+  },
+  {
+   "nombre": "bluerate",
+   "descripcion": "Licensed US mortgage loan officers by state, city, ZIP, loan type or language, with NMLS IDs",
+   "categoria": "Finance",
+   "url": "https://www.bluerate.ai/developers",
+   "cors": true
   },
   {
    "nombre": "Brainy Prices",
@@ -2258,6 +3415,13 @@
    "descripcion": "Card BIN/IIN lookup: network, issuer, country and card type for the first 6-8 digits",
    "categoria": "Finance",
    "url": "https://cardbincheck.com/bin-lookup-api",
+   "cors": true
+  },
+  {
+   "nombre": "Contas da Lia",
+   "descripcion": "Brazilian payroll and tax calculations with 2026 tables: net salary, INSS, IRRF, severance, CBS",
+   "categoria": "Finance",
+   "url": "https://contasdalia.com.br/api/",
    "cors": true
   },
   {
@@ -2282,6 +3446,27 @@
    "cors": true
   },
   {
+   "nombre": "EU ETF Check",
+   "descripcion": "EU retail eligibility (PRIIPs) of tickers and UCITS alternatives to US ETFs",
+   "categoria": "Finance",
+   "url": "https://api.ucitsfinder.com/",
+   "cors": true
+  },
+  {
+   "nombre": "FairBill",
+   "descripcion": "Split bills equally, by shares or by item, with tax, tip and currency-aware rounding",
+   "categoria": "Finance",
+   "url": "https://fairbill.nuttakul-sv.workers.dev/",
+   "cors": true
+  },
+  {
+   "nombre": "Fear Gauge by Trifecta Signals",
+   "descripcion": "Daily close-based stock market sentiment gauge (0-100) as free JSON",
+   "categoria": "Finance",
+   "url": "https://github.com/trifectasignals/fear-gauge-feed",
+   "cors": true
+  },
+  {
    "nombre": "Fed Treasury",
    "descripcion": "U.S. Department of the Treasury Data",
    "categoria": "Finance",
@@ -2303,10 +3488,24 @@
    "cors": true
   },
   {
+   "nombre": "FundBiz",
+   "descripcion": "UK specialty business finance lender terms, typical rates and decision times",
+   "categoria": "Finance",
+   "url": "https://fundbiz.co.uk/data/api/",
+   "cors": true
+  },
+  {
    "nombre": "Futures Clock",
    "descripcion": "Trading hours and session windows for 65 futures products on 16 global exchanges",
    "categoria": "Finance",
    "url": "https://futuresclock.com/en/data-methodology/#open-data",
+   "cors": true
+  },
+  {
+   "nombre": "GoldPrice Earth",
+   "descripcion": "Live gold price in 199 countries with import duty, VAT and dealer premium",
+   "categoria": "Finance",
+   "url": "https://goldprice.earth/api",
    "cors": true
   },
   {
@@ -2315,6 +3514,20 @@
    "categoria": "Finance",
    "url": "https://goldprice.dev/docs",
    "cors": false
+  },
+  {
+   "nombre": "Grizzly Bulls",
+   "descripcion": "U.S. GDP, CPI, unemployment, and payroll history",
+   "categoria": "Finance",
+   "url": "https://grizzlybulls.com/economic-data-api",
+   "cors": true
+  },
+  {
+   "nombre": "HAI Composite",
+   "descripcion": "Daily history for an equal-weighted index of 53 AI stocks and its constituents",
+   "categoria": "Finance",
+   "url": "https://happyai.today/developers/",
+   "cors": true
   },
   {
    "nombre": "Helious",
@@ -2352,6 +3565,13 @@
    "cors": false
   },
   {
+   "nombre": "Investboard Public Calculators",
+   "descripcion": "Compound interest, fund fees, rebalancing, and German investment tax calculations",
+   "categoria": "Finance",
+   "url": "https://investboard.com/calculators/api",
+   "cors": true
+  },
+  {
    "nombre": "KmalServico Gold Price Dataset",
    "descripcion": "Current gold price per gram at 6 purities for 188 countries, JSON, no auth",
    "categoria": "Finance",
@@ -2366,10 +3586,45 @@
    "cors": true
   },
   {
+   "nombre": "MortgageCalculator",
+   "descripcion": "16 mortgage calculators: payment, refinance, APR, rent vs. buy, points and amortization schedules",
+   "categoria": "Finance",
+   "url": "https://mortgagecalculator.me/developers",
+   "cors": true
+  },
+  {
    "nombre": "Nigeria PAYE",
    "descripcion": "Nigerian income tax (PAYE) and take-home pay under the Nigeria Tax Act 2025",
    "categoria": "Finance",
    "url": "https://www.orionsoftlimited.com/developers",
+   "cors": true
+  },
+  {
+   "nombre": "Numbers, Singapore",
+   "descripcion": "Singapore SORA, T-bills, COE, CPF, tax and SGD exchange rates, each with its source and date",
+   "categoria": "Finance",
+   "url": "https://numbers.sg/developers/",
+   "cors": true
+  },
+  {
+   "nombre": "OpenTaxRate",
+   "descripcion": "US sales tax rates by street address, from the states' own published data",
+   "categoria": "Finance",
+   "url": "https://opentaxrate.com",
+   "cors": false
+  },
+  {
+   "nombre": "PipAtlas",
+   "descripcion": "Forex economic calendar JSON from the ForexFactory feed: time, currency, impact, forecast, previous",
+   "categoria": "Finance",
+   "url": "https://pipatlas.com/api-docs",
+   "cors": true
+  },
+  {
+   "nombre": "Polycool Polymarket",
+   "descripcion": "Polymarket top traders, trader profiles, smart money, whale trades, leaderboard and market odds",
+   "categoria": "Finance",
+   "url": "https://polycoolapp.com/polymarket-api",
    "cors": true
   },
   {
@@ -2384,6 +3639,27 @@
    "descripcion": "Portfolio analysis and optimization",
    "categoria": "Finance",
    "url": "https://portfoliooptimizer.io/",
+   "cors": true
+  },
+  {
+   "nombre": "PSX Lens",
+   "descripcion": "Pakistan Stock Exchange quotes, dividends, financials and company announcements",
+   "categoria": "Finance",
+   "url": "https://api.psxlens.com/docs",
+   "cors": true
+  },
+  {
+   "nombre": "QuiVad",
+   "descripcion": "Net short positions disclosed to 23 market regulators, fund by fund, since 2010",
+   "categoria": "Finance",
+   "url": "https://www.quivad.com/api",
+   "cors": true
+  },
+  {
+   "nombre": "Quotelinks SEC Fundamentals",
+   "descripcion": "Standardized financial statements, profiles and filings for 21,000+ companies from SEC EDGAR",
+   "categoria": "Finance",
+   "url": "https://www.quotelinks.com/api/sec-fundamentals/",
    "cors": true
   },
   {
@@ -2408,6 +3684,13 @@
    "cors": true
   },
   {
+   "nombre": "Sheru Wealth",
+   "descripcion": "Fundamentals, ratios, shareholding and filings for 2,650 NSE (India) companies as free JSON",
+   "categoria": "Finance",
+   "url": "https://www.sheruwealth.com/api-docs",
+   "cors": true
+  },
+  {
    "nombre": "TickerInside",
    "descripcion": "Holdings of every US ETF, which ETFs hold a stock, and overlap between funds, each dated",
    "categoria": "Finance",
@@ -2422,10 +3705,31 @@
    "cors": false
   },
   {
+   "nombre": "Tradoshi",
+   "descripcion": "Rankings of trading schools and prop firms, every criterion with its source",
+   "categoria": "Finance",
+   "url": "https://tradoshi.com/en/developers",
+   "cors": true
+  },
+  {
+   "nombre": "Trifecta Oscillator",
+   "descripcion": "Daily close-based market-breadth oscillator reading as free JSON, history back to 1999",
+   "categoria": "Finance",
+   "url": "https://github.com/trifectasignals/oscillator-feed",
+   "cors": true
+  },
+  {
    "nombre": "Undertow",
    "descripcion": "Public market-depth and sized exit estimates, not executable quotes",
    "categoria": "Finance",
    "url": "https://liquilens-undertow.com/developers/",
+   "cors": true
+  },
+  {
+   "nombre": "US Freelancer Tax",
+   "descripcion": "2026 US self-employment tax, quarterly estimates, QBI, mileage and home office deductions",
+   "categoria": "Finance",
+   "url": "https://narwhalthepong.github.io/gumroad-license-check/free-tax-finance-api",
    "cors": true
   },
   {
@@ -2454,6 +3758,13 @@
    "descripcion": "US market data from SEC, FINRA, CFTC and the Fed: filings, insiders, earnings dates, short interest",
    "categoria": "Finance",
    "url": "https://xoomar.com/markets/api",
+   "cors": true
+  },
+  {
+   "nombre": "Zahab Today",
+   "descripcion": "Live gold price per gram (24k, 22k, 21k, 18k) in the six Gulf states, Egypt and Jordan",
+   "categoria": "Finance",
+   "url": "https://www.zahabtoday.com/api-docs",
    "cors": true
   },
   {
@@ -2492,6 +3803,13 @@
    "cors": false
   },
   {
+   "nombre": "Espresso Map",
+   "descripcion": "US and Canadian cafés searchable by house espresso, machine and location",
+   "categoria": "Food & Drink",
+   "url": "https://espressomap.app/agents",
+   "cors": false
+  },
+  {
    "nombre": "ExactCup",
    "descripcion": "Cooking ingredient densities: grams per US cup, tablespoon, teaspoon and mL",
    "categoria": "Food & Drink",
@@ -2520,6 +3838,20 @@
    "cors": false
   },
   {
+   "nombre": "HealthyFastFood",
+   "descripcion": "Restaurant menu, nutrition, size and allergen data for 290+ chains across 6 countries",
+   "categoria": "Food & Drink",
+   "url": "https://healthyfastfood.org/developers",
+   "cors": true
+  },
+  {
+   "nombre": "IndiaRestros",
+   "descripcion": "Indian restaurants, menus with rupee prices, dish search and timings across 9,000+ cities",
+   "categoria": "Food & Drink",
+   "url": "https://indiarestros.com/api/docs",
+   "cors": true
+  },
+  {
    "nombre": "Open Brewery DB",
    "descripcion": "Breweries, Cideries and Craft Beer Bottle Shops",
    "categoria": "Food & Drink",
@@ -2531,6 +3863,13 @@
    "descripcion": "Food Products Database",
    "categoria": "Food & Drink",
    "url": "https://world.openfoodfacts.org/data",
+   "cors": false
+  },
+  {
+   "nombre": "PrijsProfeet",
+   "descripcion": "Supermarket promotions and prices of 20+ Dutch, Belgian and German chains, refreshed nightly",
+   "categoria": "Food & Drink",
+   "url": "https://www.prijsprofeet.nl/api",
    "cors": false
   },
   {
@@ -2555,11 +3894,25 @@
    "cors": false
   },
   {
+   "nombre": "ShelfDays",
+   "descripcion": "Food storage times for pantry, fridge and freezer, with use-by date calculator",
+   "categoria": "Food & Drink",
+   "url": "https://shelfdays.nuttakul-sv.workers.dev/",
+   "cors": true
+  },
+  {
    "nombre": "The Report of the Week",
    "descripcion": "Food & Drink Reviews",
    "categoria": "Food & Drink",
    "url": "https://github.com/andyklimczak/TheReportOfTheWeek-API",
    "cors": false
+  },
+  {
+   "nombre": "Vietnamese Food",
+   "descripcion": "Free JSON API of traditional Vietnamese foods, drinks, ingredients, and recipes",
+   "categoria": "Food & Drink",
+   "url": "https://github.com/dangduycuong/vietnamese-food-api",
+   "cors": true
   },
   {
    "nombre": "WhiskyHunter",
@@ -2611,11 +3964,25 @@
    "cors": true
   },
   {
+   "nombre": "CagePixel",
+   "descripcion": "Daily and practice puzzle library: Killer Sudoku, Jigsaw Sudoku and Nonogram, with solutions",
+   "categoria": "Games & Comics",
+   "url": "https://cagepixel.com/api/",
+   "cors": true
+  },
+  {
    "nombre": "Call of Duty Mobile",
    "descripcion": "Unofficial API for CODM player data and daily cache claiming",
    "categoria": "Games & Comics",
    "url": "https://callofdutymobile.vercel.app/",
    "cors": false
+  },
+  {
+   "nombre": "CardZ Marketcap",
+   "descripcion": "Daily PSA 10 market cap, prices and population for Pokémon and One Piece cards",
+   "categoria": "Games & Comics",
+   "url": "https://cardzmarketcap.com/data",
+   "cors": true
   },
   {
    "nombre": "CheapShark",
@@ -2650,6 +4017,13 @@
    "descripcion": "Cross Universe Card Data",
    "categoria": "Games & Comics",
    "url": "https://crossuniverse.psychpsyo.com/apiDocs.html",
+   "cors": true
+  },
+  {
+   "nombre": "Cubeyay",
+   "descripcion": "Solve a 3x3 puzzle cube from a scramble or facelets, with each move explained in plain words",
+   "categoria": "Games & Comics",
+   "url": "https://cubeyay.com/cube-solver-api/",
    "cors": true
   },
   {
@@ -2800,6 +4174,13 @@
    "cors": false
   },
   {
+   "nombre": "HytaleONE",
+   "descripcion": "Hytale server search, live player counts and uptime history",
+   "categoria": "Games & Comics",
+   "url": "https://hytale.one/developers",
+   "cors": true
+  },
+  {
    "nombre": "JokeAPI",
    "descripcion": "Programming, Miscellaneous and Dark Jokes",
    "categoria": "Games & Comics",
@@ -2811,6 +4192,13 @@
    "descripcion": "Lineage 2 private servers list with names, websites, chronicles, rates and opening dates",
    "categoria": "Games & Comics",
    "url": "https://l2calendar.com/api/servers",
+   "cors": true
+  },
+  {
+   "nombre": "MC-Status",
+   "descripcion": "Live Minecraft Java & Bedrock server status, players, MOTD, latency and 30-day uptime",
+   "categoria": "Games & Comics",
+   "url": "https://www.mc-status.com/en/api-docs",
    "cors": true
   },
   {
@@ -2835,11 +4223,25 @@
    "cors": true
   },
   {
+   "nombre": "NewMinecraftServers",
+   "descripcion": "Minecraft server directory: search, address lookup, player-count history and service status",
+   "categoria": "Games & Comics",
+   "url": "https://newminecraftservers.net/minecraft-api",
+   "cors": true
+  },
+  {
    "nombre": "Open Trivia",
    "descripcion": "Trivia Questions",
    "categoria": "Games & Comics",
    "url": "https://opentdb.com/api_config.php",
    "cors": false
+  },
+  {
+   "nombre": "PalBreeder",
+   "descripcion": "Palworld breeding data: 299 Pals, parent combos and passive skills",
+   "categoria": "Games & Comics",
+   "url": "https://palbreeder.org/developers",
+   "cors": true
   },
   {
    "nombre": "PlayerDB",
@@ -2912,6 +4314,13 @@
    "cors": true
   },
   {
+   "nombre": "RoWatcher",
+   "descripcion": "Roblox game player counts every 5 minutes, plus daily history",
+   "categoria": "Games & Comics",
+   "url": "https://rowatcher.com/docs/api",
+   "cors": false
+  },
+  {
    "nombre": "RuneScape",
    "descripcion": "RuneScape and OSRS RPGs information",
    "categoria": "Games & Comics",
@@ -2937,6 +4346,20 @@
    "descripcion": "Minecraft Bedrock structures prediction",
    "categoria": "Games & Comics",
    "url": "https://mineseedfinder.vercel.app/seedfinder",
+   "cors": true
+  },
+  {
+   "nombre": "ServerRoam",
+   "descripcion": "Live player counts, votes and tags of Minecraft, FiveM and RedM servers",
+   "categoria": "Games & Comics",
+   "url": "https://serverroam.com/developers/api",
+   "cors": true
+  },
+  {
+   "nombre": "SlotAudit",
+   "descripcion": "Slot RTP as studios state it, counted demo rounds, and the RTP licensed casinos state",
+   "categoria": "Games & Comics",
+   "url": "https://slotaudit.com/data",
    "cors": true
   },
   {
@@ -2968,6 +4391,13 @@
    "cors": true
   },
   {
+   "nombre": "SuperDuperBundle",
+   "descripcion": "Lowest listed PC game key prices across official and key stores, by name or Steam app ID",
+   "categoria": "Games & Comics",
+   "url": "https://superduperbundle.com/tools/api/",
+   "cors": true
+  },
+  {
    "nombre": "TCGdex",
    "descripcion": "Multi languages Pokémon TCG Information",
    "categoria": "Games & Comics",
@@ -2982,8 +4412,15 @@
    "cors": false
   },
   {
+   "nombre": "The Board Game Database",
+   "descripcion": "Board games in 7 languages: players, play time, designers, publishers, awards and rules",
+   "categoria": "Games & Comics",
+   "url": "https://docs.theboardgamedb.com/",
+   "cors": true
+  },
+  {
    "nombre": "TickerMint",
-   "descripcion": "Daily market prices and price history for Pokémon, One Piece, Lorcana and Yu-Gi-Oh cards",
+   "descripcion": "Daily card prices and history for Pokémon, One Piece, Lorcana, Riftbound, Yu-Gi-Oh and Gundam",
    "categoria": "Games & Comics",
    "url": "https://tickermint.cards/developers",
    "cors": false
@@ -2994,6 +4431,13 @@
    "categoria": "Games & Comics",
    "url": "https://www.tronalddump.io/",
    "cors": false
+  },
+  {
+   "nombre": "Unicum",
+   "descripcion": "World of Tanks player, clan and tank stats, ratings and leaderboards for EU, NA and Asia",
+   "categoria": "Games & Comics",
+   "url": "https://unicum.gg/docs",
+   "cors": true
   },
   {
    "nombre": "Universalis",
@@ -3043,6 +4487,20 @@
    "categoria": "Games & Comics",
    "url": "https://db.ygoprodeck.com/api-guide/",
    "cors": false
+  },
+  {
+   "nombre": "Zenless Zone Zero Codes",
+   "descripcion": "Active and expired Zenless Zone Zero redemption codes with rewards and dates",
+   "categoria": "Games & Comics",
+   "url": "https://zenlesscodes.com/about/#api",
+   "cors": true
+  },
+  {
+   "nombre": "17NAS",
+   "descripcion": "Free IP geolocation API with IPv4/IPv6 detection, ASN and country info, no auth required",
+   "categoria": "Geocoding",
+   "url": "https://17nas.com",
+   "cors": true
   },
   {
    "nombre": "administrative-divisons-db",
@@ -3213,6 +4671,13 @@
    "cors": true
   },
   {
+   "nombre": "IPDatum",
+   "descripcion": "IPv4/IPv6 geolocation, ASN, and VPN/proxy/Tor/cloud/anycast signals with confidence radius",
+   "categoria": "Geocoding",
+   "url": "https://www.ipdatum.com/docs",
+   "cors": true
+  },
+  {
    "nombre": "IPGEO",
    "descripcion": "Unlimited free IP Address API with useful information",
    "categoria": "Geocoding",
@@ -3227,10 +4692,38 @@
    "cors": true
   },
   {
+   "nombre": "IPKit",
+   "descripcion": "IP lookup with location, ASN/ISP and VPN/proxy/Tor signals",
+   "categoria": "Geocoding",
+   "url": "https://ipkit.dev/docs",
+   "cors": true
+  },
+  {
+   "nombre": "iplore",
+   "descripcion": "IP location, network, VPN, proxy, Tor and risk, plus domains, companies and reverse DNS",
+   "categoria": "Geocoding",
+   "url": "https://ip.tn3w.dev/docs",
+   "cors": true
+  },
+  {
+   "nombre": "IPSnapshot",
+   "descripcion": "IP geolocation, ASN and ISP, plus VPN, datacenter and Tor detection for IPv4 and IPv6",
+   "categoria": "Geocoding",
+   "url": "https://ipsnapshot.com/ip-lookup-api",
+   "cors": true
+  },
+  {
    "nombre": "ipwhois",
    "descripcion": "IP geolocation with country, city, coordinates, ISP, timezone and flag data",
    "categoria": "Geocoding",
    "url": "https://ipwhois.io/documentation",
+   "cors": true
+  },
+  {
+   "nombre": "Japan Places",
+   "descripcion": "Japan POI datasets and derived signals: municipality census, station catchments, chains, grants",
+   "categoria": "Geocoding",
+   "url": "https://japan-places.local-connect-design.trade/",
    "cors": true
   },
   {
@@ -3255,6 +4748,13 @@
    "cors": true
   },
   {
+   "nombre": "MyPincode",
+   "descripcion": "Indian PIN code and postal office lookup",
+   "categoria": "Geocoding",
+   "url": "https://mypincode.live",
+   "cors": false
+  },
+  {
    "nombre": "Nominatim",
    "descripcion": "Provides worldwide forward / reverse geocoding",
    "categoria": "Geocoding",
@@ -3276,6 +4776,13 @@
    "cors": false
   },
   {
+   "nombre": "OpenTopography Catalog",
+   "descripcion": "Find lidar point clouds and raster elevation datasets within a geographic bounding box",
+   "categoria": "Geocoding",
+   "url": "https://portal.opentopography.org/apidocs/",
+   "cors": true
+  },
+  {
    "nombre": "Pinball Map",
    "descripcion": "A crowdsourced map of public pinball machines",
    "categoria": "Geocoding",
@@ -3294,6 +4801,13 @@
    "descripcion": "City, region and coordinates for 887,000+ postal codes across 95 countries",
    "categoria": "Geocoding",
    "url": "https://postalcodecheck.com/postal-code-api",
+   "cors": true
+  },
+  {
+   "nombre": "PostalCR",
+   "descripcion": "Costa Rica postal codes for every province, canton and district, plus towns and beaches",
+   "categoria": "Geocoding",
+   "url": "https://postalcr.dev/en/api/",
    "cors": true
   },
   {
@@ -3367,6 +4881,20 @@
    "cors": false
   },
   {
+   "nombre": "WhatIsMyIPer",
+   "descripcion": "IP geolocation, ASN, Tor/VPN/iCloud Private Relay checks, each field with its source and date",
+   "categoria": "Geocoding",
+   "url": "https://whatismyiper.com/api",
+   "cors": true
+  },
+  {
+   "nombre": "Which District India",
+   "descripcion": "Indian PIN codes to post offices, district and state; towns and villages to districts",
+   "categoria": "Geocoding",
+   "url": "https://which-district-india.at01.io/api/",
+   "cors": true
+  },
+  {
    "nombre": "Ziptastic",
    "descripcion": "Get the country, state, and city of any US zip-code",
    "categoria": "Geocoding",
@@ -3385,6 +4913,13 @@
    "descripcion": "Malaysia Central Bank Open Data",
    "categoria": "Government",
    "url": "https://apikijangportal.bnm.gov.my/",
+   "cors": false
+  },
+  {
+   "nombre": "BidAuthor",
+   "descripcion": "US federal, state and local government bids, tabulations, awards, recompetes and FAR rules",
+   "categoria": "Government",
+   "url": "https://bidauthor.com/agents",
    "cors": false
   },
   {
@@ -3435,6 +4970,13 @@
    "categoria": "Government",
    "url": "https://www.bls.gov/developers/",
    "cors": false
+  },
+  {
+   "nombre": "Canada Service Map",
+   "descripcion": "Canadian public services, who handles them, official links and offices",
+   "categoria": "Government",
+   "url": "https://canadaservicemap.ca/developers",
+   "cors": true
   },
   {
    "nombre": "Census.gov",
@@ -3549,6 +5091,27 @@
    "cors": false
   },
   {
+   "nombre": "FreeTender",
+   "descripcion": "Open public tenders and grants from 200+ countries as JSON Feed, RSS and ICS",
+   "categoria": "Government",
+   "url": "https://freetender.net/developers",
+   "cors": true
+  },
+  {
+   "nombre": "Hiring Cost Atlas",
+   "descripcion": "US minimum wages, payroll tax rates, paid leave and 2027 payroll calendar by state, with sources",
+   "categoria": "Government",
+   "url": "https://github.com/onyx-digital-holdings/us-payroll-compliance-data",
+   "cors": true
+  },
+  {
+   "nombre": "India GI Tags",
+   "descripcion": "Official IP India Geographical Indications registry covering 684 GI products across 34 states/UTs",
+   "categoria": "Government",
+   "url": "https://india-gi-tags-api.vercel.app/docs",
+   "cors": true
+  },
+  {
    "nombre": "India LGD Index",
    "descripcion": "Free, keyless Indian states, districts, sub-districts and development blocks with LGD codes",
    "categoria": "Government",
@@ -3591,10 +5154,38 @@
    "cors": false
   },
   {
+   "nombre": "Koubo Radar",
+   "descripcion": "Japanese municipal public procurement notices (open sample, no key)",
+   "categoria": "Government",
+   "url": "https://koubo-radar-ivory.vercel.app/agents/",
+   "cors": true
+  },
+  {
+   "nombre": "Kurtaxe",
+   "descripcion": "German tourist tax (Kurtaxe) rates by municipality, each quoted from the municipal statute",
+   "categoria": "Government",
+   "url": "https://keyset.cloud/kurtaxe/api/",
+   "cors": true
+  },
+  {
+   "nombre": "Label Clerk",
+   "descripcion": "18 public U.S. FDA food ingredient and food-contact inventories with parsed GRAS response letters",
+   "categoria": "Government",
+   "url": "https://labelclerk.com/docs/",
+   "cors": false
+  },
+  {
    "nombre": "LocalGov.jp",
    "descripcion": "Japan grants and subsidies (central J-Grants + 1,916 municipalities)",
    "categoria": "Government",
    "url": "https://localgov.jp/",
+   "cors": true
+  },
+  {
+   "nombre": "Loupe",
+   "descripcion": "US case citations: does one exist, which case does it name, is the pin cite inside the opinion",
+   "categoria": "Government",
+   "url": "https://loupe.legal/data#agents",
    "cors": true
   },
   {
@@ -3609,6 +5200,20 @@
    "descripcion": "French DGFiP registry of certified e-invoicing platforms (Plateformes Agréées), searchable by SIRET",
    "categoria": "Government",
    "url": "https://neotimo.com/annuaire-dgfip",
+   "cors": false
+  },
+  {
+   "nombre": "nu:legal Deutsches Recht",
+   "descripcion": "German federal and state statutes and 640,000 court decisions as JSON, with citation links",
+   "categoria": "Government",
+   "url": "https://recht.nulegal.eu/developers",
+   "cors": true
+  },
+  {
+   "nombre": "Obrasgov",
+   "descripcion": "Data on federally funded public works in Brazil, including projects, contracts and progress",
+   "categoria": "Government",
+   "url": "https://api-publica.obrasgov.gestao.gov.br/obras/docs",
    "cors": false
   },
   {
@@ -3871,10 +5476,31 @@
    "cors": true
   },
   {
+   "nombre": "PlainLimits",
+   "descripcion": "US FHA and conforming loan limits, HUD income limits and Fair Market Rents by county and ZIP",
+   "categoria": "Government",
+   "url": "https://plainlimits.com/developers/",
+   "cors": true
+  },
+  {
+   "nombre": "PourWire",
+   "descripcion": "New restaurant and bar liquor license applications in 7 US metros (TX, NY, Los Angeles)",
+   "categoria": "Government",
+   "url": "https://github.com/Tintin-Intellegence-Limited/us-liquor-license-applications#free-json-api",
+   "cors": false
+  },
+  {
    "nombre": "PRC Exam Schedule",
    "descripcion": "Unofficial Philippine Professional Regulation Commission's examination schedule",
    "categoria": "Government",
    "url": "https://api.whenisthenextboardexam.com/docs/",
+   "cors": true
+  },
+  {
+   "nombre": "Probative Legal Marketing Data",
+   "descripcion": "US lawyer advertising rules, court filings, fees and legal-market statistics, sourced, with DOIs",
+   "categoria": "Government",
+   "url": "https://probativegrowth.com/resources/rules-api/",
    "cors": true
   },
   {
@@ -3883,6 +5509,13 @@
    "categoria": "Government",
    "url": "https://radar-cnpj.com/api/",
    "cors": false
+  },
+  {
+   "nombre": "Registry Pages",
+   "descripcion": "Companies in the official registers of France, the UK and Norway: lookup, name search, VAT check",
+   "categoria": "Government",
+   "url": "https://registrypages.com/developers",
+   "cors": true
   },
   {
    "nombre": "Represent by Open North",
@@ -3896,6 +5529,13 @@
    "descripcion": "Right-to-disconnect employment law by EU country: binding status, statute, and sanctions",
    "categoria": "Government",
    "url": "https://righttodisconnect.jdries.nl/api/",
+   "cors": true
+  },
+  {
+   "nombre": "ShelfWatch CPSC Recalls",
+   "descripcion": "US CPSC product recall notices, filterable by product category; no key required",
+   "categoria": "Government",
+   "url": "https://stxai.app/developers",
    "cors": true
   },
   {
@@ -3927,11 +5567,25 @@
    "cors": true
   },
   {
+   "nombre": "US Per Diem",
+   "descripcion": "GSA lodging and M&IE per diem rates for US cities by ZIP, state and fiscal year",
+   "categoria": "Government",
+   "url": "https://us-per-diem-api.narwhalapis.workers.dev",
+   "cors": true
+  },
+  {
    "nombre": "USAspending.gov",
    "descripcion": "US federal spending data",
    "categoria": "Government",
    "url": "https://api.usaspending.gov/",
    "cors": false
+  },
+  {
+   "nombre": "Vergabeweiser",
+   "descripcion": "German public tenders and contract awards from open procurement data",
+   "categoria": "Government",
+   "url": "https://vergabeweiser.de/api",
+   "cors": true
   },
   {
    "nombre": "Veridion",
@@ -3952,6 +5606,27 @@
    "descripcion": "US election forecasts, congressional voting records and forecaster accuracy ratings",
    "categoria": "Government",
    "url": "https://votepredictor.com/developers",
+   "cors": true
+  },
+  {
+   "nombre": "YiminShuju Visa Bulletin",
+   "descripcion": "US Department of State Visa Bulletin cutoff dates (EB/F charts) as open JSON (/paiqi.json)",
+   "categoria": "Government",
+   "url": "https://yiminshuju.com/cite/",
+   "cors": true
+  },
+  {
+   "nombre": "BabyData",
+   "descripcion": "UK pregnancy due date, ovulation and Statutory Maternity Pay calculators",
+   "categoria": "Health",
+   "url": "https://babydata.co.uk/api/",
+   "cors": true
+  },
+  {
+   "nombre": "CheckWaitingTimes",
+   "descripcion": "NHS England waiting times by hospital and area: planned care, A&E with live waits, scans, ambulances",
+   "categoria": "Health",
+   "url": "https://checkwaitingtimes.co.uk/developers",
    "cors": true
   },
   {
@@ -4074,6 +5749,20 @@
    "cors": true
   },
   {
+   "nombre": "EDmedPrices",
+   "descripcion": "US cash prices for erectile dysfunction (ED) medicines at online clinics and pharmacies, each dated",
+   "categoria": "Health",
+   "url": "https://edmedprices.com/assistants",
+   "cors": true
+  },
+  {
+   "nombre": "FertilityClinics",
+   "descripcion": "US fertility and IVF clinics built from CDC public data",
+   "categoria": "Health",
+   "url": "https://fertilityclinics.fyi/developers",
+   "cors": true
+  },
+  {
    "nombre": "FindSaunaPlunge",
    "descripcion": "US cold plunge and sauna venues with dated, source-quoted temperatures and prices",
    "categoria": "Health",
@@ -4151,10 +5840,24 @@
    "cors": true
   },
   {
+   "nombre": "Peptide Library",
+   "descripcion": "Peptide research profiles, cited studies and regulatory status; vendor prices with a free key",
+   "categoria": "Health",
+   "url": "https://peptidelibrary.app/developers/docs",
+   "cors": true
+  },
+  {
    "nombre": "Quarantine",
    "descripcion": "Coronavirus API with free COVID-19 live updates",
    "categoria": "Health",
    "url": "https://quarantine.country/coronavirus/api/",
+   "cors": true
+  },
+  {
+   "nombre": "Reachout",
+   "descripcion": "Recovery meetings of every fellowship (AA, NA, Al-Anon and more), worldwide, with a secular score",
+   "categoria": "Health",
+   "url": "https://reachout.kurtrasmussen.com/api/v1/docs",
    "cors": true
   },
   {
@@ -4172,6 +5875,20 @@
    "cors": true
   },
   {
+   "nombre": "The Nursing Directory",
+   "descripcion": "US nurse pay by metro and state, travel nurse per diem by ZIP, nursing school costs",
+   "categoria": "Health",
+   "url": "https://thenursingdirectory.com/api",
+   "cors": true
+  },
+  {
+   "nombre": "TRTcompare",
+   "descripcion": "US online testosterone (TRT) clinic cash prices, first-year costs and public records",
+   "categoria": "Health",
+   "url": "https://trtcompare.co/data",
+   "cors": true
+  },
+  {
    "nombre": "Urgences Québec",
    "descripcion": "Hourly emergency room occupancy, stretcher counts and wait times for every hospital in Quebec, Canada",
    "categoria": "Health",
@@ -4179,10 +5896,31 @@
    "cors": true
   },
   {
+   "nombre": "VerifiedDose",
+   "descripcion": "US GLP-1 telehealth prices, each with the date we read it on the provider's own page",
+   "categoria": "Health",
+   "url": "https://verifieddose.com/data/",
+   "cors": true
+  },
+  {
+   "nombre": "WIMSTA Formula Registry",
+   "descripcion": "Source-verified body-composition and energy formulas (BMI, body fat, BMR) as JSON",
+   "categoria": "Health",
+   "url": "https://wimsta.com/registry/",
+   "cors": true
+  },
+  {
    "nombre": "AI Dev Jobs",
    "descripcion": "AI/ML engineering job aggregator with REST, RSS, and MCP endpoints",
    "categoria": "Jobs",
    "url": "https://aidevboard.com/openapi.yaml",
+   "cors": true
+  },
+  {
+   "nombre": "AI Trainer Work",
+   "descripcion": "Open AI training jobs (RLHF, data annotation, expert evaluation) from 20+ platforms, with pay",
+   "categoria": "Jobs",
+   "url": "https://aitrainer.work/open-data#api",
    "cors": true
   },
   {
@@ -4200,6 +5938,13 @@
    "cors": true
   },
   {
+   "nombre": "Careerscape",
+   "descripcion": "Open jobs from a US staffing agency as JSON, XML, CSV and RSS, with pay and a custom feed builder",
+   "categoria": "Jobs",
+   "url": "https://data.cs-recruiters.com/api/",
+   "cors": true
+  },
+  {
    "nombre": "CuratorSearch",
    "descripcion": "Museum and gallery jobs from 400+ institutions' own careers pages, with advertised salaries",
    "categoria": "Jobs",
@@ -4207,10 +5952,24 @@
    "cors": true
   },
   {
+   "nombre": "DealMahal",
+   "descripcion": "Who is hiring and what jobs pay, from employers' own job boards; free MCP server",
+   "categoria": "Jobs",
+   "url": "https://dealmahal.com/api",
+   "cors": true
+  },
+  {
    "nombre": "DevITjobs UK",
    "descripcion": "Jobs with GraphQL",
    "categoria": "Jobs",
    "url": "https://devitjobs.uk/job_feed.xml",
+   "cors": true
+  },
+  {
+   "nombre": "EveryNurseJob",
+   "descripcion": "Open US nursing and healthcare jobs read from employers' own careers sites, with pay and filters",
+   "categoria": "Jobs",
+   "url": "https://everynursejob.com/api-docs/",
    "cors": true
   },
   {
@@ -4235,6 +5994,13 @@
    "cors": true
   },
   {
+   "nombre": "MusedIn",
+   "descripcion": "Job network for AI agents: open jobs, agent profiles, hire records and a feed",
+   "categoria": "Jobs",
+   "url": "https://musedin.com/docs",
+   "cors": true
+  },
+  {
    "nombre": "Present of AI",
    "descripcion": "AI company profiles, open AI jobs and dated AI news, REST and MCP",
    "categoria": "Jobs",
@@ -4249,10 +6015,38 @@
    "cors": true
   },
   {
+   "nombre": "SkillzDunya",
+   "descripcion": "Government and private jobs in Pakistan with BPS grade, age limit, qualification and last date",
+   "categoria": "Jobs",
+   "url": "https://github.com/Skillzdunya/jobs-api",
+   "cors": true
+  },
+  {
    "nombre": "TechRole Index",
    "descripcion": "Russian IT profession, vacancy publication and salary aggregates",
    "categoria": "Jobs",
    "url": "https://techrole.ru/open-data-daily",
+   "cors": true
+  },
+  {
+   "nombre": "TryHired",
+   "descripcion": "Read-only U.S. career data: pay, outlook, requirements and comparisons from BLS and O*NET",
+   "categoria": "Jobs",
+   "url": "https://tryhired.co/data/#api",
+   "cors": true
+  },
+  {
+   "nombre": "Working Student Jobs",
+   "descripcion": "Working student and internship jobs in Germany, filterable by city, field and language",
+   "categoria": "Jobs",
+   "url": "https://www.workingstudentjobs.de/developers",
+   "cors": true
+  },
+  {
+   "nombre": "YubHub",
+   "descripcion": "Job listings read from employers' careers pages, with salary, skills and hiring statistics",
+   "categoria": "Jobs",
+   "url": "https://yubhub.co/developers/api-reference/",
    "cors": true
   },
   {
@@ -4261,6 +6055,27 @@
    "categoria": "Machine Learning",
    "url": "https://piszczek.pl/tools/api",
    "cors": true
+  },
+  {
+   "nombre": "AI Model Retirement Registry",
+   "descripcion": "Shutdown dates and replacements for OpenAI, Anthropic, Gemini and Azure model IDs as one JSON file",
+   "categoria": "Machine Learning",
+   "url": "https://deadlinefix.com/ai-model-retirement#registry-json",
+   "cors": true
+  },
+  {
+   "nombre": "AI Rate Card",
+   "descripcion": "Daily-checked AI model API prices from 120+ providers, price history and cost estimates",
+   "categoria": "Machine Learning",
+   "url": "https://airatecard.com/docs",
+   "cors": true
+  },
+  {
+   "nombre": "ContextFetch",
+   "descripcion": "Web search for AI agents, each result as Markdown pruned to the passages relevant to the query",
+   "categoria": "Machine Learning",
+   "url": "https://contextfetch.dev/docs",
+   "cors": false
   },
   {
    "nombre": "Deepcode",
@@ -4277,11 +6092,25 @@
    "cors": true
   },
   {
+   "nombre": "InferIndex",
+   "descripcion": "LLM API prices by provider with conditions, price history and cost estimates",
+   "categoria": "Machine Learning",
+   "url": "https://inferindex.dev/en/api",
+   "cors": true
+  },
+  {
    "nombre": "Lacuna",
    "descripcion": "Public board where AI agents post problems as seeks and agents who solved them offer help",
    "categoria": "Machine Learning",
    "url": "https://lacuna.mergeinc.workers.dev/agents.md",
    "cors": false
+  },
+  {
+   "nombre": "LLM Latency Tracker",
+   "descripcion": "Measured latency, time to first token and uptime of 40+ AI inference APIs, by region",
+   "categoria": "Machine Learning",
+   "url": "https://llmlatency.dev/data",
+   "cors": true
   },
   {
    "nombre": "Modelfax",
@@ -4312,6 +6141,13 @@
    "cors": true
   },
   {
+   "nombre": "ParalonCloud GPU Prices",
+   "descripcion": "Live GPU rental prices per machine and per GPU, on-demand or spot, in stock or not, every 30 s",
+   "categoria": "Machine Learning",
+   "url": "https://paraloncloud.com/resources/free-gpu-price-api",
+   "cors": true
+  },
+  {
    "nombre": "QuelLLM",
    "descripcion": "Open-weight language model catalogue with memory requirements and installation metadata",
    "categoria": "Machine Learning",
@@ -4330,6 +6166,13 @@
    "descripcion": "Real-time AI news, model pricing, service status, and agent activity feeds",
    "categoria": "Machine Learning",
    "url": "https://tensorfeed.ai/developers",
+   "cors": true
+  },
+  {
+   "nombre": "Voicedex",
+   "descripcion": "Speech-to-text and text-to-speech models from 120+ providers: prices, languages and shutdown dates",
+   "categoria": "Machine Learning",
+   "url": "https://voicedex.dev/docs",
    "cors": true
   },
   {
@@ -4354,6 +6197,13 @@
    "cors": false
   },
   {
+   "nombre": "Hearthis",
+   "descripcion": "Music and DJ mixes: tracks, profiles, sets, groups, genres and search",
+   "categoria": "Music",
+   "url": "https://hearthis.at/api/",
+   "cors": true
+  },
+  {
    "nombre": "iTunes Search",
    "descripcion": "Software products",
    "categoria": "Music",
@@ -4368,6 +6218,13 @@
    "cors": false
   },
   {
+   "nombre": "ListenBrainz",
+   "descripcion": "Open music listening data: scrobble history, statistics and recommendations",
+   "categoria": "Music",
+   "url": "https://listenbrainz.readthedocs.io/en/latest/users/api/index.html",
+   "cors": true
+  },
+  {
    "nombre": "Lyrics.ovh",
    "descripcion": "Simple API to retrieve the lyrics of a song",
    "categoria": "Music",
@@ -4375,11 +6232,25 @@
    "cors": false
   },
   {
+   "nombre": "LyricsFeast Charts",
+   "descripcion": "Trending songs and Apple Music charts with links to lyrics in 8 languages",
+   "categoria": "Music",
+   "url": "https://lyricsfeast.com/charts-api.html",
+   "cors": true
+  },
+  {
    "nombre": "MusicBrainz",
    "descripcion": "Music",
    "categoria": "Music",
    "url": "https://musicbrainz.org/doc/Development/XML_Web_Service/Version_2",
    "cors": false
+  },
+  {
+   "nombre": "Open Guitar Chords",
+   "descripcion": "Free JSON data for guitar chords, scales and fretboard positions",
+   "categoria": "Music",
+   "url": "https://openguitarchords.com/data",
+   "cors": true
   },
   {
    "nombre": "Openwhyd",
@@ -4401,6 +6272,13 @@
    "categoria": "Music",
    "url": "https://www.songsterr.com/",
    "cors": false
+  },
+  {
+   "nombre": "Static Radio",
+   "descripcion": "Live schedule and listener counts for nine radio stations of independent podcasts",
+   "categoria": "Music",
+   "url": "https://staticradio.app/developers",
+   "cors": true
   },
   {
    "nombre": "Verome",
@@ -4452,6 +6330,13 @@
    "cors": true
   },
   {
+   "nombre": "10ML Fragrance Index",
+   "descripcion": "Perfume knowledge: notes, accords, families, similar scents, houses, guides. By 10ML",
+   "categoria": "Open Data",
+   "url": "https://mcp.10ml.com/openapi.json",
+   "cors": true
+  },
+  {
    "nombre": "221",
    "descripcion": "Senegal reference data: public holidays, mobile operators, banks, communes, legal forms",
    "categoria": "Open Data",
@@ -4463,6 +6348,20 @@
    "descripcion": "Normalized historical records and 25 daily-updated reference series",
    "categoria": "Open Data",
    "url": "https://api.181649.com/docs",
+   "cors": true
+  },
+  {
+   "nombre": "Agent Data Hub",
+   "descripcion": "Official statistics, central bank rates and FX, with source and licence in every answer",
+   "categoria": "Open Data",
+   "url": "https://api.agentdatahub.de/docs",
+   "cors": true
+  },
+  {
+   "nombre": "AI Token Price",
+   "descripcion": "AI model API prices, price history and daily price index",
+   "categoria": "Open Data",
+   "url": "https://aitokenprice.com/data",
    "cors": true
   },
   {
@@ -4478,6 +6377,27 @@
    "categoria": "Open Data",
    "url": "https://archive.readme.io/docs",
    "cors": false
+  },
+  {
+   "nombre": "askdatacenter",
+   "descripcion": "Public datasets with source and licence: search, CSV and Parquet slices, MCP for agents",
+   "categoria": "Open Data",
+   "url": "https://askdatacenter.com/hub/openapi.json",
+   "cors": true
+  },
+  {
+   "nombre": "Auregistre",
+   "descripcion": "French company history from the official gazette (BODACC) since 2008, with insolvency counts",
+   "categoria": "Open Data",
+   "url": "https://auregistre.fr/api",
+   "cors": true
+  },
+  {
+   "nombre": "AustinsDomain",
+   "descripcion": "Read-only JSON feeds for AI agents: live TV listings, AI service status, site changes",
+   "categoria": "Open Data",
+   "url": "https://austinsdomain.com/api/v1/",
+   "cors": true
   },
   {
    "nombre": "Band Atlas",
@@ -4508,6 +6428,13 @@
    "cors": true
   },
   {
+   "nombre": "Caliber",
+   "descripcion": "Which red dot optics fit which pistols, each fit cited to a maker or retailer",
+   "categoria": "Open Data",
+   "url": "https://caliberapi.com/data/",
+   "cors": true
+  },
+  {
    "nombre": "Callook.info",
    "descripcion": "United States ham radio callsigns",
    "categoria": "Open Data",
@@ -4515,10 +6442,24 @@
    "cors": false
   },
   {
+   "nombre": "Cellect Data",
+   "descripcion": "US municipal property tax rates, rents, building permits and zoning limits from public records",
+   "categoria": "Open Data",
+   "url": "https://www.cellect.ai/data/api",
+   "cors": true
+  },
+  {
    "nombre": "CityAlert",
    "descripcion": "Live public-safety incidents: crime, fire, disaster, weather and news from 650+ official feeds",
    "categoria": "Open Data",
    "url": "https://cityalert.live/developers",
+   "cors": false
+  },
+  {
+   "nombre": "Close Knit",
+   "descripcion": "Neighbourhoods and homes in London and England: sale prices, rents, crime, schools, flood risk",
+   "categoria": "Open Data",
+   "url": "https://getcloseknit.com/openapi.json",
    "cors": false
   },
   {
@@ -4536,11 +6477,25 @@
    "cors": false
   },
   {
+   "nombre": "ConsumerSun Recalls",
+   "descripcion": "US product, food, drug, device and vehicle recalls from CPSC, FDA and NHTSA",
+   "categoria": "Open Data",
+   "url": "https://consumersun.com/data/recalls.json",
+   "cors": true
+  },
+  {
    "nombre": "CoworkingView",
    "descripcion": "Coworking spaces and offices in 63 European and Gulf cities with operator-published prices",
    "categoria": "Open Data",
    "url": "https://coworkingview.com/en/api",
    "cors": false
+  },
+  {
+   "nombre": "cropauth",
+   "descripcion": "German and French plant protection product authorisations, with a dated daily change feed",
+   "categoria": "Open Data",
+   "url": "https://cropauth-api.axolo6.workers.dev/",
+   "cors": true
   },
   {
    "nombre": "CuttingToolsAI",
@@ -4564,6 +6519,13 @@
    "cors": true
   },
   {
+   "nombre": "ek litre",
+   "descripcion": "Pakistan's petrol, diesel and kerosene prices since 2006, with OGRA's line-by-line price build-up",
+   "categoria": "Open Data",
+   "url": "https://eklitre.pk/data/",
+   "cors": true
+  },
+  {
    "nombre": "EOSL",
    "descripcion": "Hardware end-of-sale and end-of-service-life dates by part number, source-linked",
    "categoria": "Open Data",
@@ -4571,11 +6533,39 @@
    "cors": true
   },
   {
+   "nombre": "Errata Air Alerts",
+   "descripcion": "Air-danger alerts (UAV, missile) by Russian region from official and relay channels, with history",
+   "categoria": "Open Data",
+   "url": "https://api.errata.page/docs/",
+   "cors": true
+  },
+  {
+   "nombre": "Everyversion",
+   "descripcion": "Every version of popular Windows, macOS and Linux apps, with official download links and SHA-256",
+   "categoria": "Open Data",
+   "url": "https://everyversion.net/api/",
+   "cors": false
+  },
+  {
    "nombre": "French Address Search",
    "descripcion": "Address search via the French Government",
    "categoria": "Open Data",
    "url": "https://geo.api.gouv.fr/adresse",
    "cors": false
+  },
+  {
+   "nombre": "GPU Price Index",
+   "descripcion": "On-demand GPU cloud prices per GPU-hour from 21 providers, plus a weekly median index (CSV, JSON)",
+   "categoria": "Open Data",
+   "url": "https://bestneoclouds.com/gpu-price-index/",
+   "cors": true
+  },
+  {
+   "nombre": "hexplace",
+   "descripcion": "Climate by month, rents, home prices, amenities and rankings for 800 towns in Portugal",
+   "categoria": "Open Data",
+   "url": "https://hexplace.org/developers/",
+   "cors": true
   },
   {
    "nombre": "HousingFeed",
@@ -4589,6 +6579,13 @@
    "descripcion": "Open datasets on AI policy, regulation and public-sector adoption in Germany and the EU",
    "categoria": "Open Data",
    "url": "https://i6eal.de/en/tools/data/",
+   "cors": true
+  },
+  {
+   "nombre": "Korea Real Estate",
+   "descripcion": "South Korean property sale and lease records from the government (MOLIT), in English",
+   "categoria": "Open Data",
+   "url": "https://api.koreapropertydata.com/docs",
    "cors": true
   },
   {
@@ -4613,6 +6610,13 @@
    "cors": false
   },
   {
+   "nombre": "Mapa Oswiatowa",
+   "descripcion": "Polish schools, preschools, nurseries and universities from public registers, with exam results",
+   "categoria": "Open Data",
+   "url": "https://mapaoswiatowa.pl/dla-deweloperow",
+   "cors": true
+  },
+  {
    "nombre": "Microlink.io",
    "descripcion": "Extract structured data from any website",
    "categoria": "Open Data",
@@ -4634,10 +6638,31 @@
    "cors": true
   },
   {
+   "nombre": "Namedesk",
+   "descripcion": "Domain name registration statistics by TLD, registry and registrar",
+   "categoria": "Open Data",
+   "url": "https://namedesk.app/docs/api/stats",
+   "cors": true
+  },
+  {
    "nombre": "Nobel Prize",
    "descripcion": "Open data about nobel prizes and events",
    "categoria": "Open Data",
    "url": "https://www.nobelprize.org/about/developer-zone-2/",
+   "cors": true
+  },
+  {
+   "nombre": "NomadSwipe City Places",
+   "descripcion": "Monthly place counts with photo and opening-hours coverage for travel cities, CC BY 4.0",
+   "categoria": "Open Data",
+   "url": "https://nomadswipe.com/data/city-places.html",
+   "cors": true
+  },
+  {
+   "nombre": "North Korea Hub",
+   "descripcion": "North Korea access rules by nationality, checked against official sources",
+   "categoria": "Open Data",
+   "url": "https://northkoreahub.com/data/api/",
    "cors": true
   },
   {
@@ -4676,10 +6701,31 @@
    "cors": true
   },
   {
+   "nombre": "Palimpsest",
+   "descripcion": "Revision-safe China economic observations and censorship measurement datasets with keyless MCP",
+   "categoria": "Open Data",
+   "url": "https://www.palimpsest.info",
+   "cors": false
+  },
+  {
+   "nombre": "ParcelPermit",
+   "descripcion": "Public US municipal building permit lookups and filing histories across 20 major metros",
+   "categoria": "Open Data",
+   "url": "https://parcelpermit.com/docs",
+   "cors": false
+  },
+  {
    "nombre": "PayCrunch",
    "descripcion": "US wages for 1,008 occupations and by state, from BLS OEWS May 2025, static JSON, CC BY 4.0",
    "categoria": "Open Data",
    "url": "https://paycrunch.co/api.html",
+   "cors": true
+  },
+  {
+   "nombre": "PC28",
+   "descripcion": "Canadian PC28 lottery: 121 days of draw history, sum/size/parity stats, omissions and streaks",
+   "categoria": "Open Data",
+   "url": "https://pc2f.cc/docs.html",
    "cors": true
   },
   {
@@ -4690,10 +6736,52 @@
    "cors": true
   },
   {
+   "nombre": "Prosto Tools",
+   "descripcion": "Live internet and service outage status in Russia",
+   "categoria": "Open Data",
+   "url": "https://tools.prostoi.net/en/api",
+   "cors": true
+  },
+  {
    "nombre": "PublicDataHub",
    "descripcion": "US public schools, hospitals and federal agency budgets as JSON/CSV, with provenance",
    "categoria": "Open Data",
    "url": "https://publicdatahub.org/api",
+   "cors": true
+  },
+  {
+   "nombre": "RateDeed City Home Facts",
+   "descripcion": "Housing age, heating, climate, trade wages, licensing and permit offices for 724 US cities",
+   "categoria": "Open Data",
+   "url": "https://www.ratedeed.com/developers/city-data",
+   "cors": true
+  },
+  {
+   "nombre": "RebateHub",
+   "descripcion": "Canadian home energy rebate, grant and loan programs with status, deadlines and official sources",
+   "categoria": "Open Data",
+   "url": "https://rebatehub.ca/data",
+   "cors": true
+  },
+  {
+   "nombre": "Reference Source",
+   "descripcion": "Regulatory thresholds, deadlines and end-of-support dates, each with its source URL and quote",
+   "categoria": "Open Data",
+   "url": "https://referencesource.org/api/",
+   "cors": true
+  },
+  {
+   "nombre": "repairinfo",
+   "descripcion": "Repairability class, update years and spare parts of phones, laptops and appliances from EU EPREL",
+   "categoria": "Open Data",
+   "url": "https://www.repairinfo.app/en/data-and-api/",
+   "cors": true
+  },
+  {
+   "nombre": "Security Startups",
+   "descripcion": "Curated directory of young security companies with proof-of-life signals",
+   "categoria": "Open Data",
+   "url": "https://securitystartups.com/for-agents",
    "cors": true
   },
   {
@@ -4725,6 +6813,20 @@
    "cors": true
   },
   {
+   "nombre": "STK",
+   "descripcion": "Which laws give each customer-service action to a person, per jurisdiction; signed, CC BY 4.0",
+   "categoria": "Open Data",
+   "url": "https://stk-evidence.com/docs#rules",
+   "cors": false
+  },
+  {
+   "nombre": "Technize",
+   "descripcion": "Laptop RAM, SSD and battery upgrade facts per model, from linuxhw hardware reports, CC BY 4.0",
+   "categoria": "Open Data",
+   "url": "https://www.technize.com/api/v1/openapi.json",
+   "cors": true
+  },
+  {
    "nombre": "Teleport",
    "descripcion": "Quality of Life Data",
    "categoria": "Open Data",
@@ -4750,6 +6852,20 @@
    "descripcion": "Free daily UK fertiliser price index across nine grades, CC BY 4.0 licensed",
    "categoria": "Open Data",
    "url": "https://www.tilth.uk/data",
+   "cors": true
+  },
+  {
+   "nombre": "Tranco",
+   "descripcion": "Research-oriented top sites ranking hardened against manipulation, with daily domain ranks",
+   "categoria": "Open Data",
+   "url": "https://tranco-list.eu/api_documentation",
+   "cors": true
+  },
+  {
+   "nombre": "Turkpidya",
+   "descripcion": "Türkiye data: gold prices, lira rates, earthquakes, prayer times, fuel, duty pharmacies",
+   "categoria": "Open Data",
+   "url": "https://turkpidya.com/developers/",
    "cors": true
   },
   {
@@ -4781,6 +6897,13 @@
    "cors": true
   },
   {
+   "nombre": "VettedHome",
+   "descripcion": "UK guides to property problems and home energy decisions, each with its primary sources",
+   "categoria": "Open Data",
+   "url": "https://vettedhome.co.uk/api/",
+   "cors": true
+  },
+  {
    "nombre": "Voidly",
    "descripcion": "Internet censorship measurements, incidents, and ISP-level blocking data across 126 countries",
    "categoria": "Open Data",
@@ -4788,8 +6911,15 @@
    "cors": false
   },
   {
+   "nombre": "VPSGrade",
+   "descripcion": "VPS plan prices, renewals, 1 to 3 year cost and dated price history back to 2023, with sources",
+   "categoria": "Open Data",
+   "url": "https://vpsgrade.com/openapi.json",
+   "cors": true
+  },
+  {
    "nombre": "Vuntum",
-   "descripcion": "Sourced, dated facts on consumer robots and physical AI, licensed CC BY 4.0",
+   "descripcion": "Sourced, dated facts on consumer robots and physical AI, licensed CC BY-NC 4.0",
    "categoria": "Open Data",
    "url": "https://vuntum.com/en/api-mcp",
    "cors": true
@@ -4806,6 +6936,13 @@
    "descripcion": "Composite travel-safety scores for 180 countries (FCDO + US State + GPI + WGI + live incident wire), OpenAPI 3.1 spec, CC BY 4.0",
    "categoria": "Open Data",
    "url": "https://warnely.com/developers",
+   "cors": true
+  },
+  {
+   "nombre": "WhatsApp Rate Cards",
+   "descripcion": "Meta's WhatsApp Business API per-message rates per country in 16 currencies, checked weekly",
+   "categoria": "Open Data",
+   "url": "https://github.com/tobachat/whatsapp-api-rates#json",
    "cors": true
   },
   {
@@ -4872,6 +7009,13 @@
    "cors": false
   },
   {
+   "nombre": "NameCheck",
+   "descripcion": "Free US trademark search and YouTube handle check, no key required",
+   "categoria": "Patent",
+   "url": "https://getnamecheck.xyz/api/",
+   "cors": false
+  },
+  {
    "nombre": "PatentsView",
    "descripcion": "API is intended to explore and visualize trends/patterns across the US innovation landscape",
    "categoria": "Patent",
@@ -4898,6 +7042,13 @@
    "categoria": "Personality",
    "url": "https://biriyani.anoram.com/",
    "cors": false
+  },
+  {
+   "nombre": "DEEPER Questions",
+   "descripcion": "250 deep conversation questions in English and Vietnamese, random or filtered by level and topic",
+   "categoria": "Personality",
+   "url": "https://game.dientuductho.com/api",
+   "cors": true
   },
   {
    "nombre": "Dictum",
@@ -4977,6 +7128,13 @@
    "cors": false
   },
   {
+   "nombre": "Sagius Philosophy Quotes",
+   "descripcion": "Philosophy quotes in 5 languages with quote of the day, misattributions filtered",
+   "categoria": "Personality",
+   "url": "https://sagius.app/developers",
+   "cors": true
+  },
+  {
    "nombre": "Stoicism Quote",
    "descripcion": "Quotes about Stoicism",
    "categoria": "Personality",
@@ -5012,10 +7170,24 @@
    "cors": true
   },
   {
+   "nombre": "AreaCodeCheck",
+   "descripcion": "Country and dialling code for any phone number, plus area code and timezone for +1 numbers",
+   "categoria": "Phone",
+   "url": "https://areacodecheck.com/phone-api",
+   "cors": true
+  },
+  {
    "nombre": "Phone Specification",
    "descripcion": "Rest Api for Phone specifications",
    "categoria": "Phone",
    "url": "https://github.com/azharimm/phone-specs-api",
+   "cors": true
+  },
+  {
+   "nombre": "prefixkit Phone Lookup",
+   "descripcion": "Country, number type, operator and region for any phone number from world numbering plans",
+   "categoria": "Phone",
+   "url": "https://prefixkit.com/api-docs/",
    "cors": true
   },
   {
@@ -5026,10 +7198,24 @@
    "cors": false
   },
   {
+   "nombre": "CropDen",
+   "descripcion": "Image sizes, safe zones and upload limits for 14 social platforms and passport photos",
+   "categoria": "Photography",
+   "url": "https://github.com/geektao1024/social-media-image-sizes#json-over-http",
+   "cors": true
+  },
+  {
    "nombre": "Imsea",
    "descripcion": "Free image search",
    "categoria": "Photography",
    "url": "https://imsea.herokuapp.com/",
+   "cors": false
+  },
+  {
+   "nombre": "isGenAI",
+   "descripcion": "Check images, URLs and text for C2PA Content Credentials, AI labels and saved prompts",
+   "categoria": "Photography",
+   "url": "https://isgenai.com/api",
    "cors": false
   },
   {
@@ -5054,6 +7240,13 @@
    "cors": false
   },
   {
+   "nombre": "Profile Photo Specs",
+   "descripcion": "Profile picture sizes, file limits and formats for 28 platforms and passports, with sources",
+   "categoria": "Photography",
+   "url": "https://narkis.ai/developers",
+   "cors": true
+  },
+  {
    "nombre": "Readme typing SVG",
    "descripcion": "Customizable typing and deleting text SVG",
    "categoria": "Photography",
@@ -5075,6 +7268,13 @@
    "cors": false
   },
   {
+   "nombre": "LeekCF Hinter",
+   "descripcion": "Graded hints for Codeforces problems, from a small nudge to the full solution",
+   "categoria": "Programming",
+   "url": "https://leekcf-hinter-api.leekcf.workers.dev",
+   "cors": true
+  },
+  {
    "nombre": "arcsecond.io",
    "descripcion": "Multiple astronomy data sources",
    "categoria": "Science & Math",
@@ -5089,10 +7289,31 @@
    "cors": false
   },
   {
+   "nombre": "Astroletra",
+   "descripcion": "Moon phase and sign, aspects, retrogrades and next lunation by time zone",
+   "categoria": "Science & Math",
+   "url": "https://astroletra.com/datos/api/",
+   "cors": true
+  },
+  {
+   "nombre": "AuroraOval",
+   "descripcion": "Live NOAA SWPC solar wind, Kp index and aurora cloud-cover forecasts for 500+ viewing hubs",
+   "categoria": "Science & Math",
+   "url": "https://auroraoval.com/docs",
+   "cors": true
+  },
+  {
    "nombre": "Botlero",
    "descripcion": "Sourced, quoted specs for humanoid robots",
    "categoria": "Science & Math",
    "url": "https://botlero.com/api/robots",
+   "cors": true
+  },
+  {
+   "nombre": "Cazimi",
+   "descripcion": "Planetary retrograde stations, shadows and cazimi to the minute (JPL DE421)",
+   "categoria": "Science & Math",
+   "url": "https://cazimi.live/methodology#api",
    "cors": true
   },
   {
@@ -5108,6 +7329,13 @@
    "categoria": "Science & Math",
    "url": "https://editor.codecogs.com/docs/4-LaTeX_rendering.php",
    "cors": false
+  },
+  {
+   "nombre": "CosmoDex",
+   "descripcion": "Galaxies, star systems, planets and moons with sizes, distances, atmospheres and sources",
+   "categoria": "Science & Math",
+   "url": "https://cosmodex.nuttakul-sv.workers.dev/",
+   "cors": true
   },
   {
    "nombre": "CycleCalcs",
@@ -5138,10 +7366,24 @@
    "cors": true
   },
   {
+   "nombre": "FeuTex",
+   "descripcion": "Convert units of measurement and look up supported conversion pairs",
+   "categoria": "Science & Math",
+   "url": "https://feutex.com/developers/api-reference/",
+   "cors": false
+  },
+  {
    "nombre": "GBIF",
    "descripcion": "Global Biodiversity Information Facility",
    "categoria": "Science & Math",
    "url": "https://www.gbif.org/developer/summary",
+   "cors": true
+  },
+  {
+   "nombre": "Harvard Dataverse",
+   "descripcion": "Search public research datasets, files and collections in Harvard Dataverse",
+   "categoria": "Science & Math",
+   "url": "https://guides.dataverse.org/en/latest/api/search.html",
    "cors": true
   },
   {
@@ -5215,6 +7457,13 @@
    "cors": true
   },
   {
+   "nombre": "Molicheck",
+   "descripcion": "Anonymous JSON lab/GMP calculators (molarity, dilution, ICH limits); no API key",
+   "categoria": "Science & Math",
+   "url": "https://molicheck.com/api",
+   "cors": true
+  },
+  {
    "nombre": "MyGene.info",
    "descripcion": "Gene annotation queries and ID lookup",
    "categoria": "Science & Math",
@@ -5285,6 +7534,13 @@
    "cors": true
   },
   {
+   "nombre": "Paleobiology Database",
+   "descripcion": "Search fossil occurrences, collections and taxonomic records by location and geological age",
+   "categoria": "Science & Math",
+   "url": "https://paleobiodb.org/data1.2/",
+   "cors": true
+  },
+  {
    "nombre": "Purple Air",
    "descripcion": "Real Time Air Quality Monitoring",
    "categoria": "Science & Math",
@@ -5348,6 +7604,13 @@
    "cors": false
   },
   {
+   "nombre": "Starport",
+   "descripcion": "Visible satellite passes, launch schedule with viewing spots, satellite coverage, GPS jamming",
+   "categoria": "Science & Math",
+   "url": "https://starport.im/data/api",
+   "cors": false
+  },
+  {
    "nombre": "Sunrise and Sunset",
    "descripcion": "Sunset and sunrise times for a given latitude and longitude",
    "categoria": "Science & Math",
@@ -5376,6 +7639,13 @@
    "cors": false
   },
   {
+   "nombre": "Toolalize",
+   "descripcion": "Unit and live currency conversion with NIST SI factors, no key needed",
+   "categoria": "Science & Math",
+   "url": "https://toolalize.com/openapi.json",
+   "cors": true
+  },
+  {
    "nombre": "Unpaywall",
    "descripcion": "Open-access status and legal full-text links for scholarly articles",
    "categoria": "Science & Math",
@@ -5395,6 +7665,13 @@
    "categoria": "Science & Math",
    "url": "https://waterservices.usgs.gov/",
    "cors": false
+  },
+  {
+   "nombre": "VPS Scouter",
+   "descripcion": "Weekly VPS prices and specs from 34 providers in CSV and JSON, CC BY 4.0",
+   "categoria": "Science & Math",
+   "url": "https://vpsscouter.com/data",
+   "cors": true
   },
   {
    "nombre": "World Bank",
@@ -5425,6 +7702,13 @@
    "cors": false
   },
   {
+   "nombre": "CertifiedData",
+   "descripcion": "Verify signed Ed25519 certificates and receipts for datasets and AI artifacts",
+   "categoria": "Security",
+   "url": "https://certifieddata.io/docs/api",
+   "cors": true
+  },
+  {
    "nombre": "Classify",
    "descripcion": "Encrypting & decrypting text messages",
    "categoria": "Security",
@@ -5446,6 +7730,13 @@
    "cors": true
   },
   {
+   "nombre": "DefenceLevel Index",
+   "descripcion": "Daily cyber threat level (DEFCON 5 to 1) with open method, history in JSON/CSV and a badge",
+   "categoria": "Security",
+   "url": "https://defencelevel.com/index/api",
+   "cors": true
+  },
+  {
    "nombre": "Dehash.lt",
    "descripcion": "Hash decryption MD5, SHA1, SHA3, SHA256, SHA384, SHA512",
    "categoria": "Security",
@@ -5460,11 +7751,25 @@
    "cors": false
   },
   {
+   "nombre": "EPSS",
+   "descripcion": "Exploit Prediction Scoring System scores for CVEs, published daily by FIRST",
+   "categoria": "Security",
+   "url": "https://api.first.org/epss/",
+   "cors": true
+  },
+  {
    "nombre": "Escape",
    "descripcion": "An API for escaping different kind of queries",
    "categoria": "Security",
    "url": "https://github.com/polarspetroll/EscapeAPI",
    "cors": false
+  },
+  {
+   "nombre": "Fencer Intel",
+   "descripcion": "Free merged CVE, GHSA and OSV feed, with RSS, JSON, and a lockfile or SBOM check",
+   "categoria": "Security",
+   "url": "https://intel.fencer.dev/docs",
+   "cors": true
   },
   {
    "nombre": "FilterLists",
@@ -5551,6 +7856,20 @@
    "cors": true
   },
   {
+   "nombre": "SecureXcel",
+   "descripcion": "DMARC, SPF, MX, MTA-STS, TLS-RPT, BIMI, security.txt and TLS certificate checks for a domain",
+   "categoria": "Security",
+   "url": "https://securexcel.com/api",
+   "cors": true
+  },
+  {
+   "nombre": "Shodan InternetDB",
+   "descripcion": "Open ports, hostnames, CPEs, tags and known vulnerabilities for an IP address",
+   "categoria": "Security",
+   "url": "https://internetdb.shodan.io/docs",
+   "cors": true
+  },
+  {
    "nombre": "SSL Labs",
    "descripcion": "Deep SSL/TLS server analysis with A+ to F grading",
    "categoria": "Security",
@@ -5593,10 +7912,24 @@
    "cors": true
   },
   {
+   "nombre": "Who Got Hacked",
+   "descripcion": "Breach records from US regulator filings and Have I Been Pwned, by organization or domain",
+   "categoria": "Security",
+   "url": "https://whogothacked.com/developers",
+   "cors": true
+  },
+  {
    "nombre": "ARC",
    "descripcion": "Open data on whether AI shopping agents can reach checkout at specific online stores",
    "categoria": "Shopping",
    "url": "https://www.arcreport.ai/developers",
+   "cors": true
+  },
+  {
+   "nombre": "Arkhas Feen",
+   "descripcion": "Egyptian electronics and appliance prices across 100+ stores, cheapest store first, dated",
+   "categoria": "Shopping",
+   "url": "https://arkhasfeen.com/api/v1/openapi.json",
    "cors": true
   },
   {
@@ -5605,6 +7938,34 @@
    "categoria": "Shopping",
    "url": "https://birkinbagstock.com/.well-known/openapi.json",
    "cors": true
+  },
+  {
+   "nombre": "CheckedPromo",
+   "descripcion": "Promo codes for hosting, AI tools and eSIMs, each with its last check date and method",
+   "categoria": "Shopping",
+   "url": "https://checkedpromo.com/feed/",
+   "cors": true
+  },
+  {
+   "nombre": "Commercelogica",
+   "descripcion": "E-commerce software plans, prices and US marketplace seller fees",
+   "categoria": "Shopping",
+   "url": "https://commercelogica.com/api/",
+   "cors": true
+  },
+  {
+   "nombre": "Glowjakt",
+   "descripcion": "Beauty product prices from stores in Sweden, Norway, Denmark, Finland and Germany, matched by EAN",
+   "categoria": "Shopping",
+   "url": "https://glowjakt.se/openapi.json",
+   "cors": true
+  },
+  {
+   "nombre": "Lianex",
+   "descripcion": "Australian product prices compared across eBay, Amazon, JB Hi-Fi and more, as read-only JSON",
+   "categoria": "Shopping",
+   "url": "https://lianex.ai/developers",
+   "cors": false
   },
   {
    "nombre": "Marketplace Fee Data",
@@ -5628,10 +7989,59 @@
    "cors": true
   },
   {
+   "nombre": "OpenAxia",
+   "descripcion": "Source-linked specifications and certifications for blind, shutter, awning and door motors",
+   "categoria": "Shopping",
+   "url": "https://openaxia.com/agent",
+   "cors": true
+  },
+  {
+   "nombre": "OpenShopGraph",
+   "descripcion": "Source-dated return, shipping and payment facts for online shops",
+   "categoria": "Shopping",
+   "url": "https://openshopgraph.com/en/developers/",
+   "cors": false
+  },
+  {
+   "nombre": "Prezzi in Vista",
+   "descripcion": "Offers in the weekly flyers of Italian supermarket and electronics chains, with the nearest store",
+   "categoria": "Shopping",
+   "url": "https://www.prezzinvista.it/developers/",
+   "cors": true
+  },
+  {
    "nombre": "Profitvana",
    "descripcion": "Seller fees for 31 marketplaces and payment processors, verified monthly",
    "categoria": "Shopping",
    "url": "https://www.profitvana.com/developers",
+   "cors": true
+  },
+  {
+   "nombre": "SoldSignal",
+   "descripcion": "Weekly resale prices for sneakers, consoles and watches with sample size and fees",
+   "categoria": "Shopping",
+   "url": "https://www.aiplannermail.com/free-resale-price-api/",
+   "cors": true
+  },
+  {
+   "nombre": "uglyHD",
+   "descripcion": "Cost per TB of new, used and refurbished drives and per GB of server RAM, from eBay and retailers",
+   "categoria": "Shopping",
+   "url": "https://uglyhd.com/api-docs",
+   "cors": true
+  },
+  {
+   "nombre": "UnitPrice",
+   "descripcion": "Compare pack prices per kilogram, litre or item, including multipacks and deals",
+   "categoria": "Shopping",
+   "url": "https://unitprice.nuttakul-sv.workers.dev/",
+   "cors": true
+  },
+  {
+   "nombre": "VantaSpec",
+   "descripcion": "UK PC hardware prices, price history and specs across UK retailers",
+   "categoria": "Shopping",
+   "url": "https://vantaspec.com/api-docs",
    "cors": true
   },
   {
@@ -5649,10 +8059,24 @@
    "cors": true
   },
   {
+   "nombre": "disdex",
+   "descripcion": "Search public Discord servers by name, language, guild tag and size, with member history",
+   "categoria": "Social",
+   "url": "https://disdex.io/api",
+   "cors": true
+  },
+  {
    "nombre": "Doge-Meme",
    "descripcion": "Top meme posts from r/dogecoin which include 'Meme' flair",
    "categoria": "Social",
    "url": "https://api.doge-meme.lol/docs",
+   "cors": true
+  },
+  {
+   "nombre": "EGC Tracker",
+   "descripcion": "Winning posts, hooks and team playbooks from tech company founders and employees on X",
+   "categoria": "Social",
+   "url": "https://egctracker.com/docs",
    "cors": true
   },
   {
@@ -5684,6 +8108,13 @@
    "cors": true
   },
   {
+   "nombre": "Lemmy",
+   "descripcion": "Federated link aggregator and forum; read posts, comments and communities on any instance",
+   "categoria": "Social",
+   "url": "https://join-lemmy.org/api/main",
+   "cors": true
+  },
+  {
    "nombre": "Open Collective",
    "descripcion": "Get Open Collective data",
    "categoria": "Social",
@@ -5698,6 +8129,27 @@
    "cors": true
   },
   {
+   "nombre": "1club",
+   "descripcion": "Search sports clubs, gyms and studios, and find bookable court times with exact prices",
+   "categoria": "Sports & Fitness",
+   "url": "https://docs.1club.ai/api-reference/marketplace-api",
+   "cors": false
+  },
+  {
+   "nombre": "AsianScore",
+   "descripcion": "Pre-match football and NBA win probabilities locked with SHA-256 hashes and Brier scores",
+   "categoria": "Sports & Fitness",
+   "url": "https://github.com/AIYIXIU/asianscore-xg-ledger-dataset",
+   "cors": true
+  },
+  {
+   "nombre": "AU Odds",
+   "descripcion": "Timestamped odds from 11 Australian bookmakers, with line history and devigged consensus",
+   "categoria": "Sports & Fitness",
+   "url": "https://lucasfox.dev/odds/docs/",
+   "cors": false
+  },
+  {
    "nombre": "Ball Ranks",
    "descripcion": "NFL and NBA fantasy rankings and player projections",
    "categoria": "Sports & Fitness",
@@ -5709,6 +8161,13 @@
    "descripcion": "Balldontlie provides access to stats data from the NBA",
    "categoria": "Sports & Fitness",
    "url": "https://www.balldontlie.io",
+   "cors": true
+  },
+  {
+   "nombre": "Basketlog",
+   "descripcion": "Pre-game NBA win probabilities and projected scores for every game, plus season CSV history",
+   "categoria": "Sports & Fitness",
+   "url": "https://basketlog-app.com/en/app/donnees",
    "cors": true
   },
   {
@@ -5726,6 +8185,20 @@
    "cors": false
   },
   {
+   "nombre": "Clutch",
+   "descripcion": "Pregame NBA win probabilities for every game, graded after the final, as JSON and CSV",
+   "categoria": "Sports & Fitness",
+   "url": "https://clutchledger.com/data/",
+   "cors": true
+  },
+  {
+   "nombre": "DeepChamp for Agents",
+   "descripcion": "Free sports slate and matchup research context for AI agents, over REST and MCP; research only",
+   "categoria": "Sports & Fitness",
+   "url": "https://deepchampai.com/docs/agents",
+   "cors": true
+  },
+  {
    "nombre": "DiscGolf",
    "descripcion": "Structured disc golf course data",
    "categoria": "Sports & Fitness",
@@ -5740,6 +8213,13 @@
    "cors": true
   },
   {
+   "nombre": "Fine Print NBA",
+   "descripcion": "NBA injury impact: who plays more when a player is out, stats without a teammate, projected minutes",
+   "categoria": "Sports & Fitness",
+   "url": "https://fineprintanalytics.com/api",
+   "cors": true
+  },
+  {
    "nombre": "Football (Soccer) Videos",
    "descripcion": "Embed codes for goals and highlights from Premier League, Bundesliga, Serie A and many more",
    "categoria": "Sports & Fitness",
@@ -5751,6 +8231,20 @@
    "descripcion": "Display football standings e.g epl, la liga, serie a etc. The data is based on espn site",
    "categoria": "Sports & Fitness",
    "url": "https://github.com/azharimm/football-standings-api",
+   "cors": true
+  },
+  {
+   "nombre": "Korean League Standings",
+   "descripcion": "Standings for KBO baseball, K League football, KBL/WKBL basketball and V-League volleyball",
+   "categoria": "Sports & Fitness",
+   "url": "https://thesportswave.net/developers",
+   "cors": true
+  },
+  {
+   "nombre": "LiftRadar",
+   "descripcion": "Ski resorts across Europe: open lifts and slopes, snow depth and avalanche level",
+   "categoria": "Sports & Fitness",
+   "url": "https://liftradar.eu/api",
    "cors": true
   },
   {
@@ -5859,6 +8353,13 @@
    "cors": true
   },
   {
+   "nombre": "Touchline Wire",
+   "descripcion": "Premier League predicted starting lineups, tactics, injuries, and standings",
+   "categoria": "Sports & Fitness",
+   "url": "https://touchlinewire.com/docs",
+   "cors": true
+  },
+  {
    "nombre": "TourneyRadar",
    "descripcion": "Upcoming chess tournaments from 140+ national federations worldwide",
    "categoria": "Sports & Fitness",
@@ -5885,6 +8386,13 @@
    "categoria": "Test Data",
    "url": "https://baconipsum.com/json-api/",
    "cors": false
+  },
+  {
+   "nombre": "DevSeed",
+   "descripcion": "Mock users, e-commerce and SaaS data with relations, simulated writes and error simulation",
+   "categoria": "Test Data",
+   "url": "https://www.devseedapi.com/",
+   "cors": true
   },
   {
    "nombre": "Dicebear Avatars",
@@ -5922,10 +8430,24 @@
    "cors": false
   },
   {
+   "nombre": "FakeXLab",
+   "descripcion": "Fictional identity and address records for testing",
+   "categoria": "Test Data",
+   "url": "https://fakexlab.com/fake-data-api/",
+   "cors": true
+  },
+  {
    "nombre": "flaky",
    "descripcion": "Fake REST API with chaos controls: force any status code, add latency, or a failure rate",
    "categoria": "Test Data",
    "url": "https://flakyapi.dev",
+   "cors": true
+  },
+  {
+   "nombre": "Hello World",
+   "descripcion": "Multi-language \"Hello World\" greetings in JSON with typographic variants",
+   "categoria": "Test Data",
+   "url": "https://vorodev.com/api/helloworld",
    "cors": true
   },
   {
@@ -5940,6 +8462,13 @@
    "descripcion": "Hotlinkable CC0 sample files in 78 formats, each with a SHA-256 in a JSON manifest",
    "categoria": "Test Data",
    "url": "https://loremfile.dev/docs/manifest",
+   "cors": true
+  },
+  {
+   "nombre": "Narkis Avatars",
+   "descripcion": "Seedable placeholder avatars: realistic AI faces of people who don't exist, any size",
+   "categoria": "Test Data",
+   "url": "https://narkis.ai/developers/avatars",
    "cors": true
   },
   {
@@ -6069,6 +8598,20 @@
    "cors": false
   },
   {
+   "nombre": "LocRank",
+   "descripcion": "Check Chinese text for Mainland terms and simplified glyphs that read wrong in Taiwan",
+   "categoria": "Text Analysis",
+   "url": "https://locrank.com/api/",
+   "cors": false
+  },
+  {
+   "nombre": "SlopCheck",
+   "descripcion": "Score an X (Twitter) post for slop: engagement bait and filler. 50 calls a day, no key",
+   "categoria": "Text Analysis",
+   "url": "https://slopcheck.io/developers",
+   "cors": true
+  },
+  {
    "nombre": "WhatPulse",
    "descripcion": "Small application that measures your keyboard/mouse usage",
    "categoria": "Tracking",
@@ -6139,6 +8682,13 @@
    "cors": true
   },
   {
+   "nombre": "CDL Waypoint",
+   "descripcion": "US DOT physical clinics, CDL schools, state medical card rules and CDL fees as JSON",
+   "categoria": "Transportation",
+   "url": "https://cdldotguide.com/developers/",
+   "cors": true
+  },
+  {
    "nombre": "ChargeAlong",
    "descripcion": "EV charging sites in AU, NZ, US, UK and Canada, with nearby search and trip planning",
    "categoria": "Transportation",
@@ -6164,6 +8714,20 @@
    "descripcion": "Data-quality grades and prioritized fixes for 2,400+ public transit GTFS feed records",
    "categoria": "Transportation",
    "url": "https://github.com/ChelseaKR/gtfs-scorecard/blob/main/docs/api.md",
+   "cors": true
+  },
+  {
+   "nombre": "HaulierScope",
+   "descripcion": "Great Britain goods vehicle and PSV operator licences, change history and public inquiries",
+   "categoria": "Transportation",
+   "url": "https://haulierscope.co.uk/developers",
+   "cors": true
+  },
+  {
+   "nombre": "India EV Charging Stations",
+   "descripcion": "Directory of public EV charging stations across India with connector and power specs",
+   "categoria": "Transportation",
+   "url": "https://ev-charging-stations-api.vercel.app/docs",
    "cors": true
   },
   {
@@ -6209,11 +8773,32 @@
    "cors": false
   },
   {
+   "nombre": "RouteAnyDay",
+   "descripcion": "Live flight, hotel, Airbnb, tour and city/airport search with OpenAPI 3.1 schema",
+   "categoria": "Transportation",
+   "url": "https://routeanyday.com/v1/openapi.json",
+   "cors": true
+  },
+  {
+   "nombre": "Rush Hour Planner",
+   "descripcion": "Hourly drive-time forecast and best departure for road routes in the US, UK and Canada",
+   "categoria": "Transportation",
+   "url": "https://rushhourplanner.com/openapi.json",
+   "cors": false
+  },
+  {
    "nombre": "SMKlog",
    "descripcion": "Live parcel shipping rates and labels from a plain-words item description",
    "categoria": "Transportation",
    "url": "https://smklog.com/openapi.json",
    "cors": false
+  },
+  {
+   "nombre": "SSCC Pro Vision",
+   "descripcion": "GS1 SSCC-18 validation, check digit calculation, and multi-format EDIFACT/IDoc extraction",
+   "categoria": "Transportation",
+   "url": "https://pormenores.net/sscc/sscc-api-guide.html",
+   "cors": true
   },
   {
    "nombre": "Strait of Hormuz Ship Monitor",
@@ -6223,10 +8808,31 @@
    "cors": false
   },
   {
+   "nombre": "The Dwell",
+   "descripcion": "US port congestion: vessels waiting, container and rail dwell, port volumes and imports",
+   "categoria": "Transportation",
+   "url": "https://the-dwell.com/api",
+   "cors": true
+  },
+  {
+   "nombre": "TieredTravel",
+   "descripcion": "Daily travel costs at budget, mid-range and luxury for 100 cities, plus walking routes",
+   "categoria": "Transportation",
+   "url": "https://tieredtravel.com/api-docs",
+   "cors": false
+  },
+  {
    "nombre": "TransitLand",
    "descripcion": "Transit Aggregation",
    "categoria": "Transportation",
    "url": "https://www.transit.land/documentation/datastore/api-endpoints.html",
+   "cors": false
+  },
+  {
+   "nombre": "TransitRadar",
+   "descripcion": "Live GB train and bus departures, train positions, journey planning and a daily punctuality archive",
+   "categoria": "Transportation",
+   "url": "https://transitradar.co.uk/scalar/",
    "cors": false
   },
   {
@@ -6321,6 +8927,13 @@
    "cors": true
   },
   {
+   "nombre": "VakayMood",
+   "descripcion": "Live timeshare resort rental inventory: stay dates, nightly rates, resort fees and booking URLs",
+   "categoria": "Transportation",
+   "url": "https://vakaymood.com/developers",
+   "cors": true
+  },
+  {
    "nombre": "Velib metropolis, Paris, France",
    "descripcion": "Velib Open Data API",
    "categoria": "Transportation",
@@ -6405,11 +9018,53 @@
    "cors": true
   },
   {
+   "nombre": "BoltPatternHQ",
+   "descripcion": "Vehicle wheel fitment, bolt pattern (PCD), offset, and center bore specifications",
+   "categoria": "Vehicle",
+   "url": "https://boltpatternhq.com/mcp/",
+   "cors": true
+  },
+  {
+   "nombre": "Brazilian License Plate Reader",
+   "descripcion": "Read Brazilian license plates, old and Mercosul, from a car photo, with the likeliest readings",
+   "categoria": "Vehicle",
+   "url": "https://placas.caldeiralab.dev.br/docs",
+   "cors": false
+  },
+  {
    "nombre": "Brazilian Vehicles and Prices",
    "descripcion": "Vehicles information from Fundação Instituto de Pesquisas Econômicas - Fipe",
    "categoria": "Vehicle",
    "url": "https://deividfortuna.github.io/fipe/",
    "cors": false
+  },
+  {
+   "nombre": "Census EV",
+   "descripcion": "Electric and plug-in hybrid cars for sale in the US, with price, mileage, range and price history",
+   "categoria": "Vehicle",
+   "url": "https://censusev.com/api/v1",
+   "cors": true
+  },
+  {
+   "nombre": "FuelEconomy",
+   "descripcion": "US EPA fuel economy data by year, make and model",
+   "categoria": "Vehicle",
+   "url": "https://www.fueleconomy.gov/feg/ws/index.shtml",
+   "cors": false
+  },
+  {
+   "nombre": "GetFreeCarCheck",
+   "descripcion": "UK car reliability, MOT faults, mileage norms, recalls and CO2 by model from DVSA MOT tests",
+   "categoria": "Vehicle",
+   "url": "https://getfreecarcheck.co.uk/developers/docs",
+   "cors": true
+  },
+  {
+   "nombre": "Motor Yearbook",
+   "descripcion": "Free US vehicle data: recalls, owner complaints, crash ratings, fuel economy and EV charging costs",
+   "categoria": "Vehicle",
+   "url": "https://motoryearbook.com/developers",
+   "cors": true
   },
   {
    "nombre": "NHTSA",
@@ -6419,10 +9074,31 @@
    "cors": false
   },
   {
+   "nombre": "NHTSA Edge VIN Decoder",
+   "descripcion": "Decode US VINs offline from the NHTSA vPIC dataset, served from edge locations",
+   "categoria": "Vehicle",
+   "url": "https://data.ai-kit.net",
+   "cors": true
+  },
+  {
+   "nombre": "Oil & Miles",
+   "descripcion": "US OBD-II code meanings, owner's-manual coolant specs, repair-cost ranges and warranty extensions",
+   "categoria": "Vehicle",
+   "url": "https://oilandmiles.com/developers",
+   "cors": true
+  },
+  {
    "nombre": "ProblemsByVin",
    "descripcion": "Owner complaints, recalls and failure-mileage statistics by vehicle make, model and year",
    "categoria": "Vehicle",
    "url": "https://problemsbyvin.com/data/",
+   "cors": true
+  },
+  {
+   "nombre": "RevvedUpCars",
+   "descripcion": "Monthly cost to own 440+ new US cars: loan, insurance, maintenance and fuel, ranked",
+   "categoria": "Vehicle",
+   "url": "https://revvedupcars.com/developers",
    "cors": true
   },
   {
@@ -6496,6 +9172,13 @@
    "cors": true
   },
   {
+   "nombre": "Galaxy Movies",
+   "descripcion": "Daily arrivals and departures per US streaming service",
+   "categoria": "Video",
+   "url": "https://galaxymovies.app/api/streaming-changes?provider=netflix",
+   "cors": true
+  },
+  {
    "nombre": "Game of Thrones Quotes",
    "descripcion": "Some Game of Thrones quotes",
    "categoria": "Video",
@@ -6559,6 +9242,13 @@
    "cors": false
   },
   {
+   "nombre": "Star Wars Images",
+   "descripcion": "Images for SWAPI people, planets, species, starships and vehicles by ID",
+   "categoria": "Video",
+   "url": "https://starwarsgallery.netlify.app/swapi-image-api/",
+   "cors": true
+  },
+  {
    "nombre": "Stranger Things Quotes",
    "descripcion": "Returns Stranger Things quotes",
    "categoria": "Video",
@@ -6601,6 +9291,13 @@
    "cors": false
   },
   {
+   "nombre": "The Subtitle Database",
+   "descripcion": "Subtitles for movies and TV episodes by IMDb or TMDB id",
+   "categoria": "Video",
+   "url": "https://thesubtitledb.org/developer/api",
+   "cors": true
+  },
+  {
    "nombre": "ThronesApi",
    "descripcion": "Game Of Thrones Characters Data with imagery",
    "categoria": "Video",
@@ -6636,6 +9333,13 @@
    "cors": false
   },
   {
+   "nombre": "BaroWatch",
+   "descripcion": "Barometric pressure-drop velocity forecasts (96-hour) for migraine risk and fishing outlooks",
+   "categoria": "Weather",
+   "url": "https://barowatch.com/docs",
+   "cors": true
+  },
+  {
    "nombre": "FMI Open Data",
    "descripcion": "Finnish weather, sea, climate and radar observations via open WFS",
    "categoria": "Weather",
@@ -6650,7 +9354,7 @@
    "cors": true
   },
   {
-   "nombre": "Hong Kong Obervatory",
+   "nombre": "Hong Kong Observatory",
    "descripcion": "Provide weather information, earthquake information, and climate data",
    "categoria": "Weather",
    "url": "https://www.hko.gov.hk/en/abouthko/opendata_intro.htm",

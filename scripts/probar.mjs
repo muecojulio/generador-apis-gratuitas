@@ -1555,6 +1555,10 @@ assert.ok(fs.existsSync(path.join(RAIZ, ".well-known/security.txt")));
   // /api/salud devuelve normalizacion.activo; el snippet Python de /docs debe
   // emitir literales Python (True/None), no JSON tal cual.
   assert.ok(scriptPortada.includes("normalizacion.activo"), "la telemetría debe leer normalizacion.activo");
+  // La consola debe indicar en palabras si la API funciona o no.
+  assert.ok(scriptPortada.includes("La API funciona"), "la consola debe decir cuando la API funciona");
+  assert.ok(scriptPortada.includes("Sin conexión con la API"), "la consola debe decir cuando no hay conexión");
+  assert.ok(scriptPortada.includes("La API no existe"), "la consola debe decir cuando la API no existe");
   const docsJs = fs.readFileSync(path.join(RAIZ, "docs.js"), "utf8");
   assert.ok(docsJs.includes("literalPython(cuerpo)"), "el snippet Python debe usar literalPython()");
 }

@@ -114,6 +114,20 @@ También se puede fijar un token sin tocar el plano, desde Vercel:
 > el repositorio es público, esos datos también son públicos. No guardes contraseñas, datos personales ni
 > nada delicado. Para un taller y prototipos es suficiente; no sustituye a un sistema de identidad completo.
 
+### 4. Conectar tu app (hecha con IA) a tu API
+
+Si tu aplicación la construiste con una IA (Lovable, v0, Cursor, ChatGPT…), no tienes que escribir la
+conexión a mano. Al terminar de publicar una API, la tarjeta del resultado trae un panel
+**«🤖 Conecta tu app con esta API»** con un recordatorio listo para copiar: lleva la dirección base de tu
+API, su `openapi.json`, la lista de recursos con sus rutas y la forma de las respuestas (`{datos, total}`
+al listar, `{dato}` en un registro). Pégalo en tu IA constructora y ella conectará tus pantallas con esta
+API, sin crear otra base de datos.
+
+El mismo recordatorio se recupera después con el botón **«🤖 Conectar con IA»** de cada tarjeta en el
+catálogo (pestaña «Mis APIs»). El token real nunca va dentro del recordatorio: solo el marcador
+`<TU_TOKEN>` y la nota de guardarlo como secreto en tu servidor. Junto al recordatorio también se puede
+copiar un ejemplo breve en JavaScript (`fetch`) para conectarla a mano.
+
 ---
 
 ## Lo primero: cómo queda todo montado

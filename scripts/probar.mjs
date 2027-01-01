@@ -10,7 +10,7 @@
  *  4. El registro (lib/registro.js) está al día respecto a las carpetas api/.
  *  5. OpenAPI, límites, retención y token respetan el plano.
  *  6. El botón valida y envía el pedido por descripción a GitHub.
- *  7. El catálogo y la salud solo anuncian funciones disponibles.
+ *  7. El catálogo y la salud solo anuncian funciones disponibles; el plano por nombre y la eliminación.
  *  8. La generación local crea y actualiza una API sin llamar a la red.
  */
 
@@ -31,6 +31,58 @@ import {
   slugValido,
 } from "../lib/motor.mjs";
 import { extraerJson } from "../lib/ia.mjs";
+import { leerPlanos, escribirRegistro } from "./registrar.mjs";
+
+const RAIZ = path.resolve(new URL("..", import.meta.url).pathname);
+
+// API de prueba: nace y muere con la suite (registro y catálogo se restauran al salir).
+const FIXTURE_API = "prueba-taller";
+const registroOriginal = fs.readFileSync(path.join(RAIZ, "lib/registro.js"), "utf8");
+const catalogoOriginal = fs.readFileSync(path.join(RAIZ, "catalogo.json"), "utf8");
+fs.mkdirSync(path.join(RAIZ, "api", FIXTURE_API), { recursive: true });
+fs.writeFileSync(
+  path.join(RAIZ, "api", FIXTURE_API, "spec.json"),
+  JSON.stringify(
+    {
+      nombre: FIXTURE_API,
+      titulo: "Notas de prueba",
+      resumen: "API temporal de las pruebas automáticas.",
+      descripcion:
+        "Tabla notas con campos titulo de texto obligatorio y cuerpo de texto. Guarda notas cortas con su texto y si estan hechas.",
+      soloLectura: false,
+      motor: "incluido",
+      huella: "prueba",
+      recursos: [
+        {
+          nombre: "notas",
+          titulo: "Notas",
+          campos: [
+            { nombre: "titulo", tipo: "texto", requerido: true, min: 1, max: 120 },
+            { nombre: "cuerpo", tipo: "texto", requerido: false, max: 2000 },
+            { nombre: "hecha", tipo: "booleano", requerido: false },
+          ],
+        },
+      ],
+      ejemplos: {
+        notas: [{ id: "ej-notas-1", titulo: "Probar el taller", cuerpo: "Esta nota ya vive en la API de prueba.", hecha: false }],
+      },
+    },
+    null,
+    2
+  ) + "\n"
+);
+escribirRegistro(leerPlanos());
+process.on("exit", () => {
+  try {
+    fs.writeFileSync(path.join(RAIZ, "lib/registro.js"), registroOriginal);
+  } catch {}
+  try {
+    fs.writeFileSync(path.join(RAIZ, "catalogo.json"), catalogoOriginal);
+  } catch {}
+  try {
+    fs.rmSync(path.join(RAIZ, "api", FIXTURE_API), { recursive: true, force: true });
+  } catch {}
+});
 
 const require = createRequire(import.meta.url);
 const { crear } = require("../lib/runtime.js");
@@ -44,8 +96,6 @@ const cupoMod = require("../lib/cupo.js");
 const publicas = require("../lib/publicas.js");
 const fuentesGithub = require("../lib/fuentes-github.js");
 const catalogoMod = require("../lib/catalogo.js");
-
-const RAIZ = path.resolve(new URL("..", import.meta.url).pathname);
 
 // Las pruebas nunca llaman a internet: las fuentes públicas se simulan y el
 // enriquecimiento queda apagado salvo en las pruebas que lo encienden a mano.
@@ -299,9 +349,12 @@ assert.equal((await otra.json()).cuerpo.total, 1);
 const { buscar, publicadas } = require("../lib/catalogo.js");
 assert.equal(buscar("no-existe-todavia"), null);
 assert.equal(buscar("../secreto"), null, "no se puede salir de la carpeta api/");
-const ejemplo = buscar("ejemplo-notas");
-assert.ok(ejemplo && ejemplo.nombre === "ejemplo-notas", "la API de ejemplo debe existir");
-assert.ok(publicadas().some((api) => api.nombre === "ejemplo-notas"));
+const ejemplo = buscar(FIXTURE_API);
+assert.ok(ejemplo && ejemplo.nombre === FIXTURE_API, "la API de prueba debe encontrarse en el registro");
+assert.ok(publicadas().some((api) => api.nombre === FIXTURE_API));
+assert.equal(buscar("ejemplo-notas"), null, "ya no quedan APIs precargadas: el taller arranca vacío");
+assert.equal(buscar("demo-recetas"), null);
+assert.equal(buscar("demo-gimnasio"), null);
 
 /* 4. El registro al día -------------------------------------------------- */
 
@@ -585,7 +638,7 @@ try {
   // Sin ajustes explícitos, Actions debe poder conservar los de la API existente.
   const regeneracion = respuestaJson();
   await handlerGenerar(
-    { method: "POST", headers: {}, body: { nombre: "ejemplo-notas", descripcion } },
+    { method: "POST", headers: {}, body: { nombre: FIXTURE_API, descripcion } },
     regeneracion.res
   );
   assert.equal(regeneracion.json().status, 202);
@@ -692,6 +745,103 @@ assert.equal(salud.json().cuerpo.apis, registradas.length);
 assert.equal(Object.hasOwn(salud.json().cuerpo, "plantillas"), false);
 assert.ok(salud.json().cuerpo.novedades.includes("fuentes"), "la salud anuncia las fuentes públicas");
 assert.ok(salud.json().cuerpo.cache && typeof salud.json().cuerpo.cache.entradas === "number");
+/* 7b. Plano por nombre y eliminación de una API ---------------------------- */
+
+// /api/listar?nombre= entrega justo lo necesario para reeditar (sin la huella del token).
+const planoPedido = respuestaJson();
+require("../api/listar.js")({ method: "GET", url: "/api/listar?nombre=" + FIXTURE_API }, planoPedido.res);
+assert.equal(planoPedido.json().status, 200);
+assert.equal(planoPedido.json().cuerpo.nombre, FIXTURE_API);
+assert.ok(planoPedido.json().cuerpo.descripcion.includes("Tabla notas"), "el plano devuelve la descripción guardada");
+assert.equal(planoPedido.json().cuerpo.protegida, false);
+assert.equal(Object.hasOwn(planoPedido.json().cuerpo, "auth"), false, "la huella del token nunca sale del servidor");
+
+const planoFantasma = respuestaJson();
+require("../api/listar.js")({ method: "GET", url: "/api/listar?nombre=nunca-creada" }, planoFantasma.res);
+assert.equal(planoFantasma.json().status, 404);
+
+// Eliminar por la ruta de GitHub: primero el registro sin la API; al final, el spec.
+const contenidoGit = new Map();
+function sembrarGit(relativo, texto) {
+  contenidoGit.set(relativo, { texto, sha: "sha-" + contenidoGit.size });
+}
+sembrarGit(
+  "lib/registro.js",
+  '"use strict";\nconst registro = {\n  "otra-api": require("../api/otra-api/spec.json"),\n  "' +
+    FIXTURE_API +
+    '": require("../api/' +
+    FIXTURE_API +
+    '/spec.json"),\n};\n'
+);
+sembrarGit("catalogo.json", JSON.stringify({ apis: [{ nombre: "otra-api" }, { nombre: FIXTURE_API }] }, null, 2) + "\n");
+sembrarGit("api/" + FIXTURE_API + "/spec.json", "{}\n");
+sembrarGit("data/" + FIXTURE_API + ".json", "{}\n");
+const llamadasGit = [];
+gh.pedir = async (metodo, ruta, cuerpo) => {
+  llamadasGit.push({ metodo, ruta, cuerpo });
+  const rel = ruta.split("/contents/")[1].split("?")[0];
+  const ficha = contenidoGit.get(rel);
+  if (metodo === "GET") {
+    if (!ficha) return { status: 404, json: { message: "Not Found" } };
+    return { status: 200, json: { content: Buffer.from(ficha.texto, "utf8").toString("base64"), sha: ficha.sha } };
+  }
+  if (metodo === "PUT") {
+    const sha = "sha-nuevo-" + contenidoGit.size;
+    contenidoGit.set(rel, { texto: Buffer.from(cuerpo.content, "base64").toString("utf8"), sha });
+    return { status: 200, json: { content: { sha } } };
+  }
+  if (metodo === "DELETE") {
+    contenidoGit.delete(rel);
+    return { status: 200, json: {} };
+  }
+  return { status: 405, json: {} };
+};
+process.env.GITHUB_PAT = "pat-de-prueba";
+try {
+  const handlerEliminar = require("../api/eliminar.js");
+  const borrada = respuestaJson();
+  await handlerEliminar({ method: "POST", headers: {}, body: { nombre: FIXTURE_API } }, borrada.res);
+  assert.equal(borrada.json().status, 200, JSON.stringify(borrada.json().cuerpo));
+  assert.equal(borrada.json().cuerpo.ok, true);
+  assert.equal(borrada.json().cuerpo.datosBorrados, true);
+  assert.equal(contenidoGit.has("api/" + FIXTURE_API + "/spec.json"), false, "el spec se borró del repositorio");
+  assert.equal(contenidoGit.has("data/" + FIXTURE_API + ".json"), false, "los datos guardados se borraron");
+  const registroNuevo = contenidoGit.get("lib/registro.js").texto;
+  assert.equal(registroNuevo.includes(FIXTURE_API), false, "el registro ya no exige el spec borrado");
+  assert.ok(registroNuevo.includes("otra-api"), "las demás APIs quedan registradas");
+  assert.deepEqual(
+    JSON.parse(contenidoGit.get("catalogo.json").texto).apis.map((api) => api.nombre),
+    ["otra-api"]
+  );
+  const orden = llamadasGit.map((llamada) => llamada.metodo + " " + llamada.ruta.split("/contents/")[1].split("?")[0]);
+  const pusoRegistro = orden.findIndex((paso) => paso.startsWith("PUT lib/registro.js"));
+  const borroSpec = orden.findIndex((paso) => paso.startsWith("DELETE api/"));
+  assert.ok(pusoRegistro !== -1 && borroSpec !== -1 && pusoRegistro < borroSpec, "primero el registro; el spec, al final");
+
+  const reservado = respuestaJson();
+  await handlerEliminar({ method: "POST", headers: {}, body: { nombre: "eliminar" } }, reservado.res);
+  assert.equal(reservado.json().status, 400, "«eliminar» quedó reservado al crear su endpoint");
+
+  const fantasma = respuestaJson();
+  await handlerEliminar({ method: "POST", headers: {}, body: { nombre: "nunca-creada" } }, fantasma.res);
+  assert.equal(fantasma.json().status, 404);
+
+  const csrf = respuestaJson();
+  await handlerEliminar(
+    {
+      method: "POST",
+      headers: { origin: "https://otro-sitio.example", "sec-fetch-site": "cross-site" },
+      body: { nombre: "otra-api" },
+    },
+    csrf.res
+  );
+  assert.equal(csrf.json().status, 403, "un sitio ajeno no puede eliminar APIs");
+} finally {
+  gh.pedir = pedirOriginal;
+  if (entornoOriginal.GITHUB_PAT === undefined) delete process.env.GITHUB_PAT;
+  else process.env.GITHUB_PAT = entornoOriginal.GITHUB_PAT;
+}
+
 
 /* 8. Generación local por descripción, sin red ni cambios en el repositorio */
 
@@ -726,6 +876,7 @@ try {
   const generado = JSON.parse(fs.readFileSync(archivoSpec, "utf8"));
   assert.equal(generado.motor, "incluido");
   assert.equal(generado.huella, huella(descripcion));
+  assert.equal(generado.descripcion, descripcion, "el spec guarda la descripción para poder reeditar la API");
   assert.ok(generado.recursos.some((recurso) => recurso.nombre === "productos"));
   assert.equal(generado.soloLectura, true);
   assert.deepEqual(generado.limites, { maxRegistrosPorRecurso: 42, maxBytes: 262144, retencionDias: 7 });
@@ -745,6 +896,7 @@ try {
   assert.equal(regenerada.status, 0, regenerada.stderr);
   const actualizado = JSON.parse(fs.readFileSync(archivoSpec, "utf8"));
   assert.equal(actualizado.huella, huella(nuevaDescripcion));
+  assert.equal(actualizado.descripcion, nuevaDescripcion);
   assert.equal(actualizado.soloLectura, generado.soloLectura);
   assert.deepEqual(actualizado.limites, generado.limites);
   assert.deepEqual(actualizado.auth, generado.auth);
@@ -1594,6 +1746,14 @@ assert.ok(fs.existsSync(path.join(RAIZ, ".well-known/security.txt")));
   assert.equal(scriptPortada.includes("cta-descarga"), false, "el CTA de descarga ya no vive en el Resumen");
   assert.equal(htmlPortada.includes("cta-descarga"), false, "ni en el HTML del Resumen");
   assert.ok(fs.existsSync(path.join(RAIZ, "qrcode.js")), "falta qrcode.js, el generador de QR local");
+  assert.equal(htmlPortada.includes("ejemplo-notas"), false, "la portada ya no anuncia APIs precargadas");
+  assert.equal(htmlPortada.includes('data-endpoint="/api/demo'), false, "sin chips hacia APIs precargadas");
+  assert.equal(scriptPortada.includes("ejemplo-notas"), false, "el JS ya no abre ninguna API precargada");
+  assert.ok(scriptPortada.includes("editarApi"), "cada tarjeta lleva su botón Editar");
+  assert.ok(scriptPortada.includes("eliminarApi"), "cada tarjeta lleva su botón Eliminar");
+  assert.ok(scriptPortada.includes("/api/eliminar"), "el borrado llama al endpoint /api/eliminar");
+  assert.ok(scriptPortada.includes("programarAutoguardado"), "al editar, los cambios se guardan solos");
+  assert.ok(htmlPortada.includes('id="aviso-edicion"'), "el diseñador muestra el aviso de edición");
   const docsJs = fs.readFileSync(path.join(RAIZ, "docs.js"), "utf8");
   assert.ok(docsJs.includes("literalPython(cuerpo)"), "el snippet Python debe usar literalPython()");
 }
@@ -1601,9 +1761,11 @@ assert.ok(fs.existsSync(path.join(RAIZ, ".well-known/security.txt")));
 // --- Servidor local: las rutas principales responden como en Vercel.
 const { spawn } = await import("node:child_process");
 const puerto = 4300 + Math.floor(Math.random() * 400);
+const entornoServidor = { ...process.env, PORT: String(puerto), TALLER_FUENTES: "0" };
+delete entornoServidor.GITHUB_PAT;
 const servidor = spawn(process.execPath, [path.join(RAIZ, "scripts/servidor.mjs")], {
   cwd: RAIZ,
-  env: { ...process.env, PORT: String(puerto), TALLER_FUENTES: "0" },
+  env: entornoServidor,
   stdio: ["ignore", "pipe", "pipe"],
 });
 const base = "http://127.0.0.1:" + puerto;
@@ -1630,7 +1792,7 @@ try {
     ["/assets/iconos/icono-192.png", 200],
     ["/api/salud", 200],
     ["/api/fuentes?github=0", 200],
-    ["/api/ejemplo-notas/notas", 200],
+    ["/api/" + FIXTURE_API + "/notas", 200],
     ["/.well-known/security.txt", 200],
   ]) {
     const respuesta = await fetch(base + ruta, { signal: AbortSignal.timeout(4000) });
@@ -1654,6 +1816,42 @@ try {
   const noAutorizada = await fetch(base + "/api/no-existe-todavia", { signal: AbortSignal.timeout(4000) });
   assert.equal(noAutorizada.status, 404);
   assert.equal(noAutorizada.headers.get("content-type").includes("application/json"), true);
+
+  // Eliminar en local (sin token): borra el spec del disco y la ruta deja de responder.
+  const carpetaBorrar = path.join(RAIZ, "api/prueba-borrar");
+  fs.mkdirSync(carpetaBorrar, { recursive: true });
+  fs.writeFileSync(
+    path.join(carpetaBorrar, "spec.json"),
+    JSON.stringify({
+      nombre: "prueba-borrar",
+      titulo: "Para borrar",
+      resumen: "Temporal.",
+      soloLectura: false,
+      motor: "incluido",
+      recursos: [
+        {
+          nombre: "cosas",
+          titulo: "Cosas",
+          campos: [{ nombre: "titulo", tipo: "texto", requerido: true, max: 120 }],
+        },
+      ],
+    }) + "\n"
+  );
+  try {
+    const antes = await fetch(base + "/api/prueba-borrar/cosas", { signal: AbortSignal.timeout(4000) });
+    assert.equal(antes.status, 200, "la API temporal responde antes de borrar");
+    const borrada = await fetch(base + "/api/eliminar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nombre: "prueba-borrar" }),
+    });
+    assert.equal(borrada.status, 200, "el servidor local elimina sin token");
+    assert.equal(fs.existsSync(path.join(carpetaBorrar, "spec.json")), false, "el spec desaparece del disco");
+    const despues = await fetch(base + "/api/prueba-borrar/cosas", { signal: AbortSignal.timeout(4000) });
+    assert.equal(despues.status, 404, "la ruta deja de responder al momento en local");
+  } finally {
+    fs.rmSync(carpetaBorrar, { recursive: true, force: true });
+  }
 } finally {
   servidor.kill("SIGTERM");
   await new Promise((resolver) => setTimeout(resolver, 100));

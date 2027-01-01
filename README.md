@@ -40,13 +40,13 @@ Además, cada API incluye:
 Cada API publica su documento generado desde el plano:
 
 ```bash
-curl https://TU-SITIO.vercel.app/api/ejemplo-notas/openapi.json
+curl https://TU-SITIO.vercel.app/api/mi-api/openapi.json
 ```
 
 Y una vista legible, con esquemas, ejemplos, límites, token y botones para probar lecturas:
 
 - `/docs` — directorio de todas las APIs publicadas.
-- `/docs?api=ejemplo-notas` — documentación de una API.
+- `/docs?api=mi-api` — documentación de una API.
 - `/api/<nombre>/docs` — redirección corta a la vista anterior.
 
 El documento se genera en `lib/openapi.js` a partir del plano, no se escribe a mano. Incluye `GET`, `POST`,
@@ -172,7 +172,7 @@ La aplicación se organiza en pestañas (barra lateral en escritorio, barra infe
 | **Resumen** | Estado del motor, métricas, cadena de IA y accesos rápidos. |
 | **Diseñar API** | Bloques de campos, límites, token y vista previa del plano en vivo. |
 | **Consola de pruebas** | Peticiones reales con latencia, ETag y código en cURL, JavaScript, Python y HTTPie. |
-| **Mis APIs** | Catálogo de las APIs publicadas, con enlaces a su documentación OpenAPI. |
+| **Mis APIs** | Catálogo de las APIs publicadas, con su documentación OpenAPI y botones para probar, editar (con autoguardado) y eliminar cada API. |
 | **APIs públicas** | Servicios abiertos que normalizan datos y el catálogo `public-apis`. |
 | **Instalar la app** | Código QR para abrir el taller en el teléfono, descarga del APK de Android, pasos para iPhone y computadora, servidor configurable y estado de la app nativa. |
 | **Ajustes** | Tema claro/oscuro, cuatro acentos y datos guardados en el dispositivo. |
@@ -206,24 +206,24 @@ Detalles, firma y solución de problemas: **[docs/APP-NATIVA.md](docs/APP-NATIVA
 4. Pulsa **Publicar API en la nube**.
 5. En uno o dos minutos, `/api/tienda-barrio` responde. Pulsa **Probar en consola** para verlo al instante.
 
-Ya hay tres APIs de ejemplo listas para probar: `/api/ejemplo-notas` (la del taller), `/api/demo-recetas`
-(creada de verdad por el flujo, sin ninguna clave, a partir de una descripción en español) y
-`/api/demo-gimnasio`.
+El taller arranca sin ninguna API precargada: la primera la creas tú desde **Diseñar API**. Cada API que
+publiques aparece en **Mis APIs** con su documentación y botones para probarla, **editarla** (los
+cambios se guardan solos, en unos segundos) y **eliminarla**.
 
 ```bash
 # Ver las rutas que tiene una API
-curl https://TU-SITIO.vercel.app/api/ejemplo-notas
+curl https://TU-SITIO.vercel.app/api/mi-api
 
 # Leer los datos de un recurso
-curl https://TU-SITIO.vercel.app/api/ejemplo-notas/notas
+curl https://TU-SITIO.vercel.app/api/mi-api/productos
 
 # Crear un registro
-curl -X POST https://TU-SITIO.vercel.app/api/ejemplo-notas/notas \
+curl -X POST https://TU-SITIO.vercel.app/api/mi-api/productos \
   -H "Content-Type: application/json" \
-  -d '{"titulo":"Mi primera nota"}'
+  -d '{"nombre":"Mi primer producto"}'
 
 # Ver su documentación OpenAPI
-curl https://TU-SITIO.vercel.app/api/ejemplo-notas/openapi.json
+curl https://TU-SITIO.vercel.app/api/mi-api/openapi.json
 ```
 
 Filtros y paginación: `?buscar=texto&desde=0&limite=50`.
@@ -264,7 +264,7 @@ Comprueba el despliegue con:
 curl https://TU-SITIO.vercel.app/api/salud
 curl https://TU-SITIO.vercel.app/api/listar
 curl https://TU-SITIO.vercel.app/api/fuentes
-curl https://TU-SITIO.vercel.app/docs?api=ejemplo-notas
+curl https://TU-SITIO.vercel.app/docs?api=mi-api
 ```
 
 La política de privacidad está en `/privacidad` y el contacto de seguridad en `/.well-known/security.txt`
@@ -369,9 +369,10 @@ concreto. `GENERADOR_SIN_IA=1` salta la IA por completo. Para ver qué hay dispo
 | Pollinations | Sí | 2,4 s | el mismo plano, igual de correcto |
 | Kilo | Intermitente | — | su catálogo cambia a menudo; el taller lo intenta y sigue |
 
-La API de ejemplo `demo-recetas` que trae este repositorio se creó en esa prueba, **sin pegar ninguna
-clave**: el plano lo hizo OVHcloud en su capa anónima. Las tres primeras siguen funcionando hoy; el taller
-prueba una detrás de otra y, si las tres fallaran algún día, usa el lector incluido.
+En esa prueba, la API `demo-recetas` se creó **sin pegar ninguna clave**: el plano lo hizo OVHcloud en
+su capa anónima. (Aquellas APIs de prueba ya no vienen precargadas en el repositorio: el taller arranca
+vacío y cada quien crea las suyas.) Las tres primeras siguen funcionando hoy; el taller prueba una
+detrás de otra y, si las tres fallaran algún día, usa el lector incluido.
 
 ¿Quieres ver qué está respondiendo ahora mismo? Pestaña **Actions** → *Probar proveedores de IA* →
 **Run workflow**. O desde tu computadora: `npm run proveedores`.
@@ -522,11 +523,11 @@ npm run medir       # mide índices, búsqueda y caché
 
 `npm install` solo hace falta para `npm run css`: el sitio y la API no tienen dependencias de ejecución.
 `npm test` levanta el servidor local en un puerto libre y comprueba `/`, `/docs`, `/privacidad`, el CSS,
-`/api/salud`, `/api/fuentes` y una API de ejemplo; no necesita internet ni claves.
+`/api/salud`, `/api/fuentes` y una API temporal que la suite crea y retira; no necesita internet ni claves.
 
-Con el servidor local puedes ver la página, `/docs`, `/docs?api=ejemplo-notas`,
-`/api/ejemplo-notas/openapi.json` y `/privacidad` sin ninguna clave. Generar o guardar cambios sigue
-necesitando `GITHUB_PAT`.
+Con el servidor local puedes ver la página, `/docs`, `/api/listar` y `/privacidad` sin ninguna clave: el
+taller arranca sin APIs precargadas, así que el catálogo empezará vacío hasta que crees la primera.
+Generar o guardar cambios sigue necesitando `GITHUB_PAT`.
 
 Para probar la generación completa sin tocar la nube:
 

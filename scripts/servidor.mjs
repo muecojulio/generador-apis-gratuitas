@@ -216,7 +216,7 @@ const servidor = http.createServer(async (req, res) => {
   req.query = {};
   for (const [clave, valor] of url.searchParams.entries()) req.query[clave] = valor;
 
-  const fijos = new Set(["generar", "listar", "salud", "estado", "fuentes", "proveedores"]);
+  const fijos = new Set(["generar", "listar", "salud", "estado", "fuentes", "proveedores", "eliminar"]);
   let manejador;
   if (fijos.has(resto[0]) && resto.length === 1) {
     manejador = cargar("api/" + resto[0] + ".js");
@@ -240,5 +240,5 @@ servidor.listen(PUERTO, "0.0.0.0", () => {
   console.log("Taller en marcha: http://localhost:" + PUERTO);
   console.log("Comprobación:     http://localhost:" + PUERTO + "/api/salud");
   console.log("Fuentes públicas: http://localhost:" + PUERTO + "/api/fuentes");
-  console.log("API de ejemplo:   http://localhost:" + PUERTO + "/api/ejemplo-notas/notas");
+  console.log("Catálogo de APIs: http://localhost:" + PUERTO + "/api/listar");
 });

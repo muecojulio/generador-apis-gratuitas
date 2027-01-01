@@ -37,6 +37,7 @@ export function leerPlanos() {
       }
       spec.motor = String(bruto.motor || "incluido").slice(0, 24);
       if (bruto.huella) spec.huella = String(bruto.huella).slice(0, 32);
+      if (bruto.descripcion) spec.descripcion = String(bruto.descripcion).slice(0, 8000);
       if (bruto.ejemplos) spec.ejemplos = bruto.ejemplos;
       planos.push(spec);
     } catch (error) {

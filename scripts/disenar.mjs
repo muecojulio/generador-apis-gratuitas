@@ -127,6 +127,9 @@ if (respuesta) {
 spec = normalizar(spec, nombre, motor);
 spec.motor = motor;
 spec.huella = huella(descripcion);
+// La descripción queda guardada en el plano: al editar la API en la página se
+// vuelve a cargar tal cual en el diseñador (sin ella solo quedaría el resumen).
+spec.descripcion = descripcion;
 if (!spec.resumen) spec.resumen = descripcion.replace(/\s+/g, " ").slice(0, 280);
 spec.publicado = new Date().toISOString();
 

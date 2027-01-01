@@ -170,13 +170,14 @@ La aplicación se organiza en pestañas (barra lateral en escritorio, barra infe
 | Pestaña | Qué hace |
 | --- | --- |
 | **Resumen** | Estado del motor, métricas, cadena de IA y accesos rápidos. |
-| **Diseñar API** | Plantillas, bloques de campos, límites, token y vista previa del plano en vivo. |
+| **Diseñar API** | Bloques de campos, límites, token y vista previa del plano en vivo. |
 | **Consola de pruebas** | Peticiones reales con latencia, ETag y código en cURL, JavaScript, Python y HTTPie. |
 | **Mis APIs** | Catálogo de las APIs publicadas, con enlaces a su documentación OpenAPI. |
 | **APIs públicas** | Servicios abiertos que normalizan datos y el catálogo `public-apis`. |
-| **Ajustes y app** | Tema claro/oscuro, cuatro acentos, servidor del taller y estado de la app nativa. |
+| **Instalar la app** | Código QR para abrir el taller en el teléfono, descarga del APK de Android, pasos para iPhone y computadora, servidor configurable y estado de la app nativa. |
+| **Ajustes** | Tema claro/oscuro, cuatro acentos y datos guardados en el dispositivo. |
 
-El tema y el acento se guardan en el dispositivo; el servidor también (útil en la app nativa). Todo el color
+El tema, el acento y el servidor se guardan en el dispositivo. Todo el color
 viaja por variables CSS: sin estilos en línea, con CSP estricta y sin peticiones a terceros.
 
 ## La app nativa

@@ -277,7 +277,8 @@ const PANELES = {
   probar: { titulo: "Consola de pruebas" },
   apis: { titulo: "Mis APIs" },
   fuentes: { titulo: "APIs públicas" },
-  ajustes: { titulo: "Ajustes y aplicación" },
+  instalar: { titulo: "Instalar la app" },
+  ajustes: { titulo: "Ajustes" },
 };
 
 const tituloPanel = document.querySelector("#titulo-panel");
@@ -1594,7 +1595,7 @@ if (probarFuentesBoton) {
   });
 }
 
-/* 9. Ajustes: servidor, apariencia y app nativa --------------------------- */
+/* 9. Instalar la app y ajustes: servidor, QR, apariencia y app nativa ----- */
 
 const servidorInput = document.querySelector("#servidor-api");
 const guardarServidorBtn = document.querySelector("#guardar-servidor");
@@ -1602,6 +1603,7 @@ const estadoServidor = document.querySelector("#estado-servidor");
 const pastillaServidor = document.querySelector("#pastilla-servidor");
 const textoServidor = document.querySelector("#texto-servidor");
 const botonCompartir = document.querySelector("#compartir-app");
+const copiarUrlBtn = document.querySelector("#copiar-url-instalar");
 const botonLimpiar = document.querySelector("#limpiar-datos");
 const avisoRed = document.querySelector("#aviso-red");
 
@@ -1614,6 +1616,36 @@ function anfitrionVisible() {
     }
   }
   return location.host || "este dispositivo";
+}
+
+const URL_PUBLICA_INSTALAR = "https://generador-apis-gratuitas.vercel.app";
+
+/** Dirección que lleva el QR: tu servidor guardado; si no, la dirección publicada del taller. */
+function urlParaInstalar() {
+  if (servidorApi) return servidorApi;
+  if (CONFIG.apiBase) return CONFIG.apiBase;
+  const origen = location.origin || "";
+  const esLocal = /^(https?:\/\/)?(localhost|127\.0\.0\.1)(:\d+)?([/?#]|$)/.test(origen);
+  return origen && !esLocal && /^https?:\/\//.test(origen) ? origen : URL_PUBLICA_INSTALAR;
+}
+
+/** Dibuja el código QR de instalación en la pestaña Instalar (con respaldo en texto). */
+function pintarQrInstalar() {
+  const url = urlParaInstalar();
+  const etiqueta = document.querySelector("#url-instalar");
+  const caja = document.querySelector("#qr-instalar");
+  if (etiqueta) etiqueta.textContent = url;
+  if (!caja) return;
+  vaciar(caja);
+  try {
+    if (typeof window.qrcode !== "function") throw new Error("sin generador de QR");
+    const qr = window.qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    caja.innerHTML = qr.createSvgTag(4, 8, "Código QR para abrir el Taller de APIs en tu teléfono");
+  } catch {
+    caja.appendChild(texto("p", "Abre esta dirección en tu teléfono: " + url, "text-xs text-stone"));
+  }
 }
 
 function pintarServidor() {
@@ -1640,6 +1672,7 @@ function aplicarServidor(valor, opciones) {
   servidorApi = limpio;
   guardarPreferencia(CLAVE_SERVIDOR, limpio);
   pintarServidor();
+  pintarQrInstalar();
   if (avisar && estadoServidor) {
     estadoServidor.textContent = limpio
       ? "Guardado. Las peticiones irán a " + limpio + "."
@@ -1654,6 +1687,10 @@ function aplicarServidor(valor, opciones) {
     ejecutarConsola();
   }
   return true;
+}
+
+if (copiarUrlBtn) {
+  copiarUrlBtn.addEventListener("click", () => copiar(urlParaInstalar(), copiarUrlBtn, "Copiar enlace"));
 }
 
 if (guardarServidorBtn) {
@@ -1734,12 +1771,6 @@ async function iniciarNativo() {
   if (!CONFIG.nativo) return;
   const insignia = document.querySelector("#insignia-app");
   if (insignia) insignia.classList.remove("hidden");
-  const ctaDescarga = document.querySelector("#cta-descarga");
-  if (ctaDescarga) {
-    // Se conserva el icono: se reemplaza el contenido completo, no solo el texto.
-    ctaDescarga.innerHTML = '<svg class="h-4 w-4"><use href="#i-descarga" /></svg> Compartir la app';
-    ctaDescarga.setAttribute("data-ir", "ajustes");
-  }
   try {
     const modulo = await import("./nativo.js");
     if (modulo && typeof modulo.iniciarNativo === "function") {
@@ -1758,6 +1789,7 @@ async function iniciarNativo() {
 /* Inicialización: la mesa empieza vacía, lista para tu descripción -------- */
 
 pintarServidor();
+pintarQrInstalar();
 navegar(panelDelHash() || "inicio", { silencio: true });
 cargarLista();
 actualizarCodigoConsola();

@@ -1475,7 +1475,7 @@ assert.ok(htmlIndice.includes('href="/privacidad"'), "la portada enlaza la priva
 
 // --- Diseño y app nativa: una sola interfaz para web, Android e iOS.
 assert.ok(htmlIndice.includes('src="/configuracion.js"'), "la portada carga la configuración de entorno");
-for (const panel of ["inicio", "disenar", "probar", "apis", "fuentes", "ajustes"]) {
+for (const panel of ["inicio", "disenar", "probar", "apis", "fuentes", "instalar", "ajustes"]) {
   assert.ok(
     htmlIndice.includes('data-panel-vista="' + panel + '"'),
     "la portada debe tener la pestaña " + panel
@@ -1581,6 +1581,11 @@ assert.ok(fs.existsSync(path.join(RAIZ, ".well-known/security.txt")));
   assert.ok(scriptPortada.includes("La API funciona"), "la consola debe decir cuando la API funciona");
   assert.ok(scriptPortada.includes("Sin conexión con la API"), "la consola debe decir cuando no hay conexión");
   assert.ok(scriptPortada.includes("La API no existe"), "la consola debe decir cuando la API no existe");
+  // La pestaña Instalar concentra el QR y todo lo de la app; fuera de ahí, nada.
+  assert.ok(scriptPortada.includes("pintarQrInstalar"), "el QR de instalación se genera en la app");
+  assert.equal(scriptPortada.includes("cta-descarga"), false, "el CTA de descarga ya no vive en el Resumen");
+  assert.equal(htmlPortada.includes("cta-descarga"), false, "ni en el HTML del Resumen");
+  assert.ok(fs.existsSync(path.join(RAIZ, "qrcode.js")), "falta qrcode.js, el generador de QR local");
   const docsJs = fs.readFileSync(path.join(RAIZ, "docs.js"), "utf8");
   assert.ok(docsJs.includes("literalPython(cuerpo)"), "el snippet Python debe usar literalPython()");
 }

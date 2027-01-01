@@ -70,6 +70,7 @@ if (!html.includes("Content-Security-Policy")) {
 }
 
 copiar(path.join(RAIZ, "script.js"), path.join(SALIDA, "script.js"));
+copiar(path.join(RAIZ, "qrcode.js"), path.join(SALIDA, "qrcode.js"));
 copiar(path.join(RAIZ, "favicon.svg"), path.join(SALIDA, "favicon.svg"));
 copiar(path.join(RAIZ, "lib/motor.mjs"), path.join(SALIDA, "lib/motor.mjs"));
 copiar(path.join(RAIZ, "assets/estilos.css"), path.join(SALIDA, "assets/estilos.css"));

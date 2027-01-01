@@ -23,12 +23,14 @@ import { createRequire } from "node:module";
 import {
   RESERVADOS_API,
   analizar,
+  ejemploJavascriptIa,
   huella,
   normalizar,
   normalizarLimites,
   proponerNombre,
   LIMITES_POR_DEFECTO,
   slugValido,
+  textoRecordatorioIa,
 } from "../lib/motor.mjs";
 import { extraerJson } from "../lib/ia.mjs";
 import { leerPlanos, escribirRegistro } from "./registrar.mjs";
@@ -214,6 +216,76 @@ assert.equal(sucio.recursos[0].campos[0].nombre, "titulo");
 assert.deepEqual(extraerJson('```json\n{"a":1}\n```'), { a: 1 });
 assert.deepEqual(extraerJson('Claro:\n{"a":2}'), { a: 2 });
 assert.deepEqual(extraerJson('<thinking>nada</thinking>{"a":3}'), { a: 3 });
+
+/* 1b. Recordatorio para conectar tu app (hecha con IA) a tu API ---------- */
+
+// Al terminar de publicar, la app muestra un texto listo para pegar en la IA
+// que construye la aplicación de la persona. Debe llevar su dirección real,
+// el openapi.json y sus recursos, y jamás el token verdadero.
+const recordatorio = textoRecordatorioIa({
+  nombre: "mi-taller",
+  titulo: "Mi taller",
+  base: "https://taller.test/api/mi-taller",
+  documentacion: "https://taller.test/docs?api=mi-taller",
+  recursos: [
+    {
+      nombre: "productos",
+      titulo: "Productos",
+      campos: [
+        { nombre: "nombre", tipo: "texto", requerido: true },
+        { nombre: "precio", tipo: "numero" },
+      ],
+    },
+    "clientes",
+  ],
+  soloLectura: false,
+  requiereToken: true,
+  modoToken: "escritura",
+  token: "SECRETO-NO-DEBE-SALIR",
+});
+assert.ok(recordatorio.includes("https://taller.test/api/mi-taller"), "el recordatorio lleva la dirección base");
+assert.ok(
+  recordatorio.includes("https://taller.test/api/mi-taller/openapi.json"),
+  "el recordatorio lleva el openapi.json para que la IA lea los campos"
+);
+assert.ok(recordatorio.includes("POST https://taller.test/api/mi-taller/productos"), "el recordatorio lista el POST del recurso");
+assert.ok(recordatorio.includes("GET https://taller.test/api/mi-taller/clientes"), "el recordatorio acepta recursos como nombres sueltos");
+assert.ok(recordatorio.includes('"datos": [...], "total": 0'), "el recordatorio explica la respuesta al listar");
+assert.ok(recordatorio.includes('"dato": {...}'), "el recordatorio explica la respuesta de un registro");
+assert.ok(recordatorio.includes("Authorization: Bearer <TU_TOKEN>"), "el recordatorio pide el token con marcador");
+assert.equal(recordatorio.includes("SECRETO-NO-DEBE-SALIR"), false, "el token real nunca va dentro del recordatorio");
+
+const recordatorioLectura = textoRecordatorioIa({
+  nombre: "solo-lectura",
+  base: "https://taller.test/api/solo-lectura",
+  recursos: ["cosas"],
+  soloLectura: true,
+});
+assert.ok(recordatorioLectura.includes("solo lectura"), "el recordatorio avisa que la API es de solo lectura");
+assert.equal(recordatorioLectura.includes("POST"), false, "una API de solo lectura no anuncia escritura");
+assert.ok(recordatorioLectura.includes("no pide token"), "el recordatorio dice cuando no hace falta token");
+
+const ejemploJs = ejemploJavascriptIa({
+  nombre: "mi-taller",
+  base: "https://taller.test/api/mi-taller",
+  recursos: [
+    {
+      nombre: "productos",
+      campos: [
+        { nombre: "nombre", tipo: "texto", requerido: true },
+        { nombre: "precio", tipo: "numero" },
+        { nombre: "activo", tipo: "booleano" },
+      ],
+    },
+  ],
+  requiereToken: true,
+});
+assert.ok(ejemploJs.includes('const API_BASE = "https://taller.test/api/mi-taller"'), "el ejemplo JS fija la base real");
+assert.ok(ejemploJs.includes('API_BASE + "/productos'), "el ejemplo JS usa el primer recurso");
+assert.ok(ejemploJs.includes('method: "POST"'), "el ejemplo JS incluye el alta");
+assert.ok(ejemploJs.includes('nombre: "Ejemplo"'), "el ejemplo JS rellena campos de texto conocidos");
+assert.ok(ejemploJs.includes("precio: 0"), "el ejemplo JS rellena campos numéricos conocidos");
+assert.ok(ejemploJs.includes("activo: false"), "el ejemplo JS rellena campos booleanos conocidos");
 
 /* 2. El motor ------------------------------------------------------------- */
 
@@ -1759,6 +1831,13 @@ assert.ok(fs.existsSync(path.join(RAIZ, ".well-known/security.txt")));
   assert.equal(htmlPortada.includes('id="stat-motores" class="mt-1 font-display text-2xl">4+8<'), false, "ni los motores contados a mano");
   assert.equal(htmlPortada.includes("958 APIs"), false, "el catálogo público ya no anuncia una cifra fija vieja");
   assert.ok(scriptPortada.includes("visibilitychange"), "al volver a la app se refrescan métricas y catálogo");
+  // Al terminar una API, el resultado trae el recordatorio para que la IA
+  // conecte la app de la persona; y cada tarjeta del catálogo lo recupera.
+  assert.ok(scriptPortada.includes("crearCajaRecordatorioIa"), "al terminar la API se muestra el recordatorio para la IA");
+  assert.ok(scriptPortada.includes("Copiar recordatorio para la IA"), "el recordatorio se copia con un botón");
+  assert.ok(scriptPortada.includes("Conecta tu app con esta API"), "el recordatorio se anuncia al terminar la API");
+  assert.ok(scriptPortada.includes("Conectar con IA"), "cada tarjeta del catálogo recupera el recordatorio");
+  assert.ok(scriptPortada.includes("textoRecordatorioIa"), "el recordatorio se arma con el generador del motor");
   const docsJs = fs.readFileSync(path.join(RAIZ, "docs.js"), "utf8");
   assert.ok(docsJs.includes("literalPython(cuerpo)"), "el snippet Python debe usar literalPython()");
 }

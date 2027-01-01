@@ -2,7 +2,15 @@
 // consola interactiva estilo Hoppscotch/Scalar, telemetría del servidor y
 // explorador filtrable de APIs públicas sin clave.
 
-import { RESERVADOS_API, analizar, huella, proponerNombre, slug } from "./lib/motor.mjs";
+import {
+  RESERVADOS_API,
+  analizar,
+  ejemploJavascriptIa,
+  huella,
+  proponerNombre,
+  slug,
+  textoRecordatorioIa,
+} from "./lib/motor.mjs";
 
 const forma = document.querySelector("#forma");
 const nombreInput = document.querySelector("#nombre");
@@ -1008,6 +1016,17 @@ async function cargarLista(opciones) {
     });
     acciones.appendChild(botonProbar);
 
+    const botonConectarIa = texto(
+      "button",
+      "🤖 Conectar con IA",
+      "chip-interactivo rounded-lg px-2.5 py-1 font-mono text-[11px] text-ivory"
+    );
+    botonConectarIa.type = "button";
+    botonConectarIa.addEventListener("click", () =>
+      copiar(textoRecordatorioIa(datosRecordatorioIa(api.nombre, api)), botonConectarIa, "🤖 Conectar con IA")
+    );
+    acciones.appendChild(botonConectarIa);
+
     const botonEditar = texto(
       "button",
       "✏️ Editar",
@@ -1448,6 +1467,109 @@ async function esperarPublicacion(nombre, marca) {
   throw error;
 }
 
+/** URL absoluta lista para copiar fuera del taller (p. ej. en el recordatorio para la IA). */
+function urlAbsoluta(ruta) {
+  try {
+    return new URL(urlApi(ruta), location.origin).href;
+  } catch {
+    return urlApi(ruta);
+  }
+}
+
+/**
+ * Unifica el manifiesto (/api/<nombre>) y la ficha del catálogo (/api/listar)
+ * en las opciones que entiende textoRecordatorioIa(). Nunca lleva el token.
+ */
+function datosRecordatorioIa(nombre, datos) {
+  const fuente = datos && typeof datos === "object" ? datos : {};
+  const autenticacion =
+    fuente.autenticacion && typeof fuente.autenticacion === "object" ? fuente.autenticacion : null;
+  const recursos = (Array.isArray(fuente.recursos) ? fuente.recursos : [])
+    .map((recurso) => {
+      if (typeof recurso === "string") return { nombre: recurso, titulo: "", campos: [] };
+      if (recurso && typeof recurso === "object") {
+        return {
+          nombre: String(recurso.nombre || ""),
+          titulo: String(recurso.titulo || ""),
+          campos: Array.isArray(recurso.campos) ? recurso.campos : [],
+        };
+      }
+      return { nombre: "", titulo: "", campos: [] };
+    })
+    .filter((recurso) => recurso.nombre);
+  return {
+    nombre,
+    titulo: String(fuente.titulo || ""),
+    base: urlAbsoluta("/api/" + nombre),
+    openapi: urlAbsoluta(fuente.openapi || "/api/" + nombre + "/openapi.json"),
+    documentacion: urlAbsoluta(fuente.documentacion || "/docs?api=" + encodeURIComponent(nombre)),
+    recursos,
+    soloLectura: Boolean(fuente.soloLectura),
+    requiereToken: Boolean(
+      fuente.protegida || fuente.requiereToken || (autenticacion && autenticacion.tipo === "token")
+    ),
+    modoToken:
+      fuente.modoToken === "todo" || (autenticacion && autenticacion.modo === "todo") ? "todo" : "escritura",
+  };
+}
+
+/**
+ * Recordatorio «una vez terminada la API»: texto listo para pegar en la IA
+ * que construye la aplicación, para que la conecte a esta API ya creada.
+ */
+function crearCajaRecordatorioIa(nombre, datos) {
+  const opciones = datosRecordatorioIa(nombre, datos);
+  const recordatorio = textoRecordatorioIa(opciones);
+
+  const cajaRecordatorio = document.createElement("div");
+  cajaRecordatorio.className = "mt-4 rounded-xl border border-line bg-ink/70 p-4";
+  cajaRecordatorio.appendChild(
+    texto("p", "🤖 Conecta tu app con esta API", "text-sm font-semibold text-ivory")
+  );
+  cajaRecordatorio.appendChild(
+    texto(
+      "p",
+      "Tu API ya quedó creada. Copia este recordatorio y pégalo en la IA que construye tu aplicación: ella lee el openapi.json y conecta tus pantallas con esta API, sin crear otra base de datos. También lo encuentras luego con el botón «Conectar con IA» de tu tarjeta en el catálogo.",
+      "mt-1 text-xs leading-relaxed text-stone"
+    )
+  );
+  cajaRecordatorio.appendChild(
+    texto(
+      "pre",
+      recordatorio,
+      "mt-3 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-line bg-ink/90 p-3 font-mono text-[11px] leading-relaxed text-stone"
+    )
+  );
+
+  const accionesRecordatorio = document.createElement("div");
+  accionesRecordatorio.className = "mt-3 flex flex-wrap gap-2";
+  const copiarRecordatorio = texto("button", "Copiar recordatorio para la IA", "boton boton-primario text-xs");
+  copiarRecordatorio.type = "button";
+  copiarRecordatorio.addEventListener("click", () =>
+    copiar(recordatorio, copiarRecordatorio, "Copiar recordatorio para la IA")
+  );
+  accionesRecordatorio.appendChild(copiarRecordatorio);
+
+  const copiarEjemplo = texto("button", "Copiar ejemplo JavaScript", "boton boton-secundario text-xs");
+  copiarEjemplo.type = "button";
+  copiarEjemplo.addEventListener("click", () =>
+    copiar(ejemploJavascriptIa(opciones), copiarEjemplo, "Copiar ejemplo JavaScript")
+  );
+  accionesRecordatorio.appendChild(copiarEjemplo);
+  cajaRecordatorio.appendChild(accionesRecordatorio);
+
+  if (opciones.requiereToken) {
+    cajaRecordatorio.appendChild(
+      texto(
+        "p",
+        "El token real no va dentro del recordatorio. Si tu app es pública, guárdalo en tu servidor como secreto (variable de entorno) y conecta desde ahí.",
+        "mt-2 text-[11px] leading-relaxed tono-aviso"
+      )
+    );
+  }
+  return cajaRecordatorio;
+}
+
 function mostrarResultado(nombre, manifiesto, extras) {
   const caja = resultado;
   extras = extras || {};
@@ -1583,6 +1705,10 @@ function mostrarResultado(nombre, manifiesto, extras) {
       caja.appendChild(acciones);
     }
   }
+
+  // Una vez terminada la API: recordatorio para que tu IA conecte tu app.
+  caja.appendChild(crearCajaRecordatorioIa(nombre, manifiesto));
+
   caja.classList.remove("hidden");
   caja.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }

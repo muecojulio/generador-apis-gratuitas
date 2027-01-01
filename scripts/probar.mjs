@@ -1482,6 +1482,14 @@ for (const panel of ["inicio", "disenar", "probar", "apis", "fuentes", "instalar
   );
 }
 assert.ok(htmlIndice.includes('data-panel="disenar"'), "la navegación lateral cambia de pestaña");
+for (const panel of ["inicio", "disenar", "probar", "apis", "fuentes", "instalar", "ajustes"]) {
+  const veces = (htmlIndice.match(new RegExp('data-panel="' + panel + '"', "g")) || []).length;
+  assert.ok(veces >= 2, "la pestaña " + panel + " debe estar en la lateral y en el móvil (hay " + veces + ")");
+}
+assert.ok(
+  htmlIndice.includes('class="nav-pestana" data-panel="instalar"'),
+  "el menú inferior del teléfono debe llevar la pestaña Instalar"
+);
 assert.ok(/tema-claro/.test(htmlIndice), "el tema claro debe existir");
 const cssDelSitio = fs.readFileSync(path.join(RAIZ, "assets/estilos.css"), "utf8");
 for (const clase of ["tono-exito", "tono-aviso", "nav-enlace", "tarjeta-destacada", "consola-terminal"]) {

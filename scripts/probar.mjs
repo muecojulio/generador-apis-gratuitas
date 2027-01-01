@@ -1754,6 +1754,11 @@ assert.ok(fs.existsSync(path.join(RAIZ, ".well-known/security.txt")));
   assert.ok(scriptPortada.includes("/api/eliminar"), "el borrado llama al endpoint /api/eliminar");
   assert.ok(scriptPortada.includes("programarAutoguardado"), "al editar, los cambios se guardan solos");
   assert.ok(htmlPortada.includes('id="aviso-edicion"'), "el diseñador muestra el aviso de edición");
+  assert.equal(htmlPortada.includes('id="stat-apis" class="mt-1 font-display text-2xl">3<'), false, "el Resumen no precarga «3 APIs»");
+  assert.equal(htmlPortada.includes('id="stat-funciones" class="mt-1 font-display text-2xl">8/12<'), false, "ni «8/12» funciones de un despliegue viejo");
+  assert.equal(htmlPortada.includes('id="stat-motores" class="mt-1 font-display text-2xl">4+8<'), false, "ni los motores contados a mano");
+  assert.equal(htmlPortada.includes("958 APIs"), false, "el catálogo público ya no anuncia una cifra fija vieja");
+  assert.ok(scriptPortada.includes("visibilitychange"), "al volver a la app se refrescan métricas y catálogo");
   const docsJs = fs.readFileSync(path.join(RAIZ, "docs.js"), "utf8");
   assert.ok(docsJs.includes("literalPython(cuerpo)"), "el snippet Python debe usar literalPython()");
 }

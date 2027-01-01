@@ -2101,6 +2101,22 @@ function vigilarRed(conectado) {
 window.addEventListener("online", () => vigilarRed(true));
 window.addEventListener("offline", () => vigilarRed(false));
 
+// Al volver a la app (otra pestaña, bloquear el teléfono, minimizar), las
+// métricas y el catálogo se ponen al día solos: sin esto, una pestaña abierta
+// desde antes de un despliegue seguiría mostrando los números viejos.
+let ultimoRefresco = Date.now();
+function refrescarAlVolver() {
+  const ahora = Date.now();
+  if (ahora - ultimoRefresco < 60000) return;
+  ultimoRefresco = ahora;
+  cargarTelemetria();
+  cargarLista();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") refrescarAlVolver();
+});
+window.addEventListener("focus", refrescarAlVolver);
+
 async function iniciarNativo() {
   pintarEstadoNativo();
   if (!CONFIG.nativo) return;

@@ -412,6 +412,14 @@
               </div>
             </div>
 
+            <div id="aviso-edicion" class="tarjeta mt-4 hidden p-4">
+              <p id="aviso-edicion-texto" class="text-sm text-ivory"></p>
+              <p id="estado-autoguardado" class="mt-1 text-xs text-stone" role="status" aria-live="polite"></p>
+              <button type="button" id="salir-edicion" class="boton boton-secundario mt-3 text-xs">
+                Terminar edición y empezar una nueva
+              </button>
+            </div>
+
             <div class="mt-5 grid gap-5 lg:grid-cols-12">
               <form id="forma" class="tarjeta rounded-2xl p-5 sm:p-6 lg:col-span-7">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
@@ -630,36 +638,8 @@
             </div>
 
             <div class="tarjeta mt-4 rounded-2xl p-4 sm:p-5">
-              <div class="flex flex-wrap items-center gap-2">
+              <div id="rutas-listas" class="flex flex-wrap items-center gap-2">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-stone">Rutas listas</span>
-                <button
-                  type="button"
-                  data-endpoint="/api/ejemplo-notas/notas"
-                  class="boton-endpoint chip-interactivo chip-activo rounded-lg px-2.5 py-1 font-mono text-[11px]"
-                >
-                  GET /api/ejemplo-notas/notas
-                </button>
-                <button
-                  type="button"
-                  data-endpoint="/api/demo-recetas/recetas"
-                  class="boton-endpoint chip-interactivo rounded-lg px-2.5 py-1 font-mono text-[11px] text-stone"
-                >
-                  GET /api/demo-recetas/recetas
-                </button>
-                <button
-                  type="button"
-                  data-endpoint="/api/demo-recetas/ingredientes"
-                  class="boton-endpoint chip-interactivo rounded-lg px-2.5 py-1 font-mono text-[11px] text-stone"
-                >
-                  GET /api/demo-recetas/ingredientes
-                </button>
-                <button
-                  type="button"
-                  data-endpoint="/api/demo-gimnasio/socios"
-                  class="boton-endpoint chip-interactivo rounded-lg px-2.5 py-1 font-mono text-[11px] text-stone"
-                >
-                  GET /api/demo-gimnasio/socios
-                </button>
                 <button
                   type="button"
                   data-endpoint="/api/salud"
@@ -677,7 +657,7 @@
                   <input
                     id="consola-ruta"
                     type="text"
-                    value="/api/ejemplo-notas/notas"
+                    placeholder="/api/mi-api/recursos"
                     aria-label="Ruta del endpoint a consultar"
                     spellcheck="false"
                     class="w-full bg-transparent font-mono text-xs text-ivory focus:outline-none sm:text-sm"
@@ -784,7 +764,8 @@
                   APIs publicadas en este taller
                 </h2>
                 <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-stone">
-                  Todas comparten una sola función dinámica en Vercel para no agotar el plan gratuito.
+                  Todas comparten una sola función dinámica en Vercel para no agotar el plan gratuito. Desde
+                  cada tarjeta puedes probarla, editarla (los cambios se guardan solos) o eliminarla.
                 </p>
               </div>
               <button type="button" id="recargar" class="boton boton-secundario">

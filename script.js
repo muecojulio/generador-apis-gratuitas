@@ -326,7 +326,7 @@ function navegar(panel, opciones) {
   // Carga diferida: la consola y las fuentes solo se consultan al abrirlas.
   if (destino === "probar" && !panelesCargados.has("probar")) {
     panelesCargados.add("probar");
-    ejecutarConsola("/api/ejemplo-notas/notas");
+    iniciarConsola();
   }
   if (destino === "fuentes" && !panelesCargados.has("fuentes")) {
     panelesCargados.add("fuentes");
@@ -619,6 +619,7 @@ function refrescarMeta() {
   cuenta.textContent = String(descripcionInput.value.length);
   if (temporizadorPlano) clearTimeout(temporizadorPlano);
   temporizadorPlano = setTimeout(dibujarPlano, 150);
+  programarAutoguardado();
 }
 
 /* 4. Telemetría en Vivo (/api/salud y /api/proveedores) ------------------- */
@@ -707,7 +708,7 @@ const consolaCopiarBtn = document.querySelector("#consola-copiar-codigo");
 let lenguajeConsola = "curl";
 
 function urlCompletaConsola() {
-  let baseRuta = (consolaRutaInput && consolaRutaInput.value.trim()) || "/api/ejemplo-notas/notas";
+  let baseRuta = (consolaRutaInput && consolaRutaInput.value.trim()) || "/api/mi-api/recursos";
   if (!baseRuta.startsWith("/")) baseRuta = "/" + baseRuta;
   const url = new URL(baseRuta, servidorApi || location.origin);
   const buscar = consolaBuscarInput && consolaBuscarInput.value.trim();
@@ -828,8 +829,12 @@ async function ejecutarConsola(rutaForzada) {
   }
 }
 
-for (const boton of document.querySelectorAll(".boton-endpoint")) {
-  boton.addEventListener("click", () => ejecutarConsola(boton.getAttribute("data-endpoint")));
+const rutasListasCaja = document.querySelector("#rutas-listas");
+if (rutasListasCaja) {
+  rutasListasCaja.addEventListener("click", (evento) => {
+    const boton = evento.target.closest(".boton-endpoint");
+    if (boton) ejecutarConsola(boton.getAttribute("data-endpoint"));
+  });
 }
 
 for (const boton of document.querySelectorAll(".boton-lenguaje")) {
@@ -870,6 +875,7 @@ async function cargarLista(opciones) {
     if (!respuesta.ok) throw new Error("el servidor respondió " + respuesta.status);
     const json = await respuesta.json();
     apis = Array.isArray(json.apis) ? json.apis : [];
+    catalogoApis = apis;
   } catch (error) {
     fallo = error;
   }
@@ -891,10 +897,11 @@ async function cargarLista(opciones) {
     lista.appendChild(
       texto(
         "p",
-        "Todavía no hay APIs publicadas. Escribe arriba la primera.",
+        "Todavía no hay APIs publicadas. Ve a «Diseñar API», escribe tu idea y publícala: aquí aparecerá.",
         "col-span-full py-4 text-sm text-stone"
       )
     );
+    alActualizarCatalogo();
     return;
   }
 
@@ -986,6 +993,9 @@ async function cargarLista(opciones) {
         : "";
     const rutaPrueba = primerRecurso ? "/api/" + api.nombre + "/" + primerRecurso : "/api/" + api.nombre;
 
+    const acciones = document.createElement("div");
+    acciones.className = "flex flex-wrap items-center gap-2";
+
     const botonProbar = texto(
       "button",
       "⚡ Probar en consola",
@@ -996,11 +1006,32 @@ async function cargarLista(opciones) {
       navegar("probar");
       ejecutarConsola(rutaPrueba);
     });
-    inferior.appendChild(botonProbar);
+    acciones.appendChild(botonProbar);
+
+    const botonEditar = texto(
+      "button",
+      "✏️ Editar",
+      "chip-interactivo rounded-lg px-2.5 py-1 font-mono text-[11px] text-ivory"
+    );
+    botonEditar.type = "button";
+    botonEditar.addEventListener("click", () => editarApi(api));
+    acciones.appendChild(botonEditar);
+
+    const botonEliminar = texto(
+      "button",
+      "🗑 Eliminar",
+      "chip-interactivo rounded-lg px-2.5 py-1 font-mono text-[11px] tono-peligro"
+    );
+    botonEliminar.type = "button";
+    botonEliminar.addEventListener("click", () => eliminarApi(api, botonEliminar));
+    acciones.appendChild(botonEliminar);
+
+    inferior.appendChild(acciones);
 
     tarjeta.appendChild(inferior);
     lista.appendChild(tarjeta);
   }
+  alActualizarCatalogo();
 }
 
 /* 7. Opciones, generación y espera de publicación ------------------------- */
@@ -1079,6 +1110,290 @@ async function pedirApi(payload) {
     throw error;
   }
   return json;
+}
+
+/* 7b. Editar y eliminar APIs publicadas ----------------------------------- */
+
+let catalogoApis = [];
+let modoEdicion = null;
+let huellaGuardadaEdicion = "";
+let temporizadorAutoguardado = null;
+let guardandoEdicion = false;
+const botonEnviarHtml = enviar ? enviar.innerHTML : "";
+
+function rutaDeMuestra(api) {
+  const primerRecurso =
+    api && Array.isArray(api.recursos) && api.recursos.length
+      ? typeof api.recursos[0] === "string"
+        ? api.recursos[0]
+        : api.recursos[0].nombre
+      : "";
+  return primerRecurso ? "/api/" + api.nombre + "/" + primerRecurso : "/api/" + (api ? api.nombre : "");
+}
+
+/** Los chips de «Rutas listas» son tus APIs publicadas (más la salud del taller). */
+function pintarRutasListas(apis) {
+  const caja = document.querySelector("#rutas-listas");
+  if (!caja) return;
+  vaciar(caja);
+  caja.appendChild(
+    texto("span", "Rutas listas", "text-[11px] font-semibold uppercase tracking-wider text-stone")
+  );
+  for (const api of (apis || []).slice(0, 6)) {
+    const ruta = rutaDeMuestra(api);
+    const boton = texto(
+      "button",
+      "GET " + ruta,
+      "boton-endpoint chip-interactivo rounded-lg px-2.5 py-1 font-mono text-[11px] text-stone"
+    );
+    boton.type = "button";
+    boton.setAttribute("data-endpoint", ruta);
+    caja.appendChild(boton);
+  }
+  const salud = texto(
+    "button",
+    "GET /api/salud",
+    "boton-endpoint chip-interactivo rounded-lg px-2.5 py-1 font-mono text-[11px] text-stone"
+  );
+  salud.type = "button";
+  salud.setAttribute("data-endpoint", "/api/salud");
+  caja.appendChild(salud);
+}
+
+function alActualizarCatalogo() {
+  pintarRutasListas(catalogoApis);
+  if (consolaRutaInput && !consolaRutaInput.value.trim() && catalogoApis.length) {
+    consolaRutaInput.value = rutaDeMuestra(catalogoApis[0]);
+    actualizarCodigoConsola();
+  }
+}
+
+/** Primera apertura de la consola: prueba tu primera API, o avisa si aún no hay ninguna. */
+function iniciarConsola() {
+  const primera = catalogoApis[0];
+  if (primera) {
+    ejecutarConsola(rutaDeMuestra(primera));
+    return;
+  }
+  if (consolaSalida) {
+    consolaSalida.textContent =
+      "Todavía no hay APIs creadas. Ve a «Diseñar API», escribe tu idea y publícala: aquí aparecerá para probarla en vivo.";
+  }
+  if (consolaMeta) {
+    vaciar(consolaMeta);
+    consolaMeta.appendChild(insignia("Sin APIs todavía", "borde-aviso tono-aviso"));
+  }
+  actualizarCodigoConsola();
+}
+
+function huellaEstadoEdicion() {
+  return huella(
+    [
+      nombreActual(),
+      descripcionInput.value.trim(),
+      soloLecturaInput && soloLecturaInput.checked ? "1" : "0",
+      JSON.stringify(limitesDelFormulario()),
+    ].join("\n")
+  );
+}
+
+function pintarEstadoAutoguardado(kind, mensaje) {
+  const el = document.querySelector("#estado-autoguardado");
+  if (!el) return;
+  el.textContent = mensaje;
+  el.className =
+    "mt-1 text-xs " + (kind === "error" ? "tono-peligro" : kind === "guardando" ? "text-stone" : "tono-exito");
+}
+
+function programarAutoguardado() {
+  if (!modoEdicion) return;
+  if (temporizadorAutoguardado) clearTimeout(temporizadorAutoguardado);
+  temporizadorAutoguardado = setTimeout(guardarEdicion, 1800);
+}
+
+async function guardarEdicion() {
+  if (!modoEdicion) return;
+  if (guardandoEdicion) {
+    temporizadorAutoguardado = setTimeout(guardarEdicion, 900);
+    return;
+  }
+  const marca = huellaEstadoEdicion();
+  if (marca === huellaGuardadaEdicion) {
+    pintarEstadoAutoguardado("guardado", "Cambios guardados ✓");
+    return;
+  }
+  const descripcion = descripcionInput.value.trim();
+  if (descripcion.length < 10) {
+    pintarEstadoAutoguardado("error", "Escribe al menos 10 caracteres para guardar la descripción.");
+    return;
+  }
+  guardandoEdicion = true;
+  pintarEstadoAutoguardado("guardando", "Guardando cambios…");
+  try {
+    await pedirApi({
+      nombre: modoEdicion,
+      descripcion: descripcion.slice(0, 8000),
+      secreto: secretoInput.value,
+      soloLectura: Boolean(soloLecturaInput && soloLecturaInput.checked),
+      limites: limitesDelFormulario(),
+      tokenAccion: "mantener",
+      tokenHash: "",
+      tokenModo: tokenModoInput && tokenModoInput.value === "todo" ? "todo" : "escritura",
+    });
+    huellaGuardadaEdicion = marca;
+    pintarEstadoAutoguardado(
+      "guardado",
+      "Cambios guardados ✓ " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+    );
+    cargarLista({ forzar: true }).catch(() => {});
+  } catch (error) {
+    pintarEstadoAutoguardado(
+      "error",
+      "No se pudo guardar (" + (error.message || error) + "). Reintento en 30 segundos o pulsa «Guardar cambios»."
+    );
+    temporizadorAutoguardado = setTimeout(guardarEdicion, 30000);
+  } finally {
+    guardandoEdicion = false;
+  }
+}
+
+function mostrarAvisoEdicion(nombre, conDescripcion) {
+  const caja = document.querySelector("#aviso-edicion");
+  const parrafo = document.querySelector("#aviso-edicion-texto");
+  if (parrafo) {
+    vaciar(parrafo);
+    parrafo.appendChild(
+      texto(
+        "span",
+        "✏️ Estás editando «" + nombre + "». Cada cambio se guarda solo, en unos segundos; no hace falta publicarla de nuevo. El token se mantiene tal cual.",
+        ""
+      )
+    );
+    if (!conDescripcion) {
+      parrafo.appendChild(
+        texto(
+          "span",
+          " Esta API se creó antes de que el taller guardara la descripción completa: partimos de su resumen. Revísala y ajústala; desde ahora sí se guardará entera.",
+          "text-stone"
+        )
+      );
+    }
+  }
+  if (caja) caja.classList.remove("hidden");
+}
+
+async function editarApi(api) {
+  let detalle = null;
+  try {
+    const respuesta = await fetchApi("/api/listar?nombre=" + encodeURIComponent(api.nombre), { cache: "no-store" });
+    if (respuesta.ok) detalle = await respuesta.json();
+  } catch {
+    detalle = null;
+  }
+
+  salirEdicion(true);
+  modoEdicion = api.nombre;
+  if (nombreInput) {
+    nombreInput.value = api.nombre;
+    nombreInput.readOnly = true;
+  }
+  if (descripcionInput) descripcionInput.value = (detalle && detalle.descripcion) || api.resumen || "";
+  if (soloLecturaInput) soloLecturaInput.checked = Boolean(detalle ? detalle.soloLectura : api.soloLectura);
+  const lim = (detalle && detalle.limites) || api.limites;
+  if (lim) {
+    if (maxRegistrosInput) maxRegistrosInput.value = lim.maxRegistrosPorRecurso;
+    if (maxKbInput) maxKbInput.value = Math.round((Number(lim.maxBytes) || 262144) / 1024);
+    if (retencionInput) retencionInput.value = lim.retencionDias || 0;
+  }
+  const protegida = detalle ? detalle.protegida : api.protegida;
+  if (conTokenInput) {
+    conTokenInput.checked = Boolean(protegida);
+    conTokenInput.disabled = true;
+  }
+  if (tokenModoInput) {
+    tokenModoInput.value = detalle && detalle.modoToken === "todo" ? "todo" : "escritura";
+    tokenModoInput.disabled = true;
+  }
+  if (enviar) enviar.innerHTML = "💾 Guardar cambios ahora";
+  huellaGuardadaEdicion = huellaEstadoEdicion();
+  mostrarAvisoEdicion(api.nombre, Boolean(detalle && detalle.descripcion));
+  pintarEstadoAutoguardado("guardado", "Cambios guardados ✓");
+  refrescarMeta();
+  navegar("disenar");
+  estado.textContent = "Editando «" + api.nombre + "»: ajusta lo que quieras y se actualiza solo.";
+}
+
+function salirEdicion(enSilencio) {
+  if (temporizadorAutoguardado) clearTimeout(temporizadorAutoguardado);
+  temporizadorAutoguardado = null;
+  const estaba = modoEdicion;
+  modoEdicion = null;
+  huellaGuardadaEdicion = "";
+  if (nombreInput) nombreInput.readOnly = false;
+  if (conTokenInput) conTokenInput.disabled = false;
+  if (tokenModoInput) tokenModoInput.disabled = !(conTokenInput && conTokenInput.checked);
+  if (enviar && botonEnviarHtml) enviar.innerHTML = botonEnviarHtml;
+  const caja = document.querySelector("#aviso-edicion");
+  if (caja) caja.classList.add("hidden");
+  pintarEstadoAutoguardado("guardado", "");
+  if (estaba && !enSilencio) {
+    if (nombreInput) nombreInput.value = "";
+    if (descripcionInput) descripcionInput.value = "";
+    refrescarMeta();
+    estado.textContent = "Edición terminada. Escribe una idea nueva para crear otra API.";
+  }
+}
+
+const botonSalirEdicion = document.querySelector("#salir-edicion");
+if (botonSalirEdicion) botonSalirEdicion.addEventListener("click", () => salirEdicion(false));
+
+async function esperarEliminacion(nombre) {
+  const inicio = Date.now();
+  while (Date.now() - inicio < 180000) {
+    await dormir(4000);
+    try {
+      const respuesta = await fetchApi("/api/listar", { cache: "no-store" });
+      if (respuesta.ok) {
+        const json = await respuesta.json();
+        const apis = Array.isArray(json.apis) ? json.apis : [];
+        if (!apis.some((api) => api.nombre === nombre)) return;
+      }
+    } catch {
+      /* Seguimos esperando a que el redespliegue la retire. */
+    }
+  }
+}
+
+async function eliminarApi(api, boton) {
+  const seguro = window.confirm(
+    "¿Eliminar la API «" + api.nombre + "»?\n\nSe borra su dirección y todos sus datos guardados. No se puede deshacer."
+  );
+  if (!seguro) return;
+  if (boton) {
+    boton.disabled = true;
+    boton.textContent = "Eliminando…";
+  }
+  try {
+    const respuesta = await fetchApi("/api/eliminar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nombre: api.nombre, secreto: secretoInput ? secretoInput.value : "" }),
+    });
+    const json = await respuesta.json().catch(() => ({}));
+    if (!respuesta.ok) throw new Error(json.error || "No pude eliminar la API.");
+    if (modoEdicion === api.nombre) salirEdicion(false);
+    estado.textContent = "Eliminando «" + api.nombre + "»… dejará de aparecer en uno o dos minutos.";
+    await esperarEliminacion(api.nombre);
+    await cargarLista({ forzar: true });
+    estado.textContent = "API «" + api.nombre + "» eliminada.";
+  } catch (error) {
+    if (boton) {
+      boton.disabled = false;
+      boton.textContent = "🗑 Eliminar";
+    }
+    estado.textContent = "No pude eliminar «" + api.nombre + "»: " + (error.message || error);
+    cargarLista({ forzar: true }).catch(() => {});
+  }
 }
 
 async function esperarPublicacion(nombre, marca) {
@@ -1293,7 +1608,19 @@ forma.addEventListener("submit", async (evento) => {
 
   let opciones;
   try {
-    opciones = await opcionesDeFormulario();
+    // Editando nunca se rota ni se quita el token por accidente: se mantiene.
+    opciones = modoEdicion
+      ? {
+          token: "",
+          cuerpo: {
+            soloLectura: Boolean(soloLecturaInput && soloLecturaInput.checked),
+            limites: limitesDelFormulario(),
+            tokenAccion: "mantener",
+            tokenHash: "",
+            tokenModo: tokenModoInput && tokenModoInput.value === "todo" ? "todo" : "escritura",
+          },
+        }
+      : await opcionesDeFormulario();
   } catch (error) {
     estado.textContent = error.message;
     enviar.disabled = false;
@@ -1315,6 +1642,10 @@ forma.addEventListener("submit", async (evento) => {
     );
     const manifiesto = await esperarPublicacion(json.nombre || nombre, huella(descripcion));
     estado.textContent = json.actualiza ? "API actualizada." : "API creada.";
+    if (modoEdicion) {
+      huellaGuardadaEdicion = huellaEstadoEdicion();
+      pintarEstadoAutoguardado("guardado", "Cambios guardados ✓");
+    }
     mostrarResultado(json.nombre || nombre, manifiesto, { token: opciones.token });
     await cargarLista({ forzar: true });
   } catch (error) {
@@ -1335,6 +1666,10 @@ document.querySelector("#recargar")?.addEventListener("click", () => cargarLista
 nombreInput?.addEventListener("input", refrescarMeta);
 descripcionInput?.addEventListener("input", refrescarMeta);
 if (soloLecturaInput) soloLecturaInput.addEventListener("change", refrescarMeta);
+for (const entradaLimite of [maxRegistrosInput, retencionInput, maxKbInput]) {
+  entradaLimite?.addEventListener("input", programarAutoguardado);
+}
+if (tokenModoInput) tokenModoInput.addEventListener("change", programarAutoguardado);
 
 conTokenInput?.addEventListener("change", () => {
   if (tokenModoInput) tokenModoInput.disabled = !conTokenInput.checked;
